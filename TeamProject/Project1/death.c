@@ -6,6 +6,9 @@ CP_Font myFont;
 
 
 
+
+//test diya trying to push 
+
 void Death_Init(void)
 {
 	myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
