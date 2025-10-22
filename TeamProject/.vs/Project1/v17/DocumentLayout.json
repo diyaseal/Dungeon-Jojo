@@ -1,0 +1,87 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\VS Studio Code (GameDev)\\TeamProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\death.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\death.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\game.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\game.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "death.c",
+              "DocumentMoniker": "D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\death.c",
+              "RelativeDocumentMoniker": "Project1\\death.c",
+              "ToolTip": "D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\death.c",
+              "RelativeToolTip": "Project1\\death.c",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-22T12:40:37.753Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "mainmenu.c",
+              "DocumentMoniker": "D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\mainmenu.c",
+              "RelativeDocumentMoniker": "Project1\\mainmenu.c",
+              "ToolTip": "D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\mainmenu.c",
+              "RelativeToolTip": "Project1\\mainmenu.c",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-22T12:35:59.487Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "game.c",
+              "DocumentMoniker": "D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\game.c",
+              "RelativeDocumentMoniker": "Project1\\game.c",
+              "ToolTip": "D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\game.c",
+              "RelativeToolTip": "Project1\\game.c",
+              "ViewState": "AgIAACEAAAAAAAAAAAAiwBsAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-22T12:37:27.472Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "main.c",
+              "DocumentMoniker": "D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\main.c",
+              "RelativeDocumentMoniker": "Project1\\main.c",
+              "ToolTip": "D:\\VS Studio Code (GameDev)\\TeamProject\\Project1\\main.c",
+              "RelativeToolTip": "Project1\\main.c",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-09-07T16:18:26.989Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
