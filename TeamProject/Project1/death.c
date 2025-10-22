@@ -8,7 +8,7 @@ CP_Font myFont;
 
 void Death_Init(void)
 {
-	myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
+	myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
 }
 
 
