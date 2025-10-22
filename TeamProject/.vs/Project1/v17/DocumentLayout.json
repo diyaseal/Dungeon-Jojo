@@ -1,5 +1,6 @@
 {
   "Version": 1,
+<<<<<<< HEAD
   "WorkspaceRootPath": "C:\\SIT\\GameDev Github\\TeamProject\\",
   "Documents": [
     {
@@ -16,6 +17,24 @@
     },
     {
       "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\SIT\\GameDev Github\\TeamProject\\Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+=======
+  "WorkspaceRootPath": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\death.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\death.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\game.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\game.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+>>>>>>> 9104972ac891845ec10a0e3ddf9c7c9933b3d8f2
       "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
@@ -34,36 +53,57 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "death.c",
+<<<<<<< HEAD
               "DocumentMoniker": "C:\\SIT\\GameDev Github\\TeamProject\\Project1\\death.c",
               "RelativeDocumentMoniker": "Project1\\death.c",
               "ToolTip": "C:\\SIT\\GameDev Github\\TeamProject\\Project1\\death.c",
               "RelativeToolTip": "Project1\\death.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+=======
+              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\death.c",
+              "RelativeDocumentMoniker": "Project1\\death.c",
+              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\death.c",
+              "RelativeToolTip": "Project1\\death.c",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+>>>>>>> 9104972ac891845ec10a0e3ddf9c7c9933b3d8f2
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2025-10-22T12:40:37.753Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "mainmenu.c",
+<<<<<<< HEAD
               "DocumentMoniker": "C:\\SIT\\GameDev Github\\TeamProject\\Project1\\mainmenu.c",
               "RelativeDocumentMoniker": "Project1\\mainmenu.c",
               "ToolTip": "C:\\SIT\\GameDev Github\\TeamProject\\Project1\\mainmenu.c",
+=======
+              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\mainmenu.c",
+              "RelativeDocumentMoniker": "Project1\\mainmenu.c",
+              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\mainmenu.c",
+>>>>>>> 9104972ac891845ec10a0e3ddf9c7c9933b3d8f2
               "RelativeToolTip": "Project1\\mainmenu.c",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2025-10-22T12:35:59.487Z"
+              "WhenOpened": "2025-10-22T12:35:59.487Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "game.c",
+<<<<<<< HEAD
               "DocumentMoniker": "C:\\SIT\\GameDev Github\\TeamProject\\Project1\\game.c",
               "RelativeDocumentMoniker": "Project1\\game.c",
               "ToolTip": "C:\\SIT\\GameDev Github\\TeamProject\\Project1\\game.c",
+=======
+              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\game.c",
+              "RelativeDocumentMoniker": "Project1\\game.c",
+              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\game.c",
+>>>>>>> 9104972ac891845ec10a0e3ddf9c7c9933b3d8f2
               "RelativeToolTip": "Project1\\game.c",
               "ViewState": "AgIAACEAAAAAAAAAAAAiwBsAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
@@ -73,9 +113,15 @@
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "main.c",
+<<<<<<< HEAD
               "DocumentMoniker": "C:\\SIT\\GameDev Github\\TeamProject\\Project1\\main.c",
               "RelativeDocumentMoniker": "Project1\\main.c",
               "ToolTip": "C:\\SIT\\GameDev Github\\TeamProject\\Project1\\main.c",
+=======
+              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\main.c",
+              "RelativeDocumentMoniker": "Project1\\main.c",
+              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\TeamProject\\Project1\\main.c",
+>>>>>>> 9104972ac891845ec10a0e3ddf9c7c9933b3d8f2
               "RelativeToolTip": "Project1\\main.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
