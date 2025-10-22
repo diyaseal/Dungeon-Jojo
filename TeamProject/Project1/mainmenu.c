@@ -5,7 +5,7 @@ CP_Font myFont;
 
 void Main_Menu_Init(void)
 {
-	myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
+	myFont = CP_Font_Load("Assets/Micro5-Regular.ttf");
 }
 
 void Main_Menu_Update(void)
