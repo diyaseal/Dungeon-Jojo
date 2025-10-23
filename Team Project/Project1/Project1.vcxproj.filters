@@ -27,6 +27,12 @@
     <ClCompile Include="mainmenu.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="death.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="won.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="utils.h">
@@ -36,6 +42,12 @@
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="mainmenu.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="death.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="won.h">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,13 +1,16 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "mainmenu.h"
+//code for team proj
+#include "death.h"
+#include "won.h"
 
 float circleX, circleY;
 float radius = 75.0f;
 float speed = 5.0f;
 
 // health
-float health = 100.0f;
+float health = 50.0f;
 float maxHealth = 100.0f;
 float healthbarWidth = 300.0f;
 float healthbarHeight = 25.0f;
@@ -24,6 +27,7 @@ void Game_Init(void)
 {
     circleX = 800.0f;
     circleY = 550.0f;
+    health = maxHealth/2;
 }
 
 
@@ -72,10 +76,10 @@ void Game_Update(void)
     if (circleY > 900 - radius) circleY = 900 - radius;
 
     if (AreCirclesIntersecting(circleX, circleY, 150.0f, 300.0f, 550.0f, 100.0f)) {
-        health -= 0.3f;
+        health -= 10.0f;
     }
     if (AreCirclesIntersecting(circleX, circleY, 150.0f, 1300.0f, 550.0f, 100.0f)) {
-        health += 0.3f;
+        health += 10.0f;
     }
 
     if (health < 0.0f) health = 0.0f;
@@ -112,6 +116,12 @@ void Game_Update(void)
             CP_Settings_Fill(CP_Color_Create(212, 76, 76, 255));
             CP_Graphics_DrawRect(iconX, iconStartY, iconWidth, iconHeight);
         }
+    }
+    if (health == 0) {
+        CP_Engine_SetNextGameState(Death_Init, Death_Update, Death_Exit);
+    }
+    if (health == 100) {
+        CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
     }
 }
 
