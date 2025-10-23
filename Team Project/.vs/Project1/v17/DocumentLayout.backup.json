@@ -1,22 +1,22 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\",
+  "WorkspaceRootPath": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\game.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\game.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\game.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\utils.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\utils.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,49 +30,49 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "main.c",
-              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\main.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\main.c",
               "RelativeDocumentMoniker": "Project1\\main.c",
-              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\main.c",
+              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\main.c",
               "RelativeToolTip": "Project1\\main.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2025-10-10T08:52:10.057Z"
+              "WhenOpened": "2025-10-10T08:52:10.057Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "mainmenu.c",
-              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\mainmenu.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\mainmenu.c",
               "RelativeDocumentMoniker": "Project1\\mainmenu.c",
-              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\mainmenu.c*",
-              "RelativeToolTip": "Project1\\mainmenu.c*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAqAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\mainmenu.c",
+              "RelativeToolTip": "Project1\\mainmenu.c",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2025-10-04T16:08:02.14Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "game.c",
-              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\game.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\game.c",
               "RelativeDocumentMoniker": "Project1\\game.c",
-              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\game.c",
+              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\game.c",
               "RelativeToolTip": "Project1\\game.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAHgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2025-10-04T15:14:19.22Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-04T15:14:19.22Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "utils.c",
-              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\utils.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.c",
               "RelativeDocumentMoniker": "Project1\\utils.c",
-              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Visual Studio 2022\\GameDev Codes\\Solo Project 3\\Project1\\utils.c",
+              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.c",
               "RelativeToolTip": "Project1\\utils.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",

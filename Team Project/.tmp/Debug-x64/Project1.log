@@ -1,5 +1,10 @@
-﻿  mainmenu.c
-  Project1.vcxproj -> C:\Users\jojos\OneDrive\Documents\Visual Studio 2022\GameDev Codes\Solo Project 3\bin\Debug-x64\Project1.exe
+﻿  game.c
+  main.c
+  mainmenu.c
+  utils.c
+  Generating Code...
+  LINK : C:\Users\jojos\Documents\csd1401f25_team_josquad\Team Project\bin\Debug-x64\Project1.exe not found or not built by the last incremental link; performing full link
+  Project1.vcxproj -> C:\Users\jojos\Documents\csd1401f25_team_josquad\Team Project\bin\Debug-x64\Project1.exe
   151 File(s) copied
   1 File(s) copied
   1 File(s) copied
