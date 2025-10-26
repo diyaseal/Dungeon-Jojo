@@ -4,11 +4,6 @@
 #include "game.h"
 CP_Font myFont;
 
-
-
-
-//test diya trying to push 
-
 void Won_Init(void)
 {
 	myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
@@ -26,7 +21,7 @@ void Won_Update(void)
 	CP_Font_DrawText("Congratulations!", 480.0f, 280.0f);
 	CP_Settings_TextSize(110);
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("You have won!", 480.0f, 350.0f);
+	CP_Font_DrawText("You have won!", 550.0f, 400.0f);
 
 	CP_Settings_Fill(CP_Color_Create(32, 140, 36,255));
 	CP_Graphics_DrawRectAdvanced(400.0f, 500.0f, 300.0f, 150.0f, 0.0f, 80.0f);
@@ -36,8 +31,8 @@ void Won_Update(void)
 	CP_Font_Set(myFont);
 	CP_Settings_TextSize(100);
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-	CP_Font_DrawText("Replay", 475.0f, 550.0f);
-	CP_Font_DrawText("Exit", 975.0f, 550.0f);
+	CP_Font_DrawText("Replay", 455.0f, 600.0f);
+	CP_Font_DrawText("Exit", 975.0f, 600.0f);
 
 	if (CP_Input_MouseClicked()) {
 		float mouseX = CP_Input_GetMouseX();
