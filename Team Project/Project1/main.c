@@ -1,16 +1,5 @@
-//---------------------------------------------------------
-// file:	main.c
-// author:	[c.joraye]
-// email:	[c.joraye@digipen.edu]
-//
-// brief:	Main entry point for the sample project
-//			of the CProcessing library
-//
-// Copyright © 2020 DigiPen, All rights reserved.
-//---------------------------------------------------------
-
 #include "cprocessing.h"
-#include "mainmenu.h"
+#include "school_credits.h"
 
 
 // main() the starting point for the program
@@ -18,7 +7,7 @@
 // CP_Engine_Run() is the core function that starts the simulation
 int main(void)
 {
-	CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
+	CP_Engine_SetNextGameState(School_Credits_Init, School_Credits_Update, School_Credits_Exit);
 	CP_System_SetWindowSize(1600, 900);
 	CP_Engine_Run(0);
 	return 0;
