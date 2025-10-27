@@ -13,7 +13,7 @@ void School_Credits_Init(void)
     CP_Font_Set(credits);
     CP_Settings_TextSize(40.0f);
 
-    // Load the logo once during initialization
+    // Load the logo
     sch_logo = CP_Image_Load("Assets/Graphics/DigiPen_Singapore_WEB_RED.png");
 }
 
@@ -25,12 +25,12 @@ void School_Credits_Update(void)
     float currentElapsedTime = CP_System_GetDt();
     totalElapsedTime += currentElapsedTime;
 
-    // Draw logo (already loaded in Init)
-    CP_Image_Draw(sch_logo, width / 2.0f, height / 2.0f, width / 2.0f, height / 3.0f, 255);
-
     // Draw font
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-    CP_Font_DrawText("All content \xC2\xA9 2025 DigiPen Institute of Technology Singapore. All Rights Reserved", 200.0f, CP_System_GetWindowHeight() - 40.0f);
+    CP_Font_DrawText("All content \xC2\xA9 2025 DigiPen Institute of Technology Singapore. All Rights Reserved.", 200.0f, CP_System_GetWindowHeight() - 40.0f);
+
+    // Draw logo
+    CP_Image_Draw(sch_logo, width / 2.0f, height / 2.0f, width / 2.0f, height / 3.0f, 255);
 
     // Time up? Transition directly to Team Credits
     if (totalElapsedTime >= 3.0f)

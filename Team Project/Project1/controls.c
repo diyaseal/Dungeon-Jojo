@@ -104,22 +104,21 @@ void Controls_Update(void)
         float cancelSize = 50.0f;
 
         // Check if either diagonal of the X is clicked
-            //IsAreaClickedAdvanced(float area_center_x, float area_center_y, float area_width, float area_height, float rotation_degrees, float corner_radius, float click_x, float click_y)
         if (IsAreaClickedAdvanced(cancelX, cancelY, cancelSize, 8.0f, 45.0f, 0.0f, mouseX, mouseY) ||
-            IsAreaClickedAdvanced(cancelX, cancelY, cancelSize, 8.0f, 315.0f, 0.0f, mouseX, mouseY))
+            IsAreaClickedAdvanced(cancelX, cancelY, cancelSize, 8.0f, 315.0f, 0.0f, mouseX, mouseY ))
         {
             CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
         }
     }
 
     CP_Image player = CP_Image_Load("Assets/Graphics/player2.png");
-    CP_Image axe = CP_Image_Load("Assets/Graphics/axe.png");
+    CP_Image axe = CP_Image_Load("Assets/Graphics/axe_big.png");
 
-    int dimension = 16 * 8;
+    float dimension = 16.0f * 8.0f;
 
     // Draw icons
     CP_Image_Draw(player, 750, 220, dimension, dimension, 255);
-    CP_Image_Draw(axe, 900, 220, dimension, dimension, 255);
+    CP_Image_DrawAdvanced(axe, 900, 220, dimension, dimension, 255, 20.0f);
 
 
 }

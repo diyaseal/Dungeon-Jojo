@@ -1,8 +1,8 @@
 #include "cprocessing.h"
 #include <stdio.h>
 #include "game.h"
-#include "controls.h"
 #include "end_credits.h"
+#include "controls.h"
 
 // Button properties
 typedef struct {
@@ -107,8 +107,8 @@ void Main_Menu_Update(void)
             {
                 if (i == 0)
                     CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
-                //else if (i == 1)
-                //    CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
+                else if (i == 1)
+                    CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
                 else if (i == 2)
                     CP_Engine_SetNextGameState(End_Credits_Init, End_Credits_Update, End_Credits_Exit);
                 else if (i == 3)
@@ -122,10 +122,15 @@ void Main_Menu_Update(void)
     CP_Image spider = CP_Image_Load("Assets/Graphics/spider.png");
     CP_Image golem = CP_Image_Load("Assets/Graphics/golem.png");
 
+    CP_Image sword = CP_Image_Load("Assets/Graphics/sword_big.png");
+    CP_Image axe = CP_Image_Load("Assets/Graphics/axe_big.png");
+
     // Draw icons
     CP_Image_Draw(ghost, 370, 220, 62, 62, 255);
     CP_Image_Draw(spider, 1000, 370, 62, 62, 255);
     CP_Image_Draw(golem, 1220, 80, 62, 62, 255);
+    CP_Image_DrawAdvanced(sword, CP_System_GetWindowWidth()/4.7f, CP_System_GetWindowHeight()/1.6f, -500, 500, 255, 30.0f);
+    CP_Image_DrawAdvanced(axe, CP_System_GetWindowWidth() / 1.2f, CP_System_GetWindowHeight()/ 1.6f, 400, 400, 255, 330.0f);
 }
 
 void Main_Menu_Exit(void)
