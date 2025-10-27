@@ -26,7 +26,7 @@ void End_Credits_Init(void)
     reachedEnd = 0;
 }
 
-void Draw_Credits_Text(const char* text, float x, float y, float size, CP_Font font, CP_Color color)
+static void Draw_Credits_Text(const char* text, float x, float y, float size, CP_Font font, CP_Color color)
 {
     CP_Font_Set(font);
     CP_Settings_Fill(color);

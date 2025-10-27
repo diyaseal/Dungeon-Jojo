@@ -5,7 +5,7 @@
 #endif
 
 // Check if click is inside a rectangular area
-int IsAreaClickedAdvanced(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y, float rotation_degrees, float corner_radius)
+int IsAreaClickedAdvanced(float area_center_x, float area_center_y, float area_width, float area_height, float rotation_degrees, float corner_radius, float click_x, float click_y)
 {
     // Step 1: Translate click position relative to area center
     float translated_x = click_x - area_center_x;
