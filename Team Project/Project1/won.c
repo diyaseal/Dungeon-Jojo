@@ -4,7 +4,13 @@
 #include "game.h"
 CP_Font myFont;
 
+<<<<<<< Updated upstream:Team Project/Project1/won.c
 void Won_Init(void)
+=======
+
+
+void Death_Init(void)
+>>>>>>> Stashed changes:TeamProject/Project1/death.c
 {
 	myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
 }
