@@ -1,6 +1,8 @@
 #include "cprocessing.h"
 #include <stdio.h>
 #include "game.h"
+#include "controls.h"
+#include "end_credits.h"
 
 // Button properties
 typedef struct {
@@ -31,7 +33,7 @@ void Main_Menu_Init(void)
     buttons[3] = (Button){ "Quit", centerX, startY + gap * 3, 380.0f, 90.0f };
 }
 
-void Draw_Button(Button b)
+void Draw_Menu_Button(Button b)
 {
     CP_Color brown = CP_Color_Create(136, 79, 0, 255);
     CP_Color textColor = CP_Color_Create(255, 255, 255, 255);
@@ -55,7 +57,7 @@ void Main_Menu_Update(void)
     // --- Title ---
     CP_Settings_TextSize(350.0f);
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-    CP_Font_DrawText("DUNGEON", CP_System_GetWindowWidth() / 2.0f + 20.0f, 150);
+    CP_Font_DrawText("DUNGEON", CP_System_GetWindowWidth() / 2.0f + 20.0f, 160);
 
     CP_Settings_TextSize(350.0f);
     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
@@ -64,7 +66,7 @@ void Main_Menu_Update(void)
 
     CP_Settings_TextSize(330.0f);
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-    CP_Font_DrawText("JOJO", CP_System_GetWindowWidth() / 2.0f + 20.0f, 320);
+    CP_Font_DrawText("JOJO", CP_System_GetWindowWidth() / 2.0f + 20.0f, 330);
 
     CP_Settings_TextSize(330.0f);
     CP_Settings_Fill(CP_Color_Create(140, 0, 0, 255));
@@ -74,7 +76,7 @@ void Main_Menu_Update(void)
     CP_Settings_TextSize(50.0f);
     for (int i = 0; i < 4; i++)
     {
-        Draw_Button(buttons[i]);
+        Draw_Menu_Button(buttons[i]);
     }
 
     // --- Mouse interaction ---
@@ -92,6 +94,10 @@ void Main_Menu_Update(void)
             {
                 if (i == 0)
                     CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+                else if (i == 1)
+                    CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
+                else if (i == 2)
+                    CP_Engine_SetNextGameState(End_Credits_Init, End_Credits_Update, End_Credits_Exit);
                 else if (i == 3)
                     CP_Engine_Terminate();
             }
