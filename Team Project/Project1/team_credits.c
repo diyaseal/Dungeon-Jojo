@@ -8,7 +8,6 @@ static float totalElapsedTime = 0.0f;
 
 void Team_Credits_Init(void)
 {
-    team_logo = CP_Image_Load("Assets/Graphics/team_logo.png");
     totalElapsedTime = 0.0f;
 
     credits = CP_Font_Load("Assets/Font/Exo2-Regular.ttf");
@@ -26,6 +25,7 @@ void Team_Credits_Update(void)
     totalElapsedTime += currentElapsedTime;
 
     // Draw logo
+    CP_Image logo = CP_Image_Load("Assets/Graphics/team_logo.png");
     CP_Image_Draw(team_logo, width / 2.0f, height / 2.0f, width / 2.0f, height / 1.5f, 255);
 
     // Draw font
