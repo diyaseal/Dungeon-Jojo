@@ -33,6 +33,18 @@
     <ClCompile Include="won.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="school_credits.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="team_credits.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="end_credits.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="controls.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="utils.h">
@@ -48,6 +60,18 @@
       <Filter>Source Files</Filter>
     </ClInclude>
     <ClInclude Include="won.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="school_credits.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="team_credits.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="end_credits.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="controls.h">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>

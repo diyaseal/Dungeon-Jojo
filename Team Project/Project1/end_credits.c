@@ -19,7 +19,7 @@ void End_Credits_Init(void)
     logoFont = CP_Font_Load("Assets/Font/BungeeInline-Regular.ttf");
     contentFont = CP_Font_Load("Assets/Font/Exo2-Regular.ttf");
 
-    scrollY = CP_System_GetWindowHeight(); // Start below screen
+    //scrollY = CP_System_GetWindowHeight(); // Start below screen
     scrollSpeed = 1.5f; // Adjust speed as needed
     contentHeight = 1800.0f; // Total height of credits content
     holdTimer = 0.0f;

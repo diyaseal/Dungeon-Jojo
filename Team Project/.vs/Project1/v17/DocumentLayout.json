@@ -1,10 +1,34 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\",
+  "WorkspaceRootPath": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\death.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\utils.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\mainmenu.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\utils.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\death.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\death.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\won.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\won.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\controls.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\controls.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\end_credits.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{652723F6-51D4-4F2B-AB8A-4D7EF323F366}|Project1\\Project1.vcxproj|solutionrelative:Project1\\end_credits.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,17 +38,95 @@
       "DocumentGroups": [
         {
           "DockedWidth": 157,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "utils.h",
+              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.h",
+              "RelativeDocumentMoniker": "Project1\\utils.h",
+              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.h",
+              "RelativeToolTip": "Project1\\utils.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-10-27T06:44:53.87Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "won.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\won.c",
+              "RelativeDocumentMoniker": "Project1\\won.c",
+              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\won.c",
+              "RelativeToolTip": "Project1\\won.c",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAkwCgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-27T06:43:25.155Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "end_credits.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\end_credits.c",
+              "RelativeDocumentMoniker": "Project1\\end_credits.c",
+              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\end_credits.c",
+              "RelativeToolTip": "Project1\\end_credits.c",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAkwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-27T06:42:54.219Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "mainmenu.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\mainmenu.c",
+              "RelativeDocumentMoniker": "Project1\\mainmenu.c",
+              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\mainmenu.c",
+              "RelativeToolTip": "Project1\\mainmenu.c",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAFYAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-27T06:37:54.493Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "controls.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\controls.c",
+              "RelativeDocumentMoniker": "Project1\\controls.c",
+              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\controls.c",
+              "RelativeToolTip": "Project1\\controls.c",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHIAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-27T06:37:34.24Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "utils.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.c",
+              "RelativeDocumentMoniker": "Project1\\utils.c",
+              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\utils.c",
+              "RelativeToolTip": "Project1\\utils.c",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2025-10-27T06:35:46.564Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "death.c",
-              "DocumentMoniker": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\death.c",
+              "DocumentMoniker": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\death.c",
               "RelativeDocumentMoniker": "Project1\\death.c",
-              "ToolTip": "C:\\Users\\jojos\\Documents\\csd1401f25_team_josquad\\Team Project\\Project1\\death.c",
+              "ToolTip": "C:\\Users\\jojos\\OneDrive\\Documents\\Github\\CSD1401 GameDev\\csd1401f25_team_josquad\\Team Project\\Project1\\death.c",
               "RelativeToolTip": "Project1\\death.c",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2025-10-26T14:31:19.246Z",
               "EditorCaption": ""

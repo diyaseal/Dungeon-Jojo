@@ -83,26 +83,26 @@ void Main_Menu_Update(void)
     float mouseX = CP_Input_GetMouseX();
     float mouseY = CP_Input_GetMouseY();
 
-    if (CP_Input_MouseClicked())
-    {
-        for (int i = 0; i < 4; i++)
-        {
-            if (mouseX > buttons[i].x - buttons[i].w / 2 && //main menu
-                mouseX < buttons[i].x + buttons[i].w / 2 && //controls
-                mouseY > buttons[i].y - buttons[i].h / 2 && //credits
-                mouseY < buttons[i].y + buttons[i].h / 2) //quit
-            {
-                if (i == 0)
-                    CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
-                else if (i == 1)
-                    CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
-                else if (i == 2)
-                    CP_Engine_SetNextGameState(End_Credits_Init, End_Credits_Update, End_Credits_Exit);
-                else if (i == 3)
-                    CP_Engine_Terminate();
-            }
-        }
-    }
+    //if (CP_Input_MouseClicked())
+    //{
+    //    for (int i = 0; i < 4; i++)
+    //    {
+    //        if (mouseX > buttons[i].x - buttons[i].w / 2 && //main menu
+    //            mouseX < buttons[i].x + buttons[i].w / 2 && //controls
+    //            mouseY > buttons[i].y - buttons[i].h / 2 && //credits
+    //            mouseY < buttons[i].y + buttons[i].h / 2) //quit
+    //        {
+    //            if (i == 0)
+    //                CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+    //            else if (i == 1)
+    //                CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
+    //            else if (i == 2)
+    //                CP_Engine_SetNextGameState(End_Credits_Init, End_Credits_Update, End_Credits_Exit);
+    //            else if (i == 3)
+    //                CP_Engine_Terminate();
+    //        }
+    //    }
+    //}
 
     // --- Decorative pixel art (optional placeholder for sword/axe sprites) ---
     //CP_Image sword = CP_Image_Load("Assets/Graphics/sword.png");
@@ -121,5 +121,5 @@ void Main_Menu_Update(void)
 
 void Main_Menu_Exit(void)
 {
-    // cleanup (optional)
+    
 }

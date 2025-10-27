@@ -5,7 +5,7 @@
 #endif
 
 // Check if click is inside a rectangular area
-int IsAreaClicked(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y, float rotation_degrees, float corner_radius)
+int IsAreaClickedAdvanced(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y, float rotation_degrees, float corner_radius)
 {
     // Step 1: Translate click position relative to area center
     float translated_x = click_x - area_center_x;
@@ -78,3 +78,16 @@ int AreCirclesIntersecting(float c1_x, float c1_y, float r1, float c2_x, float c
     }
     return 0;
 } 
+
+int IsAreaClicked(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y)
+{
+    float left = area_center_x - area_width / 2.0f;
+    float right = area_center_x + area_width / 2.0f;
+    float top = area_center_y - area_height / 2.0f;
+    float bottom = area_center_y + area_height / 2.0f;
+
+    if (click_x >= left && click_x <= right && click_y >= top && click_y <= bottom) {
+        return 1;
+    }
+    return 0;
+}

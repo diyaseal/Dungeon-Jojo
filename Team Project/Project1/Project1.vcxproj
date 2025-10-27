@@ -96,17 +96,25 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="controls.c" />
     <ClCompile Include="death.c" />
+    <ClCompile Include="end_credits.c" />
     <ClCompile Include="game.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="mainmenu.c" />
+    <ClCompile Include="school_credits.c" />
+    <ClCompile Include="team_credits.c" />
     <ClCompile Include="utils.c" />
     <ClCompile Include="won.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="controls.h" />
     <ClInclude Include="death.h" />
+    <ClInclude Include="end_credits.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="mainmenu.h" />
+    <ClInclude Include="school_credits.h" />
+    <ClInclude Include="team_credits.h" />
     <ClInclude Include="utils.h" />
     <ClInclude Include="won.h" />
   </ItemGroup>

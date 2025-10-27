@@ -58,7 +58,7 @@ void Death_Update(void)
 		}
 
 		if (IsAreaClicked(975.0f, 500.0f, 300.0f, 150.0f, mouseX, mouseY)) {
-			CP_Engine_Terminate();
+			CP_Engine_Terminate(); 
 		}
 	}
 }
