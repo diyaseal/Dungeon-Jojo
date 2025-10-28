@@ -12,8 +12,9 @@ typedef struct {
 
 Button buttons[4];
 
-// Font
+// Initializing font and audio
 CP_Font myFont;
+CP_Sound Select;
 
 // Helper function to check if mouse is over a button
 static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
@@ -30,6 +31,9 @@ void Main_Menu_Init(void)
     myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     CP_Font_Set(myFont);
     CP_Settings_TextSize(300.0f);
+
+    // Audio
+    Select = CP_Sound_Load("Assets/Audio/Select.wav");
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
@@ -105,8 +109,10 @@ void Main_Menu_Update(void)
         {
             if (Is_Mouse_Over_Button(buttons[i], mouseX, mouseY))
             {
-                if (i == 0)
+                if (i == 0) {
+                    CP_Sound_Play(Select);
                     CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+                }
                 else if (i == 1)
                     CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
                 else if (i == 2)
