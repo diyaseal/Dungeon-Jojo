@@ -109,16 +109,19 @@ void Main_Menu_Update(void)
         {
             if (Is_Mouse_Over_Button(buttons[i], mouseX, mouseY))
             {
+                CP_Sound_Play(Select);
                 if (i == 0) {
-                    CP_Sound_Play(Select);
                     CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
                 }
-                else if (i == 1)
+                else if (i == 1) {
                     CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
-                else if (i == 2)
+                }
+                else if (i == 2) {
                     CP_Engine_SetNextGameState(End_Credits_Init, End_Credits_Update, End_Credits_Exit);
-                else if (i == 3)
+                }
+                else if (i == 3) {
                     CP_Engine_Terminate();
+                }
             }
         }
     }
