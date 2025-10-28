@@ -35,7 +35,7 @@ void Main_Menu_Init(void)
     // Audio
     Select = CP_Sound_Load("Assets/Audio/Select.wav");
     Background = CP_Sound_LoadMusic("Assets/Audio/themesong.wav");
-    CP_Sound_PlayAdvanced(Background, 0.01f, 1.0f, TRUE, CP_SOUND_GROUP_1);
+    CP_Sound_PlayAdvanced(Background, 0.02f, 1.0f, TRUE, CP_SOUND_GROUP_1);
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
