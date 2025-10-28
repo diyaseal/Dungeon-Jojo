@@ -9,6 +9,8 @@ CP_Font contentFont;
 // Scrolling variables
 float scrollY;
 float scrollSpeed;
+float normalScrollSpeed;
+float fastScrollSpeed;
 float contentHeight;
 float holdTimer;
 int reachedEnd;
@@ -19,8 +21,10 @@ void End_Credits_Init(void)
     logoFont = CP_Font_Load("Assets/Font/BungeeInline-Regular.ttf");
     contentFont = CP_Font_Load("Assets/Font/Exo2-Regular.ttf");
 
-    //scrollY = CP_System_GetWindowHeight(); // Start below screen
-    scrollSpeed = 1.5f; // Adjust speed as needed
+    scrollY = CP_System_GetWindowHeight(); // Start at bottom of screen (top of credits)
+    normalScrollSpeed = 1.5f; // Normal scroll speed
+    fastScrollSpeed = 5.0f; // Fast scroll speed when key is held
+    scrollSpeed = normalScrollSpeed;
     contentHeight = 1800.0f; // Total height of credits content
     holdTimer = 0.0f;
     reachedEnd = 0;
@@ -48,13 +52,13 @@ void End_Credits_Update(void)
     CP_Color gray = CP_Color_Create(200, 200, 200, 255);
 
     // Team Name
-    Draw_Credits_Text("JOSQUAD", centerX, currentY, 60.0f, logoFont, white);
-    currentY += 200.0f;
+    Draw_Credits_Text("JOSQUAD", centerX, currentY - 20.0f, 60.0f, logoFont, white);
+    currentY += 60.0f;
 
     // Team Logo
     CP_Image logo = CP_Image_Load("Assets/Graphics/team_logo.png");
-    CP_Image_Draw(logo, centerX, currentY, 300, 300, 255);
-    currentY += 250.0f;
+    CP_Image_Draw(logo, centerX, currentY + 100.0f, 300, 300, 255);
+    currentY += 300.0f;
 
     // Our Team Section
     Draw_Credits_Text("~ OUR TEAM ~", centerX, currentY, 40.0f, contentFont, white);
@@ -141,6 +145,16 @@ void End_Credits_Update(void)
         centerX, currentY, 20.0f, contentFont, gray);
     currentY += 100.0f;
 
+    // Check if DOWN or S key is held for fast scrolling
+    if (CP_Input_KeyDown(KEY_DOWN) || CP_Input_KeyDown(KEY_S))
+    {
+        scrollSpeed = fastScrollSpeed;
+    }
+    else
+    {
+        scrollSpeed = normalScrollSpeed;
+    }
+
     // Update scroll position
     if (!reachedEnd)
     {
@@ -163,8 +177,8 @@ void End_Credits_Update(void)
         }
     }
 
-    // Skip credits with mouse click or ESC key
-    if (CP_Input_MouseClicked() || CP_Input_KeyTriggered(KEY_ESCAPE))
+    // Skip credits with ESC key
+    if (CP_Input_KeyTriggered(KEY_ESCAPE))
     {
         CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
     }
