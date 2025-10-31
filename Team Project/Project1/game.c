@@ -48,8 +48,8 @@ void Game_Init(void)
 
     // Load image assets - update these paths to match your asset locations
     wallImage = CP_Image_Load("Assets/Graphics/wall.png");
-    heartImage = CP_Image_Load("Assets/Graphics/heart.png");
-    playerImage = CP_Image_Load("Assets/Graphics/player.png");
+    heartImage = CP_Image_Load("Assets/Graphics/heartfilled.jpg");
+    playerImage = CP_Image_Load("Assets/Graphics/player.jpg");
     dirtImage = CP_Image_Load("Assets/Graphics/dirt.png");
 
     // Initialize player
