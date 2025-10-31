@@ -48,8 +48,8 @@ void Game_Init(void)
 
     // Load image assets - update these paths to match your asset locations
     wallImage = CP_Image_Load("Assets/Graphics/wall.png");
-    heartImage = CP_Image_Load("Assets/Graphics/heartfilled.jpg");
-    playerImage = CP_Image_Load("Assets/Graphics/player.jpg");
+    heartImage = CP_Image_Load("Assets/Graphics/heartfilled.png");
+    playerImage = CP_Image_Load("Assets/Graphics/player.png");
     dirtImage = CP_Image_Load("Assets/Graphics/dirt.png");
 
     // Initialize player
@@ -218,11 +218,11 @@ void Game_Update(void)
     }
 
     // Draw hearts (top left)
-    float heartSize = 35;
+    float heartSize = 70;
     for (int i = 0; i < 3; i++)
     {
-        float heartX = 30 + i * 45;
-        float heartY = 35;
+        float heartX = 40 + i * 80;
+        float heartY = 40;
         CP_Image_Draw(heartImage, heartX - heartSize / 2, heartY - heartSize / 2, heartSize, heartSize, 255);
     }
 
