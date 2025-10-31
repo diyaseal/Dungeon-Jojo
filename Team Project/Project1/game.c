@@ -250,6 +250,3 @@ void Game_Exit(void)
     CP_Image_Free(playerImage);
     CP_Image_Free(dirtImage);
 }
-void Game_Exit(void)
-{
-}
