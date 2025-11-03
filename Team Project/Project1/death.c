@@ -10,7 +10,7 @@ CP_Sound Select;
 typedef struct {
     const char* text;
     float x, y, w, h;
-    CP_Color defaultColor; 
+    CP_Color defaultColor;
     CP_Color hoverColor;
 } Button;
 
@@ -84,12 +84,13 @@ void Death_Update(void)
 
     if (CP_Input_MouseClicked())
     {
-        for (int i = 0; i < 2; i++) 
+        for (int i = 0; i < 2; i++)
         {
             if (Is_Mouse_Over_Button(buttons[i], mouseX, mouseY))
             {
                 CP_Sound_Play(Select);
                 if (i == 0) {
+                    shouldResetGame = 1;
                     CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
                 }
                 else if (i == 1) {

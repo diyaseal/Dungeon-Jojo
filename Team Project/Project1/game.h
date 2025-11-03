@@ -1,4 +1,4 @@
-#pragma once
+extern int shouldResetGame;
 
 void Game_Init(void);
 

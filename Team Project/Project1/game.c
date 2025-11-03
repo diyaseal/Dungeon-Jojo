@@ -40,6 +40,7 @@ typedef struct {
 Player player;
 Wall walls[20];
 int wallCount = 0;
+int shouldResetGame = 0;
 
 // Images
 CP_Image wallImage;
@@ -163,61 +164,66 @@ void Game_Init(void)
     blue_pot = CP_Image_Load("Assets/Graphics/blue.png");
     green_pot = CP_Image_Load("Assets/Graphics/green.png");
 
+    static int firstTime = 1;
+    if (firstTime || shouldResetGame) {
+        firstTime = 0;
 
-    // Initialize player
-    player.x = windowWidth / 2.0f;
-    player.y = windowHeight / 2.0f;
-    player.width = 100.0f;
-    player.height = 100.0f;
-    player.speed = 5.0f;
+        // Initialize player
+        player.x = windowWidth / 2.0f;
+        player.y = windowHeight / 2.0f;
+        player.width = 100.0f;
+        player.height = 100.0f;
+        player.speed = 5.0f;
 
-    wallCount = 0;
+        wallCount = 0;
 
-    // Setup walls - Top left corner walls (brick pattern)
-    brickWidth = windowWidth * 0.13f;
-    brickHeight = windowHeight * 0.08f;
-    float topWallY = brickHeight;
-    float visualOffset = 15.0f;
-    float newTopWallY = topWallY + visualOffset;
+        // Setup walls - Top left corner walls (brick pattern)
+        brickWidth = windowWidth * 0.13f;
+        brickHeight = windowHeight * 0.08f;
+        float topWallY = brickHeight;
+        float visualOffset = 15.0f;
+        float newTopWallY = topWallY + visualOffset;
 
-    walls[wallCount++] = (Wall){ 0,               newTopWallY, brickWidth, brickHeight };
-    walls[wallCount++] = (Wall){ brickWidth,      newTopWallY, brickWidth, brickHeight };
-    walls[wallCount++] = (Wall){ brickWidth * 2,  newTopWallY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ 0,               newTopWallY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ brickWidth,      newTopWallY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ brickWidth * 2,  newTopWallY, brickWidth, brickHeight };
 
-    // Top middle opening (no wall)
-    openingStart = brickWidth * 3.0f;
-    openingWidth = windowWidth * 0.23f;
+        // Top middle opening (no wall)
+        openingStart = brickWidth * 3.0f;
+        openingWidth = windowWidth * 0.23f;
 
-    // Top right corner walls
-    rightWallStart = openingStart + openingWidth;
-    walls[wallCount++] = (Wall){ rightWallStart,                     newTopWallY, brickWidth, brickHeight };
-    walls[wallCount++] = (Wall){ rightWallStart + brickWidth,        newTopWallY, brickWidth, brickHeight };
-    walls[wallCount++] = (Wall){ rightWallStart + brickWidth * 2.0f, newTopWallY, brickWidth, brickHeight };
+        // Top right corner walls
+        rightWallStart = openingStart + openingWidth;
+        walls[wallCount++] = (Wall){ rightWallStart,                     newTopWallY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ rightWallStart + brickWidth,        newTopWallY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ rightWallStart + brickWidth * 2.0f, newTopWallY, brickWidth, brickHeight };
 
-    // Bottom left corner walls
-    bottomY = windowHeight - brickHeight * 2.0f;
-    walls[wallCount++] = (Wall){ 0,               bottomY, brickWidth, brickHeight };
-    walls[wallCount++] = (Wall){ brickWidth,      bottomY, brickWidth, brickHeight };
-    walls[wallCount++] = (Wall){ brickWidth * 2,  bottomY, brickWidth, brickHeight };
+        // Bottom left corner walls
+        bottomY = windowHeight - brickHeight * 2.0f;
+        walls[wallCount++] = (Wall){ 0,               bottomY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ brickWidth,      bottomY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ brickWidth * 2,  bottomY, brickWidth, brickHeight };
 
-    // Bottom right corner walls
-    walls[wallCount++] = (Wall){ rightWallStart,                     bottomY, brickWidth, brickHeight };
-    walls[wallCount++] = (Wall){ rightWallStart + brickWidth,        bottomY, brickWidth, brickHeight };
-    walls[wallCount++] = (Wall){ rightWallStart + brickWidth * 2.0f, bottomY, brickWidth, brickHeight };
+        // Bottom right corner walls
+        walls[wallCount++] = (Wall){ rightWallStart,                     bottomY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ rightWallStart + brickWidth,        bottomY, brickWidth, brickHeight };
+        walls[wallCount++] = (Wall){ rightWallStart + brickWidth * 2.0f, bottomY, brickWidth, brickHeight };
 
-    // Enemies / lives init
-    for (int i = 0; i < MAX_ENEMIES; i++) enemies[i].active = 0;
-    enemySpawnTimer = 0.0f;
-    spawnFromTopNext = 1;
-    lives = 3;
-    iframes = 0.0f;
+        // Enemies / lives init
+        for (int i = 0; i < MAX_ENEMIES; i++) enemies[i].active = 0;
+        enemySpawnTimer = 0.0f;
+        spawnFromTopNext = 1;
+        lives = 3;
+        iframes = 0.0f;
 
-    // Attack state
-    attackTimer = 0.0f;
-    attackCDTimer = 0.0f;
-    wasSpaceDown = 0;
+        // Attack state
+        attackTimer = 0.0f;
+        attackCDTimer = 0.0f;
+        wasSpaceDown = 0;
 
-    srand((unsigned)time(NULL));
+        srand((unsigned)time(NULL));
+    }
+    shouldResetGame = 1;
 }
 
 void Game_Update(void)

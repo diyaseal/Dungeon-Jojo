@@ -22,7 +22,7 @@ static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
 		mouseY < b.y + b.h / 2);
 }
 
-void Pause_Init(void) 
+void Pause_Init(void)
 {
 	myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
 	Select = CP_Sound_Load("Assets/Audio/Select.wav");
@@ -52,7 +52,7 @@ static void Draw_Menu_Button(Button b, int isHovered)
 	CP_Font_DrawText(b.text, b.x, b.y);
 }
 
-void Pause_Update(void) 
+void Pause_Update(void)
 {
 	// drawing the box
 	CP_Settings_NoStroke();
@@ -71,7 +71,7 @@ void Pause_Update(void)
 	float size = 15.0f;
 
 	CP_Settings_Stroke(CP_Color_Create(255, 255, 255, 255));
-	CP_Settings_StrokeWeight(10.0f); 
+	CP_Settings_StrokeWeight(10.0f);
 
 	CP_Graphics_DrawLine(crossCenterX - size, crossCenterY - size,
 		crossCenterX + size, crossCenterY + size);
@@ -99,14 +99,15 @@ void Pause_Update(void)
 					CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
 				}
 				else if (i == 1) {
-					CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+					shouldResetGame = 0;
+					CP_Engine_SetNextGameState(Game_Init, Game_Update, NULL);
 				}
 			}
 		}
 	}
 }
 
-void Pause_Exit(void) 
+void Pause_Exit(void)
 {
 	CP_Font_Free(myFont);
 }
