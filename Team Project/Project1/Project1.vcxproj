@@ -102,6 +102,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="game.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="mainmenu.c" />
+    <ClCompile Include="pause.c" />
     <ClCompile Include="school_credits.c" />
     <ClCompile Include="team_credits.c" />
     <ClCompile Include="utils.c" />
@@ -113,6 +114,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClInclude Include="end_credits.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="mainmenu.h" />
+    <ClInclude Include="pause.h" />
     <ClInclude Include="school_credits.h" />
     <ClInclude Include="team_credits.h" />
     <ClInclude Include="utils.h" />

@@ -45,34 +45,40 @@
     <ClCompile Include="controls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="pause.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="utils.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="game.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="mainmenu.h">
-      <Filter>Source Files</Filter>
+    <ClInclude Include="controls.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="death.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="won.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="school_credits.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
-    <ClInclude Include="team_credits.h">
-      <Filter>Source Files</Filter>
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="end_credits.h">
-      <Filter>Source Files</Filter>
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="controls.h">
-      <Filter>Source Files</Filter>
+    <ClInclude Include="game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="mainmenu.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="school_credits.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="team_credits.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="utils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="won.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="pause.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -6,6 +6,7 @@
 #include <time.h>
 #include "death.h"   // jo page
 #include "won.h"     // jo page
+#include "pause.h"
 
 // ----------------------------------------------------------
 //  STRUCTS
@@ -221,6 +222,11 @@ void Game_Init(void)
 
 void Game_Update(void)
 {
+    //esc popup
+    if (CP_Input_KeyTriggered(KEY_ESCAPE)) {
+        CP_Engine_SetNextGameState(Pause_Init, Pause_Update, Pause_Exit);
+    }
+
     //test for win game state
     if (CP_Input_KeyTriggered('M')) {
         CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
