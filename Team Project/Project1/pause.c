@@ -27,8 +27,8 @@ void Pause_Init(void)
 	myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
 	Select = CP_Sound_Load("Assets/Audio/Select.wav");
 
-	buttons[0] = (Button){ "Yes", 650.0f, 550.0f, 280.0f, 70.0f };
-	buttons[1] = (Button){ "No", 950.0f, 550.0f, 280.0f, 70.0f };
+	buttons[0] = (Button){ "Yes", 650.0f, 550.0f, 260.0f, 70.0f };
+	buttons[1] = (Button){ "No", 950.0f, 550.0f, 260.0f, 70.0f };
 }
 
 static void Draw_Menu_Button(Button b, int isHovered)
