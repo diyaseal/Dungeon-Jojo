@@ -27,6 +27,12 @@ typedef struct {
     int active;
 } Enemy;
 
+typedef struct {
+    float x, y, w, h;
+    int type;     // 0 = red, 1 = blue, 2 = green
+    int active;
+} Potion;
+
 // ----------------------------------------------------------
 //  GLOBALS
 // ----------------------------------------------------------
@@ -40,7 +46,7 @@ CP_Image heartImage;
 CP_Image playerImage;
 CP_Image dirtImage;
 CP_Image enemyImage;
-
+CP_Image red_pot, blue_pot, green_pot;
 // Layout values for walls
 float brickWidth, brickHeight;
 float openingStart, openingWidth;
@@ -58,6 +64,10 @@ Enemy enemies[MAX_ENEMIES];
 float enemySpawnTimer = 0.0f;     // seconds since last spawn
 float enemySpawnEvery = 1.2f;     // seconds between spawns
 int   spawnFromTopNext = 1;       // alternate top/bottom
+
+// Potion system
+#define MAX_POTIONS 10
+Potion potions[MAX_POTIONS];
 
 // ---- Melee attack (SPACE) ----
 float attackTimer = 0.0f;     // time left in the active swing
@@ -109,6 +119,29 @@ static void SpawnEnemy(float windowWidth, float windowHeight)
     enemies[idx].active = 1;
 }
 
+static void SpawnPotion(float x, float y)
+{
+    // 20% chance to drop a potion
+    if ((rand() % 100) >= 20) return;
+
+    // Find a free potion slot
+    int idx = -1;
+    for (int i = 0; i < MAX_POTIONS; i++) {
+        if (!potions[i].active) { idx = i; break; }
+    }
+    if (idx < 0) return; // pool full
+
+    // Randomly choose potion type (0=red, 1=blue, 2=green)
+    int potionType = rand() % 3;
+
+    potions[idx].x = x;
+    potions[idx].y = y;
+    potions[idx].w = 50.0f;
+    potions[idx].h = 50.0f;
+    potions[idx].type = potionType;
+    potions[idx].active = 1;
+}
+
 // ----------------------------------------------------------
 //  GAME LIFECYCLE
 // ----------------------------------------------------------
@@ -123,6 +156,12 @@ void Game_Init(void)
     playerImage = CP_Image_Load("Assets/Graphics/player.png");
     dirtImage = CP_Image_Load("Assets/Graphics/dirt.png");
     enemyImage = CP_Image_Load("Assets/Graphics/enemy.png"); // <- add enemy sprite
+
+    // Load potion images
+    red_pot = CP_Image_Load("Assets/Graphics/red.png");
+    blue_pot = CP_Image_Load("Assets/Graphics/blue.png");
+    green_pot = CP_Image_Load("Assets/Graphics/green.png");
+
 
     // Initialize player
     player.x = windowWidth / 2.0f;
@@ -182,6 +221,10 @@ void Game_Init(void)
 
 void Game_Update(void)
 {
+    //test for win game state
+    if (CP_Input_KeyTriggered('M')) {
+        CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
+    }
     float windowWidth = CP_System_GetWindowWidth();
     float windowHeight = CP_System_GetWindowHeight();
 
@@ -325,6 +368,8 @@ void Game_Update(void)
 
             if (distance <= attackRadius) {
                 enemies[i].active = 0;  // kill enemy
+                SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
+                    enemies[i].y + enemies[i].h / 2.0f - 25.0f);
                 continue;
             }
         }
@@ -349,6 +394,32 @@ void Game_Update(void)
                 // Hook up your death screen here if desired
                 CP_Engine_SetNextGameState(Death_Init, Death_Update, Death_Exit);
             }
+        }
+    }
+
+    // ---- POTION UPDATE AND COLLISION
+    for (int i = 0; i < MAX_POTIONS; i++) {
+        if (!potions[i].active) continue;
+
+        // Draw potion based on type
+        CP_Image potionImage;
+        if (potions[i].type == 0) potionImage = red_pot;
+        else if (potions[i].type == 1) potionImage = blue_pot;
+        else potionImage = green_pot;
+
+        CP_Image_Draw(potionImage, potions[i].x, potions[i].y, potions[i].w, potions[i].h, 255);
+
+        // Check collision with player
+        if (RectOverlap(player.x, player.y, player.width, player.height,
+            potions[i].x, potions[i].y, potions[i].w, potions[i].h)) {
+            // Apply potion effect based on type
+            // Red = heal, Blue = speed boost, Green = damage boost (implement as needed)
+            if (potions[i].type == 0) { // Red potion - heal
+                if (lives < 3) lives += 1;
+            }
+            // Add other potion effects here as needed
+
+            potions[i].active = 0; // Remove potion
         }
     }
 
@@ -382,4 +453,7 @@ void Game_Exit(void)
     CP_Image_Free(playerImage);
     CP_Image_Free(dirtImage);
     CP_Image_Free(enemyImage);
+    CP_Image_Free(red_pot);
+    CP_Image_Free(blue_pot);
+    CP_Image_Free(green_pot);
 }
