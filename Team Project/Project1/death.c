@@ -5,6 +5,7 @@
 #include "stdlib.h"
 
 CP_Font myFont;
+CP_Sound Select;
 
 typedef struct {
     const char* text;
@@ -14,8 +15,6 @@ typedef struct {
 } Button;
 
 Button buttons[2];
-
-CP_Sound Select;
 
 static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
 {
