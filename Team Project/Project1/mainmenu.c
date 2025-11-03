@@ -129,7 +129,7 @@ void Main_Menu_Update(void)
     }
 
     // --- Decorative pixel art ---
-    CP_Image ghost = CP_Image_Load("Assets/Graphics/ghost.png");
+    CP_Image ghost = CP_Image_Load("Assets/Graphics/enemy.png");
     CP_Image spider = CP_Image_Load("Assets/Graphics/spider.png");
     CP_Image golem = CP_Image_Load("Assets/Graphics/golem.png");
 
