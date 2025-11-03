@@ -295,19 +295,9 @@ void Game_Update(void)
     }
     if (iframes > 0.0f) iframes -= dt;
 
-    // ---- Compute attack hitbox (valid while attackTimer > 0)
-    float ax = 0.0f, ay = 0.0f, aw = 0.0f, ah = 0.0f;
-    if (attackTimer > 0.0f) {
-        aw = attackRange;
-        ah = attackHeight;
-        ay = player.y + (player.height - ah) * 0.5f;
-        if (facingRight) {
-            ax = player.x + player.width;  // in front on right
-        }
-        else {
-            ax = player.x - aw;            // in front on left
-        }
-    }
+    float playerCenterX = player.x + player.width / 2.0f;
+    float playerCenterY = player.y + player.height / 2.0f;
+    float attackRadius = 190.0f; // Circle radius
 
     for (int i = 0; i < MAX_ENEMIES; i++) {
         if (!enemies[i].active) continue;
@@ -323,11 +313,26 @@ void Game_Update(void)
         }
 
         // ---- MELEE HIT CHECK (kill enemy if inside attack hitbox)
-        if (attackTimer > 0.0f &&
-            RectOverlap(ax, ay, aw, ah, enemies[i].x, enemies[i].y, enemies[i].w, enemies[i].h)) {
-            enemies[i].active = 0;  // kill enemy
-            // optional: score/sfx/particles
-            continue;
+        if (attackTimer > 0.0f) {
+            // Enemy center point
+            float enemyCenterX = enemies[i].x + enemies[i].w / 2.0f;
+            float enemyCenterY = enemies[i].y + enemies[i].h / 2.0f;
+
+            // Distance from player to enemy
+            float dx = enemyCenterX - playerCenterX;
+            float dy = enemyCenterY - playerCenterY;
+            float distance = sqrtf(dx * dx + dy * dy);
+
+            if (distance <= attackRadius) {
+                enemies[i].active = 0;  // kill enemy
+                continue;
+            }
+        }
+        // ---- Visualize circular attack range
+        if (attackTimer > 0.0f) {
+            int alpha = (int)(180.0f * (attackTimer / 0.12f));
+            CP_Settings_Fill(CP_Color_Create(255, 200, 100, alpha));
+            CP_Graphics_DrawCircle(playerCenterX, playerCenterY, attackRadius);
         }
 
         // draw
