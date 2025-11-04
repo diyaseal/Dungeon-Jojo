@@ -3,6 +3,7 @@
 #include "game.h"
 #include "end_credits.h"
 #include "controls.h"
+#include "axe.h"
 
 // Button properties
 typedef struct {
@@ -113,7 +114,7 @@ void Main_Menu_Update(void)
             {
                 CP_Sound_Play(Select);
                 if (i == 0) {
-                    CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+                    CP_Engine_SetNextGameState(Axe_Init, Axe_Update, Axe_Exit);
                 }
                 else if (i == 1) {
                     CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
@@ -140,8 +141,8 @@ void Main_Menu_Update(void)
     CP_Image_Draw(ghost, 370, 220, 62, 62, 255);
     CP_Image_Draw(spider, 1000, 370, 62, 62, 255);
     CP_Image_Draw(golem, 1220, 80, 62, 62, 255);
-    CP_Image_DrawAdvanced(sword, CP_System_GetWindowWidth()/4.7f, CP_System_GetWindowHeight()/1.6f, -500, 500, 255, 30.0f);
-    CP_Image_DrawAdvanced(axe, CP_System_GetWindowWidth() / 1.2f, CP_System_GetWindowHeight()/ 1.6f, 400, 400, 255, 330.0f);
+    CP_Image_DrawAdvanced(sword, CP_System_GetWindowWidth() / 4.7f, CP_System_GetWindowHeight() / 1.6f, -500, 500, 255, 30.0f);
+    CP_Image_DrawAdvanced(axe, CP_System_GetWindowWidth() / 1.2f, CP_System_GetWindowHeight() / 1.6f, 400, 400, 255, 330.0f);
 }
 
 void Main_Menu_Exit(void)

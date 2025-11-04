@@ -26,7 +26,7 @@ typedef struct {
     float speed;
     int dirY;     // +1 = down (from top), -1 = up (from bottom)
     int active;
-	int type;       // 0 = ghost, 1 = golem, 2 = spider
+    int type;       // 0 = ghost, 1 = golem, 2 = spider
 } Enemy;
 
 typedef struct {
@@ -44,13 +44,20 @@ typedef struct {
     int isPlaying;
 } Animation;
 
+// Weapon stats struct
+typedef struct {
+    float attackRadius;
+    float attackCooldown;
+    float attackDuration;
+} WeaponStats;
+
 // ----------------------------------------------------------
 //  GLOBALS
 // ----------------------------------------------------------
 Player player;
 Wall walls[20];
 int wallCount = 0;
-int shouldResetGame = 0;
+int shouldResetGame = 0, weapon = 0;
 
 // Images
 static CP_Image gameWallImage;
@@ -60,8 +67,13 @@ static CP_Image gameEnemyImage;
 static CP_Image gameEnemyImage1;
 static CP_Image gameEnemyImage2;
 static CP_Image gameRed_pot, gameBlue_pot, gameGreen_pot;
-// Player animation frames (5 total including default state)
-static CP_Image playerFrames[5];
+
+// Player animation frames for different weapons
+static CP_Image swordFrames[5];
+static CP_Image daggerFrames[5];
+static CP_Image axeFrames[5];
+static CP_Image* currentWeaponFrames;
+
 // Layout values for walls
 float brickWidth, brickHeight;
 float openingStart, openingWidth;
@@ -86,11 +98,11 @@ Potion potions[MAX_POTIONS];
 
 // ---- Melee attack (SPACE) ----
 float attackTimer = 0.0f;     // time left in the active swing
-float attackCooldown = 0.40f;   // delay between swings
 float attackCDTimer = 0.0f;     // cooldown timer
-float attackRange = 90.0f;    // reach in front of player
-float attackHeight = 60.0f;    // hitbox height
 int   wasSpaceDown = 0;        // edge detector for SPACE
+
+// Weapon stats
+WeaponStats currentWeaponStats;
 
 // Player animation
 Animation playerAnimation;
@@ -134,7 +146,7 @@ static void SpawnEnemy(float windowWidth, float windowHeight)
     enemies[idx].h = eh;
     enemies[idx].speed = 2.5f + (float)rand() / (float)RAND_MAX * 2.0f; // 2.5..4.5 px/frame
     enemies[idx].dirY = fromTop ? +1 : -1;
-    enemies[idx].type = 0 + rand() % 3; // Random type between 0 and 3
+    enemies[idx].type = rand() % 3; // Random type between 0 and 2
     enemies[idx].active = 1;
 }
 
@@ -203,7 +215,7 @@ static void DrawPlayer(void)
         drawW = -player.width;
     }
 
-    CP_Image_Draw(playerFrames[playerAnimation.currentFrame], drawX, drawY, drawW, drawH, 255);
+    CP_Image_Draw(currentWeaponFrames[playerAnimation.currentFrame], drawX, drawY, drawW, drawH, 255);
 }
 
 // ----------------------------------------------------------
@@ -219,23 +231,64 @@ void Game_Init(void)
     gameHeartImage = CP_Image_Load("Assets/Graphics/heartfilled.png");
     gameDirtImage = CP_Image_Load("Assets/Graphics/dirt.png");
     gameEnemyImage = CP_Image_Load("Assets/Graphics/ghost.png");
-	gameEnemyImage1 = CP_Image_Load("Assets/Graphics/golem.png");
+    gameEnemyImage1 = CP_Image_Load("Assets/Graphics/golem.png");
     gameEnemyImage2 = CP_Image_Load("Assets/Graphics/spider.png");
     gameRed_pot = CP_Image_Load("Assets/Graphics/red.png");
     gameBlue_pot = CP_Image_Load("Assets/Graphics/blue.png");
     gameGreen_pot = CP_Image_Load("Assets/Graphics/green.png");
 
-    // Load player animation frames (5 total frames)
-    playerFrames[0] = CP_Image_Load("Assets/Graphics/swing0.png"); // Idle/default state
-    playerFrames[1] = CP_Image_Load("Assets/Graphics/swing1.png"); // Attack frame 1
-    playerFrames[2] = CP_Image_Load("Assets/Graphics/swing2.png"); // Attack frame 2
-    playerFrames[3] = CP_Image_Load("Assets/Graphics/swing3.png"); // Attack frame 3
-    playerFrames[4] = CP_Image_Load("Assets/Graphics/swing4.png"); // Attack frame 4
+    // Load ALL weapon animation frames
+    // Sword frames
+    swordFrames[0] = CP_Image_Load("Assets/Graphics/Sword/swing0.png");
+    swordFrames[1] = CP_Image_Load("Assets/Graphics/Sword/swing1.png");
+    swordFrames[2] = CP_Image_Load("Assets/Graphics/Sword/swing2.png");
+    swordFrames[3] = CP_Image_Load("Assets/Graphics/Sword/swing3.png");
+    swordFrames[4] = CP_Image_Load("Assets/Graphics/Sword/swing4.png");
+
+    // Dagger frames
+    daggerFrames[0] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing0.png");
+    daggerFrames[1] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing1.png");
+    daggerFrames[2] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing2.png");
+    daggerFrames[3] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing3.png");
+    daggerFrames[4] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing4.png");
+
+    // Axe frames
+    axeFrames[0] = CP_Image_Load("Assets/Graphics/Axe/axeSwing0.png");
+    axeFrames[1] = CP_Image_Load("Assets/Graphics/Axe/axeSwing1.png");
+    axeFrames[2] = CP_Image_Load("Assets/Graphics/Axe/axeSwing2.png");
+    axeFrames[3] = CP_Image_Load("Assets/Graphics/Axe/axeSwing3.png");
+    axeFrames[4] = CP_Image_Load("Assets/Graphics/Axe/axeSwing4.png");
+
+    // Set weapon stats based on selected weapon
+    if (weapon == 1) { // Sword
+        currentWeaponStats.attackRadius = 190.0f;
+        currentWeaponStats.attackCooldown = 0.30f;
+        currentWeaponStats.attackDuration = 0.12f;
+        currentWeaponFrames = swordFrames;
+    }
+    else if (weapon == 2) { // Dagger
+        currentWeaponStats.attackRadius = 120.0f;  // Shorter range
+        currentWeaponStats.attackCooldown = 0.15f; // Faster attacks
+        currentWeaponStats.attackDuration = 0.08f; // Quicker animation
+        currentWeaponFrames = daggerFrames;
+    }
+    else if (weapon == 3) { // Axe
+        currentWeaponStats.attackRadius = 220.0f;  // Longer range
+        currentWeaponStats.attackCooldown = 0.50f; // Slower attacks
+        currentWeaponStats.attackDuration = 0.15f; // Slower animation
+        currentWeaponFrames = axeFrames;
+    }
+    else { // Default to sword if weapon is not set
+        currentWeaponStats.attackRadius = 190.0f;
+        currentWeaponStats.attackCooldown = 0.30f;
+        currentWeaponStats.attackDuration = 0.12f;
+        currentWeaponFrames = swordFrames;
+    }
 
     // Initialize player animation
     playerAnimation.totalFrames = 5;
     playerAnimation.currentFrame = 0; // Start with idle frame
-    playerAnimation.frameDuration = 0.08f;
+    playerAnimation.frameDuration = currentWeaponStats.attackDuration / 4.0f;
     playerAnimation.isPlaying = 0;
 
     static int firstTime = 1;
@@ -405,20 +458,21 @@ void Game_Update(void)
     float dt = CP_System_GetDt();
     if (dt < 0.0f) dt = 0.0f;
 
-    // Attack timers
+    // Attack timers - use weapon-specific values
     if (attackTimer > 0.0f) attackTimer -= dt;
     if (attackCDTimer > 0.0f) attackCDTimer -= dt;
 
     // SPACE rising-edge detection (portable alternative to KeyTriggered)
     int spaceDownNow = CP_Input_KeyDown(KEY_SPACE);
     if (spaceDownNow && !wasSpaceDown && attackCDTimer <= 0.0f) {
-        attackTimer = 0.12f;         // active frames
-        attackCDTimer = attackCooldown;
+        attackTimer = currentWeaponStats.attackDuration;         // Use weapon-specific duration
+        attackCDTimer = currentWeaponStats.attackCooldown;       // Use weapon-specific cooldown
         StartPlayerAttack();         // Start the player attack animation
     }
     wasSpaceDown = spaceDownNow;
 
-    // Update player animation
+    // Update player animation with weapon-specific timing
+    playerAnimation.frameDuration = currentWeaponStats.attackDuration / 4.0f;
     UpdatePlayerAnimation();
 
     enemySpawnTimer += dt;
@@ -430,7 +484,6 @@ void Game_Update(void)
 
     float playerCenterX = player.x + player.width / 2.0f;
     float playerCenterY = player.y + player.height / 2.0f;
-    float attackRadius = 190.0f; // Circle radius
 
     for (int i = 0; i < MAX_ENEMIES; i++) {
         if (!enemies[i].active) continue;
@@ -456,22 +509,22 @@ void Game_Update(void)
             float dy = enemyCenterY - playerCenterY;
             float distance = sqrtf(dx * dx + dy * dy);
 
-            if (distance <= attackRadius) {
+            // Use weapon-specific attack radius
+            if (distance <= currentWeaponStats.attackRadius) {
                 enemies[i].active = 0;  // kill enemy
                 SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
                     enemies[i].y + enemies[i].h / 2.0f - 25.0f);
                 continue;
             }
         }
-        // ---- Visualize circular attack range
+        // ---- Visualize circular attack range with weapon-specific radius
         if (attackTimer > 0.0f) {
-            int alpha = (int)(180.0f * (attackTimer / 0.12f));
+            int alpha = (int)(180.0f * (attackTimer / currentWeaponStats.attackDuration));
             CP_Settings_Fill(CP_Color_Create(255, 200, 100, alpha));
-            CP_Graphics_DrawCircle(playerCenterX, playerCenterY, attackRadius);
+            CP_Graphics_DrawCircle(playerCenterX, playerCenterY, currentWeaponStats.attackRadius);
         }
-        
 
-        // draw
+        // draw enemy based on type
         CP_Image currentEnemyImage = gameEnemyImage;
         if (enemies[i].type == 0) {
             currentEnemyImage = gameEnemyImage;
@@ -492,8 +545,6 @@ void Game_Update(void)
             iframes = 0.9f;         // brief invulnerability
             enemies[i].active = 0;  // remove the one that hit
             if (lives <= 0) {
-                // Hook up your death screen here if desired
-                /*CP_Sound_Play(Lose);*/
                 CP_Engine_SetNextGameState(Death_Init, Death_Update, Death_Exit);
             }
         }
@@ -515,7 +566,6 @@ void Game_Update(void)
         if (RectOverlap(player.x, player.y, player.width, player.height,
             potions[i].x, potions[i].y, potions[i].w, potions[i].h)) {
             // Apply potion effect based on type
-            // Red = heal, Blue = speed boost, Green = damage boost (implement as needed)
             if (potions[i].type == 0) { // Red potion - heal
                 if (lives < 3) lives += 1;
             }
@@ -549,8 +599,10 @@ void Game_Exit(void)
     CP_Image_Free(gameBlue_pot);
     CP_Image_Free(gameGreen_pot);
 
-    // Free player animation frames
+    // Free ALL weapon animation frames
     for (int i = 0; i < 5; i++) {
-        CP_Image_Free(playerFrames[i]);
+        CP_Image_Free(swordFrames[i]);
+        CP_Image_Free(daggerFrames[i]);
+        CP_Image_Free(axeFrames[i]);
     }
 }

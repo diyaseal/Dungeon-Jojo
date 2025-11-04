@@ -96,7 +96,9 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="axe.c" />
     <ClCompile Include="controls.c" />
+    <ClCompile Include="dagger.c" />
     <ClCompile Include="death.c" />
     <ClCompile Include="end_credits.c" />
     <ClCompile Include="game.c" />
@@ -104,18 +106,22 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="mainmenu.c" />
     <ClCompile Include="pause.c" />
     <ClCompile Include="school_credits.c" />
+    <ClCompile Include="sword.c" />
     <ClCompile Include="team_credits.c" />
     <ClCompile Include="utils.c" />
     <ClCompile Include="won.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="axe.h" />
     <ClInclude Include="controls.h" />
+    <ClInclude Include="dagger.h" />
     <ClInclude Include="death.h" />
     <ClInclude Include="end_credits.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="mainmenu.h" />
     <ClInclude Include="pause.h" />
     <ClInclude Include="school_credits.h" />
+    <ClInclude Include="sword.h" />
     <ClInclude Include="team_credits.h" />
     <ClInclude Include="utils.h" />
     <ClInclude Include="won.h" />

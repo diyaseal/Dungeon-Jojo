@@ -48,6 +48,15 @@
     <ClCompile Include="pause.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="sword.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="axe.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="dagger.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="controls.h">
@@ -78,6 +87,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="pause.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sword.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="axe.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="dagger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
