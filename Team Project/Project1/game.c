@@ -34,6 +34,15 @@ typedef struct {
     int active;
 } Potion;
 
+// Animation struct
+typedef struct {
+    int totalFrames;
+    int currentFrame;
+    float frameTimer;
+    float frameDuration;
+    int isPlaying;
+} Animation;
+
 // ----------------------------------------------------------
 //  GLOBALS
 // ----------------------------------------------------------
@@ -43,12 +52,13 @@ int wallCount = 0;
 int shouldResetGame = 0;
 
 // Images
-CP_Image wallImage;
-CP_Image heartImage;
-CP_Image playerImage;
-CP_Image dirtImage;
-CP_Image enemyImage;
-CP_Image red_pot, blue_pot, green_pot;
+static CP_Image gameWallImage;
+static CP_Image gameHeartImage;
+static CP_Image gameDirtImage;
+static CP_Image gameEnemyImage;
+static CP_Image gameRed_pot, gameBlue_pot, gameGreen_pot;
+// Player animation frames (5 total including default state)
+static CP_Image playerFrames[5];
 // Layout values for walls
 float brickWidth, brickHeight;
 float openingStart, openingWidth;
@@ -78,6 +88,9 @@ float attackCDTimer = 0.0f;     // cooldown timer
 float attackRange = 90.0f;    // reach in front of player
 float attackHeight = 60.0f;    // hitbox height
 int   wasSpaceDown = 0;        // edge detector for SPACE
+
+// Player animation
+Animation playerAnimation;
 
 // ----------------------------------------------------------
 //  HELPERS
@@ -144,6 +157,51 @@ static void SpawnPotion(float x, float y)
     potions[idx].active = 1;
 }
 
+// Player animation helpers
+static void StartPlayerAttack(void)
+{
+    playerAnimation.currentFrame = 1; // Start at frame 1 (skip idle frame 0)
+    playerAnimation.frameTimer = 0.0f;
+    playerAnimation.isPlaying = 1;
+}
+
+static void UpdatePlayerAnimation(void)
+{
+    if (!playerAnimation.isPlaying) {
+        // When not attacking, show idle frame (frame 0)
+        playerAnimation.currentFrame = 0;
+        return;
+    }
+
+    float dt = CP_System_GetDt();
+    playerAnimation.frameTimer += dt;
+
+    if (playerAnimation.frameTimer >= playerAnimation.frameDuration) {
+        playerAnimation.frameTimer = 0.0f;
+        playerAnimation.currentFrame++;
+
+        if (playerAnimation.currentFrame >= playerAnimation.totalFrames) {
+            playerAnimation.currentFrame = 0; // Return to idle
+            playerAnimation.isPlaying = 0; // Animation finished
+        }
+    }
+}
+
+static void DrawPlayer(void)
+{
+    float drawX = player.x;
+    float drawY = player.y;
+    float drawW = player.width;
+    float drawH = player.height;
+
+    if (!facingRight) {
+        drawX += player.width;
+        drawW = -player.width;
+    }
+
+    CP_Image_Draw(playerFrames[playerAnimation.currentFrame], drawX, drawY, drawW, drawH, 255);
+}
+
 // ----------------------------------------------------------
 //  GAME LIFECYCLE
 // ----------------------------------------------------------
@@ -152,27 +210,37 @@ void Game_Init(void)
     float windowWidth = CP_System_GetWindowWidth();
     float windowHeight = CP_System_GetWindowHeight();
 
-    // Load image assets (adjust paths if yours differ)
-    wallImage = CP_Image_Load("Assets/Graphics/wall.png");
-    heartImage = CP_Image_Load("Assets/Graphics/heartfilled.png");
-    playerImage = CP_Image_Load("Assets/Graphics/player.png");
-    dirtImage = CP_Image_Load("Assets/Graphics/dirt.png");
-    enemyImage = CP_Image_Load("Assets/Graphics/enemy.png"); // <- add enemy sprite
+    // Load image assets
+    gameWallImage = CP_Image_Load("Assets/Graphics/wall.png");
+    gameHeartImage = CP_Image_Load("Assets/Graphics/heartfilled.png");
+    gameDirtImage = CP_Image_Load("Assets/Graphics/dirt.png");
+    gameEnemyImage = CP_Image_Load("Assets/Graphics/enemy.png");
+    gameRed_pot = CP_Image_Load("Assets/Graphics/red.png");
+    gameBlue_pot = CP_Image_Load("Assets/Graphics/blue.png");
+    gameGreen_pot = CP_Image_Load("Assets/Graphics/green.png");
 
-    // Load potion images
-    red_pot = CP_Image_Load("Assets/Graphics/red.png");
-    blue_pot = CP_Image_Load("Assets/Graphics/blue.png");
-    green_pot = CP_Image_Load("Assets/Graphics/green.png");
+    // Load player animation frames (5 total frames)
+    playerFrames[0] = CP_Image_Load("Assets/Graphics/swing0.png"); // Idle/default state
+    playerFrames[1] = CP_Image_Load("Assets/Graphics/swing1.png"); // Attack frame 1
+    playerFrames[2] = CP_Image_Load("Assets/Graphics/swing2.png"); // Attack frame 2
+    playerFrames[3] = CP_Image_Load("Assets/Graphics/swing3.png"); // Attack frame 3
+    playerFrames[4] = CP_Image_Load("Assets/Graphics/swing4.png"); // Attack frame 4
+
+    // Initialize player animation
+    playerAnimation.totalFrames = 5;
+    playerAnimation.currentFrame = 0; // Start with idle frame
+    playerAnimation.frameDuration = 0.08f;
+    playerAnimation.isPlaying = 0;
 
     static int firstTime = 1;
     if (firstTime || shouldResetGame) {
         firstTime = 0;
 
-        // Initialize player
+        // Initialize player - SCALED 2x (assuming original swing0.png is 80x80)
         player.x = windowWidth / 2.0f;
         player.y = windowHeight / 2.0f;
-        player.width = 100.0f;
-        player.height = 100.0f;
+        player.width = 160.0f;  // 2x scale (80 * 2)
+        player.height = 160.0f; // 2x scale (80 * 2)
         player.speed = 5.0f;
 
         wallCount = 0;
@@ -293,7 +361,7 @@ void Game_Update(void)
         if (fabs(walls[i].y - newTopWallY) < 1.0f && walls[i].x < openingStart) {
             float dirtHeight = walls[i].height * 2.2f;
             float dirtY = walls[i].y - (dirtHeight - walls[i].height) - 15;
-            CP_Image_Draw(dirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
+            CP_Image_Draw(gameDirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
         }
     }
     // ---- Dirt behind TOP-RIGHT corner walls
@@ -301,7 +369,7 @@ void Game_Update(void)
         if (fabs(walls[i].y - newTopWallY) < 1.0f && walls[i].x >= rightWallStart) {
             float dirtHeight = walls[i].height * 2.2f;
             float dirtY = walls[i].y - (dirtHeight - walls[i].height) - 15;
-            CP_Image_Draw(dirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
+            CP_Image_Draw(gameDirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
         }
     }
     // ---- Dirt behind BOTTOM-LEFT corner walls
@@ -309,7 +377,7 @@ void Game_Update(void)
         if (fabs(walls[i].y - bottomWallY) < 1.0f && walls[i].x < openingStart) {
             float dirtHeight = walls[i].height * 2.2f;
             float dirtY = walls[i].y + walls[i].height - 60;
-            CP_Image_Draw(dirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
+            CP_Image_Draw(gameDirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
         }
     }
     // ---- Dirt behind BOTTOM-RIGHT corner walls
@@ -317,14 +385,14 @@ void Game_Update(void)
         if (fabs(walls[i].y - bottomWallY) < 1.0f && walls[i].x >= rightWallStart) {
             float dirtHeight = walls[i].height * 2.2f;
             float dirtY = walls[i].y + walls[i].height - 60;
-            CP_Image_Draw(dirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
+            CP_Image_Draw(gameDirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
         }
     }
 
     // ---- Draw walls
     CP_Settings_ImageMode(CP_POSITION_CORNER);
     for (int i = 0; i < wallCount; i++) {
-        CP_Image_Draw(wallImage, walls[i].x, walls[i].y, walls[i].width + 1, walls[i].height + 1, 255);
+        CP_Image_Draw(gameWallImage, walls[i].x, walls[i].y, walls[i].width + 1, walls[i].height + 1, 255);
     }
 
     // ---- ENEMY SPAWN/UPDATE/COLLISION
@@ -340,8 +408,12 @@ void Game_Update(void)
     if (spaceDownNow && !wasSpaceDown && attackCDTimer <= 0.0f) {
         attackTimer = 0.12f;         // active frames
         attackCDTimer = attackCooldown;
+        StartPlayerAttack();         // Start the player attack animation
     }
     wasSpaceDown = spaceDownNow;
+
+    // Update player animation
+    UpdatePlayerAnimation();
 
     enemySpawnTimer += dt;
     if (enemySpawnTimer >= enemySpawnEvery) {
@@ -393,7 +465,7 @@ void Game_Update(void)
         }
 
         // draw
-        CP_Image_Draw(enemyImage, enemies[i].x, enemies[i].y, enemies[i].w, enemies[i].h, 255);
+        CP_Image_Draw(gameEnemyImage, enemies[i].x, enemies[i].y, enemies[i].w, enemies[i].h, 255);
 
         // ---- PLAYER DAMAGE CHECK (AABB)
         if (iframes <= 0.0f &&
@@ -404,6 +476,7 @@ void Game_Update(void)
             enemies[i].active = 0;  // remove the one that hit
             if (lives <= 0) {
                 // Hook up your death screen here if desired
+                /*CP_Sound_Play(Lose);*/
                 CP_Engine_SetNextGameState(Death_Init, Death_Update, Death_Exit);
             }
         }
@@ -415,9 +488,9 @@ void Game_Update(void)
 
         // Draw potion based on type
         CP_Image potionImage;
-        if (potions[i].type == 0) potionImage = red_pot;
-        else if (potions[i].type == 1) potionImage = blue_pot;
-        else potionImage = green_pot;
+        if (potions[i].type == 0) potionImage = gameRed_pot;
+        else if (potions[i].type == 1) potionImage = gameBlue_pot;
+        else potionImage = gameGreen_pot;
 
         CP_Image_Draw(potionImage, potions[i].x, potions[i].y, potions[i].w, potions[i].h, 255);
 
@@ -440,32 +513,25 @@ void Game_Update(void)
     for (int i = 0; i < lives; i++) {
         float heartX = 40.0f + i * 80.0f;
         float heartY = 40.0f;
-        CP_Image_Draw(heartImage, heartX - heartSize / 2.0f, heartY - heartSize / 2.0f, heartSize, heartSize, 255);
+        CP_Image_Draw(gameHeartImage, heartX - heartSize / 2.0f, heartY - heartSize / 2.0f, heartSize, heartSize, 255);
     }
 
-    // ---- (Optional) visualize the attack hitbox for debugging
-    // if (attackTimer > 0.0f) {
-    //     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 60));
-    //     CP_Graphics_DrawRect(ax, ay, aw, ah);
-    // }
-
-    // ---- Draw player (flip by negative width when facing left)
-    float drawX = player.x;
-    float drawY = player.y;
-    float drawW = player.width;
-    float drawH = player.height;
-    if (!facingRight) { drawX += player.width; drawW = -player.width; }
-    CP_Image_Draw(playerImage, drawX, drawY, drawW, drawH, 255);
+    // ---- Draw player
+    DrawPlayer();
 }
 
 void Game_Exit(void)
 {
-    CP_Image_Free(wallImage);
-    CP_Image_Free(heartImage);
-    CP_Image_Free(playerImage);
-    CP_Image_Free(dirtImage);
-    CP_Image_Free(enemyImage);
-    CP_Image_Free(red_pot);
-    CP_Image_Free(blue_pot);
-    CP_Image_Free(green_pot);
+    CP_Image_Free(gameWallImage);
+    CP_Image_Free(gameHeartImage);
+    CP_Image_Free(gameDirtImage);
+    CP_Image_Free(gameEnemyImage);
+    CP_Image_Free(gameRed_pot);
+    CP_Image_Free(gameBlue_pot);
+    CP_Image_Free(gameGreen_pot);
+
+    // Free player animation frames
+    for (int i = 0; i < 5; i++) {
+        CP_Image_Free(playerFrames[i]);
+    }
 }

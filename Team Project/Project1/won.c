@@ -15,7 +15,7 @@ typedef struct {
 
 Button buttons[2];
 
-CP_Sound Select;
+CP_Sound Select, Win;
 
 static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
 {
@@ -29,6 +29,8 @@ void Won_Init(void)
 {
     myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     Select = CP_Sound_Load("Assets/Audio/Select.wav");
+    Win = CP_Sound_Load("Assets/Audio/victory.wav");
+    CP_Sound_Play(Win);
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
@@ -96,7 +98,7 @@ void Won_Update(void)
                     CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
                 }
                 else if (i == 1) {
-                    CP_Engine_Terminate();
+                    CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
                 }
             }
         }
@@ -106,4 +108,5 @@ void Won_Update(void)
 void Won_Exit(void)
 {
     CP_Font_Free(myFont);
+    CP_Sound_Free(Win);
 }

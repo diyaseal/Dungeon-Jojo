@@ -6,6 +6,7 @@
 
 CP_Font myFont;
 CP_Sound Select;
+CP_Sound Lose;
 
 typedef struct {
     const char* text;
@@ -28,6 +29,8 @@ void Death_Init(void)
 {
     myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     Select = CP_Sound_Load("Assets/Audio/Select.wav");
+    Lose = CP_Sound_Load("Assets/Audio/lose.wav");
+    CP_Sound_Play(Lose);
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
@@ -94,7 +97,7 @@ void Death_Update(void)
                     CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
                 }
                 else if (i == 1) {
-                    CP_Engine_Terminate();
+                    CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
                 }
             }
         }
@@ -104,4 +107,5 @@ void Death_Update(void)
 void Death_Exit(void)
 {
     CP_Font_Free(myFont);
+    CP_Sound_Free(Lose);
 }
