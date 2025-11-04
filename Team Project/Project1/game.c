@@ -26,6 +26,7 @@ typedef struct {
     float speed;
     int dirY;     // +1 = down (from top), -1 = up (from bottom)
     int active;
+	int type;       // 0 = ghost, 1 = golem, 2 = spider
 } Enemy;
 
 typedef struct {
@@ -56,6 +57,8 @@ static CP_Image gameWallImage;
 static CP_Image gameHeartImage;
 static CP_Image gameDirtImage;
 static CP_Image gameEnemyImage;
+static CP_Image gameEnemyImage1;
+static CP_Image gameEnemyImage2;
 static CP_Image gameRed_pot, gameBlue_pot, gameGreen_pot;
 // Player animation frames (5 total including default state)
 static CP_Image playerFrames[5];
@@ -83,7 +86,7 @@ Potion potions[MAX_POTIONS];
 
 // ---- Melee attack (SPACE) ----
 float attackTimer = 0.0f;     // time left in the active swing
-float attackCooldown = 0.30f;   // delay between swings
+float attackCooldown = 0.40f;   // delay between swings
 float attackCDTimer = 0.0f;     // cooldown timer
 float attackRange = 90.0f;    // reach in front of player
 float attackHeight = 60.0f;    // hitbox height
@@ -131,6 +134,7 @@ static void SpawnEnemy(float windowWidth, float windowHeight)
     enemies[idx].h = eh;
     enemies[idx].speed = 2.5f + (float)rand() / (float)RAND_MAX * 2.0f; // 2.5..4.5 px/frame
     enemies[idx].dirY = fromTop ? +1 : -1;
+    enemies[idx].type = 0 + rand() % 3; // Random type between 0 and 3
     enemies[idx].active = 1;
 }
 
@@ -214,7 +218,9 @@ void Game_Init(void)
     gameWallImage = CP_Image_Load("Assets/Graphics/wall.png");
     gameHeartImage = CP_Image_Load("Assets/Graphics/heartfilled.png");
     gameDirtImage = CP_Image_Load("Assets/Graphics/dirt.png");
-    gameEnemyImage = CP_Image_Load("Assets/Graphics/enemy.png");
+    gameEnemyImage = CP_Image_Load("Assets/Graphics/ghost.png");
+	gameEnemyImage1 = CP_Image_Load("Assets/Graphics/golem.png");
+    gameEnemyImage2 = CP_Image_Load("Assets/Graphics/spider.png");
     gameRed_pot = CP_Image_Load("Assets/Graphics/red.png");
     gameBlue_pot = CP_Image_Load("Assets/Graphics/blue.png");
     gameGreen_pot = CP_Image_Load("Assets/Graphics/green.png");
@@ -463,9 +469,20 @@ void Game_Update(void)
             CP_Settings_Fill(CP_Color_Create(255, 200, 100, alpha));
             CP_Graphics_DrawCircle(playerCenterX, playerCenterY, attackRadius);
         }
+        
 
         // draw
-        CP_Image_Draw(gameEnemyImage, enemies[i].x, enemies[i].y, enemies[i].w, enemies[i].h, 255);
+        CP_Image currentEnemyImage = gameEnemyImage;
+        if (enemies[i].type == 0) {
+            currentEnemyImage = gameEnemyImage;
+        }
+        else if (enemies[i].type == 1) {
+            currentEnemyImage = gameEnemyImage1;
+        }
+        else {
+            currentEnemyImage = gameEnemyImage2;
+        }
+        CP_Image_Draw(currentEnemyImage, enemies[i].x, enemies[i].y, enemies[i].w, enemies[i].h, 255);
 
         // ---- PLAYER DAMAGE CHECK (AABB)
         if (iframes <= 0.0f &&
@@ -526,6 +543,8 @@ void Game_Exit(void)
     CP_Image_Free(gameHeartImage);
     CP_Image_Free(gameDirtImage);
     CP_Image_Free(gameEnemyImage);
+    CP_Image_Free(gameEnemyImage1);
+    CP_Image_Free(gameEnemyImage2);
     CP_Image_Free(gameRed_pot);
     CP_Image_Free(gameBlue_pot);
     CP_Image_Free(gameGreen_pot);

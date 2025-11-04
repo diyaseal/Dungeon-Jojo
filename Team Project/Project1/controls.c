@@ -111,7 +111,7 @@ void Controls_Update(void)
         }
     }
 
-    CP_Image player = CP_Image_Load("Assets/Graphics/player2.png");
+    CP_Image player = CP_Image_Load("Assets/Graphics/player1.png");
     CP_Image axe = CP_Image_Load("Assets/Graphics/axe_big.png");
 
     float dimension = 16.0f * 8.0f;
