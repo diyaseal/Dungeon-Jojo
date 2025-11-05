@@ -275,7 +275,7 @@ void Game_Init(void)
         currentWeaponFrames = swordFrames;
     }
     else if (weapon == 2) { // Dagger
-        currentWeaponStats.attackRadius = 120.0f;  // Shorter range
+        currentWeaponStats.attackRadius = 150.0f;  // Shorter range
         currentWeaponStats.attackCooldown = 0.15f; // Faster attacks
         currentWeaponStats.attackDuration = 0.08f; // Quicker animation
         currentWeaponFrames = daggerFrames;
