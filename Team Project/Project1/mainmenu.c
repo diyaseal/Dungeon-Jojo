@@ -130,12 +130,12 @@ void Main_Menu_Update(void)
     }
 
     // --- Decorative pixel art ---
-    CP_Image ghost = CP_Image_Load("Assets/Graphics/enemy.png");
-    CP_Image spider = CP_Image_Load("Assets/Graphics/spider.png");
-    CP_Image golem = CP_Image_Load("Assets/Graphics/golem.png");
+    CP_Image ghost = CP_Image_Load("Assets/Graphics/MainMenu/enemy.png");
+    CP_Image spider = CP_Image_Load("Assets/Graphics/MainMenu/spider.png");
+    CP_Image golem = CP_Image_Load("Assets/Graphics/MainMenu/golem.png");
 
-    CP_Image sword = CP_Image_Load("Assets/Graphics/sword_big.png");
-    CP_Image axe = CP_Image_Load("Assets/Graphics/axe_big.png");
+    CP_Image sword = CP_Image_Load("Assets/Graphics/MainMenu/sword_big.png");
+    CP_Image axe = CP_Image_Load("Assets/Graphics/MainMenu/axe_big.png");
 
     // Draw icons
     CP_Image_Draw(ghost, 370, 220, 62, 62, 255);

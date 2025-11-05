@@ -95,12 +95,12 @@ static int Is_Mouse_Over_Arrow(ArrowButton arrow, float mouseX, float mouseY)
 void Dagger_Init(void)
 {
     Font = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
-    weaponDagger = CP_Image_Load("Assets/Graphics/Dagger.png");
+    weaponDagger = CP_Image_Load("Assets/Graphics/WeaponLoadout/Dagger.png");
 
-    rightArrow = CP_Image_Load("Assets/Graphics/RA.png");
-    RAhover = CP_Image_Load("Assets/Graphics/RAhover.png");
-    leftArrow = CP_Image_Load("Assets/Graphics/LA.png");
-    LAhover = CP_Image_Load("Assets/Graphics/LAhover.png");
+    rightArrow = CP_Image_Load("Assets/Graphics/Arrows/RA.png");
+    RAhover = CP_Image_Load("Assets/Graphics/Arrows/RAhover.png");
+    leftArrow = CP_Image_Load("Assets/Graphics/Arrows/LA.png");
+    LAhover = CP_Image_Load("Assets/Graphics/Arrows/LAhover.png");
 
     Select = CP_Sound_Load("Assets/Audio/Select.wav");
 

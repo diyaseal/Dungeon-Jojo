@@ -74,6 +74,10 @@ static CP_Image daggerFrames[5];
 static CP_Image axeFrames[5];
 static CP_Image* currentWeaponFrames;
 
+// Audio
+CP_Sound Hurt;
+CP_Sound Hit;
+
 // Layout values for walls
 float brickWidth, brickHeight;
 float openingStart, openingWidth;
@@ -227,15 +231,19 @@ void Game_Init(void)
     float windowHeight = CP_System_GetWindowHeight();
 
     // Load image assets
-    gameWallImage = CP_Image_Load("Assets/Graphics/wall.png");
-    gameHeartImage = CP_Image_Load("Assets/Graphics/heartfilled.png");
-    gameDirtImage = CP_Image_Load("Assets/Graphics/dirt.png");
-    gameEnemyImage = CP_Image_Load("Assets/Graphics/ghost.png");
-    gameEnemyImage1 = CP_Image_Load("Assets/Graphics/golem.png");
-    gameEnemyImage2 = CP_Image_Load("Assets/Graphics/spider.png");
-    gameRed_pot = CP_Image_Load("Assets/Graphics/red.png");
-    gameBlue_pot = CP_Image_Load("Assets/Graphics/blue.png");
-    gameGreen_pot = CP_Image_Load("Assets/Graphics/green.png");
+    gameWallImage = CP_Image_Load("Assets/Graphics/Game/wall.png");
+    gameHeartImage = CP_Image_Load("Assets/Graphics/Game/heartfilled.png");
+    gameDirtImage = CP_Image_Load("Assets/Graphics/Game/dirt.png");
+    gameEnemyImage = CP_Image_Load("Assets/Graphics/Game/ghost.png");
+    gameEnemyImage1 = CP_Image_Load("Assets/Graphics/Game/golem.png");
+    gameEnemyImage2 = CP_Image_Load("Assets/Graphics/Game/spider.png");
+    gameRed_pot = CP_Image_Load("Assets/Graphics/Game/red.png");
+    gameBlue_pot = CP_Image_Load("Assets/Graphics/Game/blue.png");
+    gameGreen_pot = CP_Image_Load("Assets/Graphics/Game/green.png");
+
+    // Audio
+    Hurt = CP_Sound_Load("Assets/Audio/Hurt.wav");
+    Hit = CP_Sound_Load("Assets/Audio/Hit.wav");
 
     // Load ALL weapon animation frames
     // Sword frames
@@ -468,6 +476,7 @@ void Game_Update(void)
         attackTimer = currentWeaponStats.attackDuration;         // Use weapon-specific duration
         attackCDTimer = currentWeaponStats.attackCooldown;       // Use weapon-specific cooldown
         StartPlayerAttack();         // Start the player attack animation
+        CP_Sound_Play(Hit);
     }
     wasSpaceDown = spaceDownNow;
 
@@ -544,6 +553,7 @@ void Game_Update(void)
             lives -= 1;
             iframes = 0.9f;         // brief invulnerability
             enemies[i].active = 0;  // remove the one that hit
+            CP_Sound_Play(Hurt);
             if (lives <= 0) {
                 CP_Engine_SetNextGameState(Death_Init, Death_Update, Death_Exit);
             }
