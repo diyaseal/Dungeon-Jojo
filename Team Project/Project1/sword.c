@@ -250,4 +250,8 @@ void Sword_Exit(void)
 {
     CP_Font_Free(Font);
     CP_Image_Free(weaponSword);
+    CP_Image_Free(rightArrow);
+    CP_Image_Free(RAhover);
+    CP_Image_Free(leftArrow);
+    CP_Image_Free(LAhover);
 }
