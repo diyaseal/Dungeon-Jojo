@@ -231,7 +231,7 @@ void Game_Init(void)
 
     // Load image assets
     gameWallImage = CP_Image_Load("Assets/Graphics/Game/wall.png");
-    gameHeartImage = CP_Image_Load("Assets/Graphics/Game/heartfilled.png");
+    gameHeartImage = CP_Image_Load("Assets/Graphics/Game/heart.png");
     gameDirtImage = CP_Image_Load("Assets/Graphics/Game/dirt.png");
     gameEnemyImage = CP_Image_Load("Assets/Graphics/Game/ghost.png");
     gameEnemyImage1 = CP_Image_Load("Assets/Graphics/Game/golem.png");
