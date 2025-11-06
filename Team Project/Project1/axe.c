@@ -199,8 +199,10 @@ void Axe_Update(void)
             {
                 CP_Sound_Play(Select);
                 if (i == 0) {
-                    weapon = 3;
-                    CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+                    weapon = 3;  
+                    CP_Sound_Play(Select);
+                    // goes to diyas loading screen for 5 sec then transitions to game 
+                    CP_Engine_SetNextGameState(Load_Init, Load_Update, Load_Exit);
                 }
                 else if (i == 1) {
                     CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
