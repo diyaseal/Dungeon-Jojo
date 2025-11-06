@@ -1,9 +1,11 @@
 #include "cprocessing.h"
-#include "mainmenu.h"
 #include "utils.h"
+#include "mainmenu.h"
 #include "sword.h"
 #include "dagger.h"
+#include "load.h"
 #include "game.h"
+#include <stdio.h>  // for sprintf_s / snprintf
 
 CP_Sound Select;
 CP_Font Font;

@@ -1,9 +1,9 @@
 #include "cprocessing.h"
 #include <stdio.h>
-#include "game.h"
 #include "end_credits.h"
 #include "controls.h"
 #include "axe.h"
+#include "game.h"
 
 // Button properties
 typedef struct {
