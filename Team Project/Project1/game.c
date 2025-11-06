@@ -6,14 +6,14 @@
 #include <time.h>
 #include "death.h"   // jo page
 #include "won.h"     // jo page
-#include "pause.h"
+#include "pause.h"   // jo page   
 
 // ----------------------------------------------------------
 //  STRUCTS
 // ----------------------------------------------------------
 typedef struct {
     float x, y, width, height;
-} Wall;
+} Wall; 
 
 typedef struct {
     float x, y;
@@ -42,7 +42,7 @@ typedef struct {
     float frameTimer;
     float frameDuration;
     int isPlaying;
-} Animation;
+} Animation; // struct for animation
 
 // Weapon stats struct
 typedef struct {
@@ -72,11 +72,17 @@ static CP_Image gameRed_pot, gameBlue_pot, gameGreen_pot;
 static CP_Image swordFrames[5];
 static CP_Image daggerFrames[5];
 static CP_Image axeFrames[5];
-static CP_Image* currentWeaponFrames;
+static CP_Image* currentWeaponFrames; // every weapon animation got 5 frames, 0-4
 
 // Audio
 CP_Sound Hurt;
 CP_Sound Hit;
+
+// Weapon stats
+WeaponStats currentWeaponStats;
+
+// Player animation
+Animation playerAnimation;
 
 // Layout values for walls
 float brickWidth, brickHeight;
@@ -104,12 +110,6 @@ Potion potions[MAX_POTIONS];
 float attackTimer = 0.0f;     // time left in the active swing
 float attackCDTimer = 0.0f;     // cooldown timer
 int   wasSpaceDown = 0;        // edge detector for SPACE
-
-// Weapon stats
-WeaponStats currentWeaponStats;
-
-// Player animation
-Animation playerAnimation;
 
 // ----------------------------------------------------------
 //  HELPERS
@@ -188,7 +188,7 @@ static void StartPlayerAttack(void)
 static void UpdatePlayerAnimation(void)
 {
     if (!playerAnimation.isPlaying) {
-        // When not attacking, show idle frame (frame 0)
+        // when not attacking, show idle frame (frame 0)
         playerAnimation.currentFrame = 0;
         return;
     }
