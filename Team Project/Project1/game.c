@@ -35,7 +35,6 @@ typedef struct {
     int active;
 } Potion;
 
-// Animation struct
 typedef struct {
     int totalFrames;
     int currentFrame;
@@ -609,7 +608,6 @@ void Game_Exit(void)
     CP_Image_Free(gameBlue_pot);
     CP_Image_Free(gameGreen_pot);
 
-    // Free ALL weapon animation frames
     for (int i = 0; i < 5; i++) {
         CP_Image_Free(swordFrames[i]);
         CP_Image_Free(daggerFrames[i]);
