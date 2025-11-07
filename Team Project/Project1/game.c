@@ -137,7 +137,7 @@ static int RectOverlap(float x1, float y1, float w1, float h1,
 static void SpawnEnemy(float windowWidth, float windowHeight)
 {
     // Size of enemy sprite + collider (tune to your art)
-    float ew = 72.0f, eh = 72.0f;
+    float ew = 72.0f, eh = 72.0f; // set enemy width and enemy height
 
     // find a free slot
     int idx = -1;
