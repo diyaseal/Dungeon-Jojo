@@ -347,7 +347,7 @@ void Game_Init(void)
     }
     else if (weapon == 3) { // Axe
         currentWeaponStats.attackRadius = 220.0f;  // Longer range
-        currentWeaponStats.attackCooldown = 0.90f; // Slower attacks
+        currentWeaponStats.attackCooldown = 0.60f; // Slower attacks
         currentWeaponStats.attackDuration = 0.15f; // Slower animation
         currentWeaponFrames = axeFrames;
 
@@ -355,7 +355,7 @@ void Game_Init(void)
     }
     else { // Default to sword if weapon is not set
         currentWeaponStats.attackRadius = 190.0f;
-        currentWeaponStats.attackCooldown = 0.50f;
+        currentWeaponStats.attackCooldown = 0.40f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
 
