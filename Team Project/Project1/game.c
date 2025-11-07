@@ -100,11 +100,12 @@ int lives = 3;
 float iframes = 0.0f; // seconds of invulnerability after a hit
 
 // Enemy system
-#define MAX_ENEMIES 24
+#define MAX_ENEMIES 3
 Enemy enemies[MAX_ENEMIES];
 float enemySpawnTimer = 0.0f;     // seconds since last spawn
-float enemySpawnEvery = 1.2f;     // seconds between spawns
 int   spawnFromTopNext = 1;       // alternate top/bottom
+float enemySpawnEvery = 1.2f;     // seconds between spawns (time between spawns)
+int   spawnFromTopNext = 1;       // alternate top/bottom spawns
 
 // Potion system
 #define MAX_POTIONS 10
@@ -120,7 +121,7 @@ float redPotionTimer = 0.0f;    // Red potion: decreased attack cooldown for 5 s
 float greenPotionTimer = 0.0f;  // Green potion: increased immunity for 3 seconds
 float bluePotionTimer = 0.0f;   // Blue potion: increased speed for 5 seconds
 
-// ---- Melee attack (SPACE) ----
+// ---- Melee attack (SPACE) ----// malee means combat fight 
 float attackTimer = 0.0f;     // time left in the active swing
 float attackCDTimer = 0.0f;     // cooldown timer
 int   wasSpaceDown = 0;        // edge detector for SPACE
