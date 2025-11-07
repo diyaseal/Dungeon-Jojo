@@ -1,7 +1,7 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "mainmenu.h"
-#include "game.h"
+#include "axe.h"
 #include <stdio.h>   // sprintf_s / snprintf
 
 // --- Assets / state ---
@@ -89,7 +89,7 @@ void Load_Update(void)
     // ---------- Transition to game ----------
     // After showing 3 filled hearts for a short moment, proceed to game
     if ((gTimer >= STEP_SECONDS * 3.0f + POST_DELAY_SEC)) {
-        CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+        CP_Engine_SetNextGameState(Axe_Init, Axe_Update, Axe_Exit);
     }
 }
 

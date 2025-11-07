@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "end_credits.h"
 #include "controls.h"
-#include "axe.h"
+#include "load.h"
 #include "game.h"
 
 // Button properties
@@ -130,7 +130,7 @@ void Main_Menu_Update(void)
             {
                 CP_Sound_Play(Select);
                 if (i == 0) {
-                    CP_Engine_SetNextGameState(Axe_Init, Axe_Update, Axe_Exit);
+                    CP_Engine_SetNextGameState(Load_Init, Load_Update, Load_Exit);
                 }
                 else if (i == 1) {
                     CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
