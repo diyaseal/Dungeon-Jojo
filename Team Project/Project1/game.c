@@ -334,34 +334,25 @@ void Game_Init(void)
         currentWeaponStats.attackCooldown = 0.50f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
-
-        baseAtkCD = 0.70f;
     }
     else if (weapon == 2) { // Dagger
-        currentWeaponStats.attackRadius = 150.0f;  // Shorter range
+        currentWeaponStats.attackRadius = 170.0f;  // Shorter range
         currentWeaponStats.attackCooldown = 0.20f; // Faster attacks
         currentWeaponStats.attackDuration = 0.08f; // Quicker animation
         currentWeaponFrames = daggerFrames;
-
-        baseAtkCD = 0.20f;
     }
     else if (weapon == 3) { // Axe
         currentWeaponStats.attackRadius = 220.0f;  // Longer range
         currentWeaponStats.attackCooldown = 0.60f; // Slower attacks
         currentWeaponStats.attackDuration = 0.15f; // Slower animation
         currentWeaponFrames = axeFrames;
-
-        baseAtkCD = 0.90f;
     }
     else { // Default to sword if weapon is not set
-        currentWeaponStats.attackRadius = 190.0f;
+        currentWeaponStats.attackRadius = 200.0f;
         currentWeaponStats.attackCooldown = 0.40f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
-
-        baseAtkCD = 0.70f;
     }
-
 
     // Initialize player animation
     playerAnimation.totalFrames = 5;
@@ -379,7 +370,6 @@ void Game_Init(void)
         player.width = 160.0f;  // 2x scale (80 * 2)
         player.height = 160.0f; // 2x scale (80 * 2)
         player.speed = 5.0f;
-
         wallCount = 0;
 
         // Setup walls - Top left corner walls (brick pattern)
