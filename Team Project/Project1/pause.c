@@ -100,7 +100,7 @@ void Pause_Update(void)
 				}
 				else if (i == 1) {
 					shouldResetGame = 0;
-					CP_Engine_SetNextGameState(Game_Init, Game_Update, NULL);
+					CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
 				}
 			}
 		}

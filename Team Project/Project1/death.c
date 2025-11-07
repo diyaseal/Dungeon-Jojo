@@ -8,6 +8,9 @@ CP_Font myFont;
 CP_Sound Select;
 CP_Sound Lose;
 
+static float centerX;
+static float startY;
+
 typedef struct {
     const char* text;
     float x, y, w, h;
@@ -32,8 +35,8 @@ void Death_Init(void)
     Lose = CP_Sound_Load("Assets/Audio/lose.wav");
     CP_Sound_Play(Lose);
 
-    float centerX = CP_System_GetWindowWidth() / 2.0f;
-    float startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
+    centerX = CP_System_GetWindowWidth() / 2.0f;
+    startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
     float gap = 130.0f;
 
     buttons[0] = (Button){ "Retry", centerX, startY, 380.0f, 90.0f,

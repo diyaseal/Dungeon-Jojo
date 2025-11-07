@@ -5,6 +5,9 @@
 #include "stdlib.h"
 
 CP_Font myFont;
+static float centerX;
+static float startY;
+
 
 typedef struct {
     const char* text;
@@ -32,8 +35,8 @@ void Won_Init(void)
     Win = CP_Sound_Load("Assets/Audio/victory.wav");
     CP_Sound_Play(Win);
 
-    float centerX = CP_System_GetWindowWidth() / 2.0f;
-    float startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
+    centerX = CP_System_GetWindowWidth() / 2.0f;
+    startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
     float gap = 130.0f;
 
     buttons[0] = (Button){ "Replay", centerX, startY, 380.0f, 90.0f,
@@ -109,4 +112,5 @@ void Won_Exit(void)
 {
     CP_Font_Free(myFont);
     CP_Sound_Free(Win);
+
 }

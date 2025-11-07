@@ -14,8 +14,15 @@ typedef struct {
 Button buttons[4];
 
 // Initializing font and audio
-CP_Font myFont;
-CP_Sound Select, Background;
+static CP_Font myFont;
+static CP_Sound Select, Background;
+
+// Initializing images
+static CP_Image ghost;
+static CP_Image spider;
+static CP_Image golem;
+static CP_Image sword;
+static CP_Image axe;
 
 // Helper function to check if mouse is over a button
 static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
@@ -37,6 +44,14 @@ void Main_Menu_Init(void)
     Select = CP_Sound_Load("Assets/Audio/Select.wav");
     Background = CP_Sound_LoadMusic("Assets/Audio/themesong.wav");
     CP_Sound_PlayAdvanced(Background, 0.02f, 1.0f, TRUE, CP_SOUND_GROUP_1);
+
+    // --- Decorative pixel art ---
+    ghost = CP_Image_Load("Assets/Graphics/MainMenu/ghost.png");
+    spider = CP_Image_Load("Assets/Graphics/MainMenu/spider.png");
+    golem = CP_Image_Load("Assets/Graphics/MainMenu/golem.png");
+
+    sword = CP_Image_Load("Assets/Graphics/MainMenu/sword_big.png");
+    axe = CP_Image_Load("Assets/Graphics/MainMenu/axe_big.png");
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float startY = CP_System_GetWindowHeight() / 2.0f + 30.0f;
@@ -68,6 +83,7 @@ static void Draw_Menu_Button(Button b, int isHovered)
     CP_Settings_TextSize(80.0f);
     CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
     CP_Font_DrawText(b.text, b.x, b.y);
+
 }
 
 // Update
@@ -129,14 +145,6 @@ void Main_Menu_Update(void)
         }
     }
 
-    // --- Decorative pixel art ---
-    CP_Image ghost = CP_Image_Load("Assets/Graphics/MainMenu/enemy.png");
-    CP_Image spider = CP_Image_Load("Assets/Graphics/MainMenu/spider.png");
-    CP_Image golem = CP_Image_Load("Assets/Graphics/MainMenu/golem.png");
-
-    CP_Image sword = CP_Image_Load("Assets/Graphics/MainMenu/sword_big.png");
-    CP_Image axe = CP_Image_Load("Assets/Graphics/MainMenu/axe_big.png");
-
     // Draw icons
     CP_Image_Draw(ghost, 370, 220, 62, 62, 255);
     CP_Image_Draw(spider, 1000, 370, 62, 62, 255);
@@ -148,4 +156,9 @@ void Main_Menu_Update(void)
 void Main_Menu_Exit(void)
 {
     CP_Sound_Free(Background);
+    CP_Image_Free(ghost);
+    CP_Image_Free(spider);
+    CP_Image_Free(golem);
+    CP_Image_Free(sword);
+    CP_Image_Free(axe);
 }

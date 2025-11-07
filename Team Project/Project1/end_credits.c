@@ -5,21 +5,25 @@
 // Font
 CP_Font logoFont;
 CP_Font contentFont;
+static CP_Image logo;
 
 // Scrolling variables
-float scrollY;
+static float scrollY;
 float scrollSpeed;
 float normalScrollSpeed;
 float fastScrollSpeed;
 float contentHeight;
 float holdTimer;
 int reachedEnd;
+static float centerX;
+
 
 // Initialization
 void End_Credits_Init(void)
 {
     logoFont = CP_Font_Load("Assets/Font/BungeeInline-Regular.ttf");
     contentFont = CP_Font_Load("Assets/Font/Exo2-Regular.ttf");
+    logo = CP_Image_Load("Assets/Graphics/team_logo.png");
 
     scrollY = CP_System_GetWindowHeight(); // Start at bottom of screen (top of credits)
     normalScrollSpeed = 1.5f; // Normal scroll speed
@@ -28,6 +32,7 @@ void End_Credits_Init(void)
     contentHeight = 1800.0f; // Total height of credits content
     holdTimer = 0.0f;
     reachedEnd = 0;
+    centerX = CP_System_GetWindowWidth() / 2.0f;
 }
 
 static void Draw_Credits_Text(const char* text, float x, float y, float size, CP_Font font, CP_Color color)
@@ -44,7 +49,6 @@ void End_Credits_Update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(0, 0, 0, 255)); // Black background
 
-    float centerX = CP_System_GetWindowWidth() / 2.0f;
     float currentY = scrollY;
     float lineHeight = 35.0f;
 
@@ -56,7 +60,6 @@ void End_Credits_Update(void)
     currentY += 60.0f;
 
     // Team Logo
-    CP_Image logo = CP_Image_Load("Assets/Graphics/team_logo.png");
     CP_Image_Draw(logo, centerX, currentY + 100.0f, 300, 300, 255);
     currentY += 300.0f;
 
@@ -187,4 +190,5 @@ void End_Credits_Update(void)
 void End_Credits_Exit(void)
 {
     // cleanup
+    CP_Image_Free(logo);
 }
