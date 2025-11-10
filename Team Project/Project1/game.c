@@ -12,7 +12,7 @@
 // ----------------------------------------------------------
 typedef struct {
     float x, y, width, height;
-} Wall; 
+} Wall;
 
 typedef struct {
     float x, y;
@@ -162,8 +162,7 @@ static void SpawnEnemy(float windowWidth, float windowHeight)
     enemies[idx].y = fromTop ? -eh : windowHeight + eh;
     enemies[idx].w = ew;
     enemies[idx].h = eh;
-    enemies[idx].speed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f; // 180..300 px/sec
-    enemies[idx].dirY = fromTop ? +1 : -1;
+    enemies[idx].speed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f; // pixels per second
     enemies[idx].type = rand() % 3; // Random type between 0 and 2
     enemies[idx].active = 1;
 }
@@ -646,6 +645,7 @@ void Game_Update(void)
             enemies[i].y += dy * enemies[i].speed * dt;
         }
 
+
         // despawn when far offscreen
         if (enemies[i].y > windowHeight + enemies[i].h * 2 ||
             enemies[i].y < -enemies[i].h * 2) {
@@ -745,3 +745,4 @@ void Game_Exit(void)
     }
     CP_Settings_ImageMode(CP_POSITION_CENTER);
 }
+
