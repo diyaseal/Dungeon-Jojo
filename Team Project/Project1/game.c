@@ -125,6 +125,13 @@ float attackTimer = 0.0f;     // time left in the active swing
 float attackCDTimer = 0.0f;     // cooldown timer
 int   wasSpaceDown = 0;        // edge detector for SPACE
 
+// --- Simple wave 1: spawn 5, win when 5 killed ---
+int waveTargetKills = 5;        // total enemies in wave 1
+int enemiesSpawned = 0;         // how many we have spawned so far
+int enemiesKilled = 0;         // how many the player has killed
+int waveDone = 0;         // set to 1 once we trigger the win
+
+
 // ----------------------------------------------------------
 //  HELPERS
 // ----------------------------------------------------------
@@ -136,36 +143,47 @@ static int RectOverlap(float x1, float y1, float w1, float h1,
 
 static void SpawnEnemy(float windowWidth, float windowHeight)
 {
-    // Size of enemy sprite + collider (tune to your art)
-    float ew = 72.0f, eh = 72.0f; // set enemy width and enemy height
+    // 1) Stop spawning once this wave has reached its quota
+    if (enemiesSpawned >= waveTargetKills)
+        return;
 
-    // find a free slot
+    // Enemy sprite size (collider)
+    const float ew = 72.0f, eh = 72.0f;
+
+    // 2) Find a free enemy slot
     int idx = -1;
     for (int i = 0; i < MAX_ENEMIES; i++) {
         if (!enemies[i].active) { idx = i; break; }
     }
-    if (idx < 0) return; // pool full
+    if (idx < 0) return; // pool full (no free slot right now)
 
-    // spawn lane is the opening between the top/bottom walls
+    // 3) Choose a spawn X inside the opening between top/bottom walls
     float minX = openingStart + 8.0f;
     float maxX = rightWallStart - ew - 8.0f;
-    if (maxX < minX) { // guard if layout values change
+    if (maxX < minX) { // safety if layout changes
         minX = openingStart;
         maxX = openingStart + openingWidth - ew;
     }
 
     float x = minX + (float)rand() / (float)RAND_MAX * (maxX - minX);
-    int fromTop = spawnFromTopNext;         // 1=top, 0=bottom
-    spawnFromTopNext = !spawnFromTopNext;   // alternate
 
+    // Alternate spawns from top/bottom
+    int fromTop = spawnFromTopNext;      // 1 = top, 0 = bottom
+    spawnFromTopNext = !spawnFromTopNext;
+
+    // 4) Write enemy data
     enemies[idx].x = x;
     enemies[idx].y = fromTop ? -eh : windowHeight + eh;
     enemies[idx].w = ew;
     enemies[idx].h = eh;
-    enemies[idx].speed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f; // pixels per second
-    enemies[idx].type = rand() % 3; // Random type between 0 and 2
+    enemies[idx].speed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f; // px/sec
+    enemies[idx].type = rand() % 3; // 0..2: ghost/golem/spider (your art)
     enemies[idx].active = 1;
+
+    // 5) Count this spawn against the wave cap
+    enemiesSpawned++;
 }
+
 
 static void SpawnPotion(float x, float y)
 {
@@ -420,9 +438,15 @@ void Game_Init(void)
         greenPotionTimer = 0.0f;
         bluePotionTimer = 0.0f;
 
+        // wave 1 reset 
+        enemiesSpawned = 0;
+        enemiesKilled = 0;
+        waveDone = 0;
+
         srand((unsigned)time(NULL));
     }
     shouldResetGame = 1;
+
 }
 
 void Game_Update(void)
