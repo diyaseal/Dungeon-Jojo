@@ -103,7 +103,6 @@ float iframes = 0.0f; // seconds of invulnerability after a hit
 #define MAX_ENEMIES 3
 Enemy enemies[MAX_ENEMIES];
 float enemySpawnTimer = 0.0f;     // seconds since last spawn
-int   spawnFromTopNext = 1;       // alternate top/bottom
 float enemySpawnEvery = 1.2f;     // seconds between spawns (time between spawns)
 int   spawnFromTopNext = 1;       // alternate top/bottom spawns
 
@@ -163,7 +162,7 @@ static void SpawnEnemy(float windowWidth, float windowHeight)
     enemies[idx].y = fromTop ? -eh : windowHeight + eh;
     enemies[idx].w = ew;
     enemies[idx].h = eh;
-    enemies[idx].speed = 2.5f + (float)rand() / (float)RAND_MAX * 2.0f; // 2.5..4.5 px/frame
+    enemies[idx].speed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f; // 180..300 px/sec
     enemies[idx].dirY = fromTop ? +1 : -1;
     enemies[idx].type = rand() % 3; // Random type between 0 and 2
     enemies[idx].active = 1;
@@ -631,7 +630,21 @@ void Game_Update(void)
         if (!enemies[i].active) continue;
 
         // move
-        enemies[i].y += enemies[i].speed * enemies[i].dirY;
+        float ex = enemies[i].x + enemies[i].w * 0.5f;
+        float ey = enemies[i].y + enemies[i].h * 0.5f;
+        float px = player.x + player.width * 0.5f;
+        float py = player.y + player.height * 0.5f;
+
+        // Direction to player
+        float dx = px - ex;
+        float dy = py - ey;
+        float len = sqrtf(dx * dx + dy * dy);
+        if (len > 0.0001f) {
+            dx /= len;   // normalize
+            dy /= len;
+            enemies[i].x += dx * enemies[i].speed * dt;
+            enemies[i].y += dy * enemies[i].speed * dt;
+        }
 
         // despawn when far offscreen
         if (enemies[i].y > windowHeight + enemies[i].h * 2 ||
