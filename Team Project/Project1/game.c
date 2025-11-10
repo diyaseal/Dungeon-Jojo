@@ -51,6 +51,11 @@ typedef struct {
     float attackDuration;
 } WeaponStats;
 
+// Dirt collider struct
+typedef struct {
+    float x, y, w, h;
+} Dirt;
+
 // ----------------------------------------------------------
 //  GLOBALS
 // ----------------------------------------------------------
@@ -61,6 +66,10 @@ Player player;
 Wall walls[20];
 int wallCount = 0;
 int shouldResetGame = 0, weapon = 0;
+
+// Dirt colliders
+Dirt dirts[20];
+int dirtCount = 0;
 
 // Images
 static CP_Image gameWallImage;
@@ -276,7 +285,39 @@ static void DrawPlayer(void)
     CP_Image_Draw(currentWeaponFrames[playerAnimation.currentFrame], drawX, drawY, drawW, drawH, 255);
 }
 
+static int CollidesWithWalls(float x, float y, float w, float h)
+{
+    for (int i = 0; i < wallCount; i++)
+    {
+        if (RectOverlap(x, y, w, h,
+            walls[i].x, walls[i].y,
+            walls[i].width + 1, walls[i].height + 1))
+        {
+            return 1; // yes, collision
+        }
+    }
+    return 0; // no collision
+}
 
+static int CollidesWithDirt(float x, float y, float w, float h)
+{
+    for (int i = 0; i < dirtCount; i++)
+    {
+        if (RectOverlap(x, y, w, h,
+            dirts[i].x, dirts[i].y,
+            dirts[i].w, dirts[i].h))
+        {
+            return 1; // yes, dirt collision
+        }
+    }
+    return 0; // no collision
+}
+
+static int Blocked(float x, float y, float w, float h)
+{
+    return CollidesWithWalls(x, y, w, h) ||
+        CollidesWithDirt(x, y, w, h);
+}
 
 // ----------------------------------------------------------
 //  GAME LIFECYCLE
@@ -370,6 +411,7 @@ void Game_Init(void)
         player.height = 160.0f; // 2x scale (80 * 2)
         player.speed = 5.0f;
         wallCount = 0;
+        dirtCount = 0;
 
         // Setup walls - Top left corner walls (brick pattern)
         brickWidth = windowWidth * 0.13f;
@@ -402,6 +444,26 @@ void Game_Init(void)
         walls[wallCount++] = (Wall){ rightWallStart,                     bottomY, brickWidth, brickHeight };
         walls[wallCount++] = (Wall){ rightWallStart + brickWidth,        bottomY, brickWidth, brickHeight };
         walls[wallCount++] = (Wall){ rightWallStart + brickWidth * 2.0f, bottomY, brickWidth, brickHeight };
+
+        // Create dirt colliders for the corner walls (so dirt is both drawn and collidable)
+        for (int i = 0; i < wallCount; i++) {
+            // top-left and top-right dirt
+            if (fabs(walls[i].y - newTopWallY) < 1.0f && (walls[i].x < openingStart || walls[i].x >= rightWallStart)) {
+                float dirtHeight = walls[i].height * 2.2f;
+                float dirtY = walls[i].y - (dirtHeight - walls[i].height) - 15;
+                if (dirtCount < 20) {
+                    dirts[dirtCount++] = (Dirt){ walls[i].x, dirtY, walls[i].width, dirtHeight };
+                }
+            }
+            // bottom-left and bottom-right dirt
+            if (fabs(walls[i].y - bottomY) < 1.0f && (walls[i].x < openingStart || walls[i].x >= rightWallStart)) {
+                float dirtHeight = walls[i].height * 2.2f;
+                float dirtY = walls[i].y + walls[i].height - 60;
+                if (dirtCount < 20) {
+                    dirts[dirtCount++] = (Dirt){ walls[i].x, dirtY, walls[i].width, dirtHeight };
+                }
+            }
+        }
 
         // Enemies / lives init
         for (int i = 0; i < MAX_ENEMIES; i++) enemies[i].active = 0;
@@ -462,63 +524,22 @@ void Game_Update(void)
     if (newY < 0) newY = 0;
     if (newY + player.height > windowHeight) newY = windowHeight - player.height;
 
-    // Collision X
-    int canMoveX = 1;
-    for (int i = 0; i < wallCount; i++) {
-        if (RectOverlap(newX, player.y, player.width, player.height,
-            walls[i].x, walls[i].y, walls[i].width + 1, walls[i].height + 1)) {
-            canMoveX = 0; break;
-        }
-    }
-    if (canMoveX) player.x = newX;
+    // Use Blocked() to check both walls and dirt
+    if (!Blocked(newX, player.y, player.width, player.height))
+        player.x = newX;
 
-    // Collision Y
-    int canMoveY = 1;
-    for (int i = 0; i < wallCount; i++) {
-        if (RectOverlap(player.x, newY, player.width, player.height,
-            walls[i].x, walls[i].y, walls[i].width + 1, walls[i].height + 1)) {
-            canMoveY = 0; break;
-        }
-    }
-    if (canMoveY) player.y = newY;
+    if (!Blocked(player.x, newY, player.width, player.height))
+        player.y = newY;
 
     // Values for rendering
     float visualOffset = 15.0f;
     float newTopWallY = brickHeight + visualOffset;
     float bottomWallY = windowHeight - brickHeight * 2.0f;
 
-    // ---- Dirt behind TOP-LEFT corner walls
+    // ---- Draw dirt (now stored in dirts[] so dirt has colliders)
     CP_Settings_ImageMode(CP_POSITION_CORNER);
-    for (int i = 0; i < wallCount; i++) {
-        if (fabs(walls[i].y - newTopWallY) < 1.0f && walls[i].x < openingStart) {
-            float dirtHeight = walls[i].height * 2.2f;
-            float dirtY = walls[i].y - (dirtHeight - walls[i].height) - 15;
-            CP_Image_Draw(gameDirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
-        }
-    }
-    // ---- Dirt behind TOP-RIGHT corner walls
-    for (int i = 0; i < wallCount; i++) {
-        if (fabs(walls[i].y - newTopWallY) < 1.0f && walls[i].x >= rightWallStart) {
-            float dirtHeight = walls[i].height * 2.2f;
-            float dirtY = walls[i].y - (dirtHeight - walls[i].height) - 15;
-            CP_Image_Draw(gameDirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
-        }
-    }
-    // ---- Dirt behind BOTTOM-LEFT corner walls
-    for (int i = 0; i < wallCount; i++) {
-        if (fabs(walls[i].y - bottomWallY) < 1.0f && walls[i].x < openingStart) {
-            float dirtHeight = walls[i].height * 2.2f;
-            float dirtY = walls[i].y + walls[i].height - 60;
-            CP_Image_Draw(gameDirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
-        }
-    }
-    // ---- Dirt behind BOTTOM-RIGHT corner walls
-    for (int i = 0; i < wallCount; i++) {
-        if (fabs(walls[i].y - bottomWallY) < 1.0f && walls[i].x >= rightWallStart) {
-            float dirtHeight = walls[i].height * 2.2f;
-            float dirtY = walls[i].y + walls[i].height - 60;
-            CP_Image_Draw(gameDirtImage, walls[i].x, dirtY, walls[i].width, dirtHeight, 255);
-        }
+    for (int i = 0; i < dirtCount; i++) {
+        CP_Image_Draw(gameDirtImage, dirts[i].x, dirts[i].y, dirts[i].w, dirts[i].h, 255);
     }
 
     // ---- Draw walls
@@ -628,7 +649,7 @@ void Game_Update(void)
     for (int i = 0; i < MAX_ENEMIES; i++) {
         if (!enemies[i].active) continue;
 
-        // move
+        // Calculate direction to player
         float ex = enemies[i].x + enemies[i].w * 0.5f;
         float ey = enemies[i].y + enemies[i].h * 0.5f;
         float px = player.x + player.width * 0.5f;
@@ -638,13 +659,24 @@ void Game_Update(void)
         float dx = px - ex;
         float dy = py - ey;
         float len = sqrtf(dx * dx + dy * dy);
+
         if (len > 0.0001f) {
             dx /= len;   // normalize
             dy /= len;
-            enemies[i].x += dx * enemies[i].speed * dt;
-            enemies[i].y += dy * enemies[i].speed * dt;
-        }
 
+            // Calculate proposed new position
+            float newEnemyX = enemies[i].x + dx * enemies[i].speed * dt;
+            float newEnemyY = enemies[i].y + dy * enemies[i].speed * dt;
+
+            if (!Blocked(newEnemyX, enemies[i].y, enemies[i].w, enemies[i].h))
+                enemies[i].x = newEnemyX;
+
+            if (!Blocked(enemies[i].x, newEnemyY, enemies[i].w, enemies[i].h))
+                enemies[i].y = newEnemyY;
+
+
+
+        }
 
         // despawn when far offscreen
         if (enemies[i].y > windowHeight + enemies[i].h * 2 ||
@@ -744,5 +776,7 @@ void Game_Exit(void)
         CP_Image_Free(axeFrames[i]);
     }
     CP_Settings_ImageMode(CP_POSITION_CENTER);
-}
 
+    // clear dirt
+    dirtCount = 0;
+}
