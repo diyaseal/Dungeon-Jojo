@@ -38,8 +38,8 @@ static void Draw_Pixel_Box(float x, float y, float w, float h)
     float cornerSize = 16.0f; // Larger corner size for big box
     float borderThickness = 16.0f; // Thicker border
 
-    CP_Color dark_brown = CP_Color_Create(162, 96, 45, 255);
-    CP_Color light_brown = CP_Color_Create(215, 155, 99, 255);
+    CP_Color dark_brown = CP_Color_Create(158, 114, 70, 255);
+    CP_Color light_brown = CP_Color_Create(184, 148, 110, 255);
 
     // Draw outer border with pixelated rounded corners
     CP_Settings_Fill(light_brown);
@@ -63,8 +63,8 @@ static void Draw_Smaller_Pixel_Box(float x, float y, float w, float h)
     float cornerSize = 16.0f; // Larger corner size for big box
     float borderThickness = 16.0f; // Thicker border
 
-    CP_Color dark_brown = CP_Color_Create(162, 96, 45, 255);
-    CP_Color light_brown = CP_Color_Create(215, 155, 99, 255);
+    CP_Color dark_brown = CP_Color_Create(158, 114, 70, 255);
+    CP_Color light_brown = CP_Color_Create(184, 148, 110, 255);
 
     // Draw outer border with pixelated rounded corners
     CP_Settings_Fill(light_brown);

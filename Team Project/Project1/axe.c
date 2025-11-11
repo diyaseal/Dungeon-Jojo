@@ -40,8 +40,8 @@ static void Draw_Pixel_Box(float x, float y, float w, float h)
     float cornerSize = 16.0f; // Larger corner size for big box
     float borderThickness = 16.0f; // Thicker border
 
-    CP_Color dark_brown = CP_Color_Create(162, 96, 45, 255);
-    CP_Color light_brown = CP_Color_Create(215, 155, 99, 255);
+    CP_Color dark_brown = CP_Color_Create(158, 114, 70, 255);
+    CP_Color light_brown = CP_Color_Create(184, 148, 110, 255);
 
     // Draw outer border with pixelated rounded corners
     CP_Settings_Fill(light_brown);
@@ -65,8 +65,8 @@ static void Draw_Smaller_Pixel_Box(float x, float y, float w, float h)
     float cornerSize = 16.0f; // Larger corner size for big box
     float borderThickness = 16.0f; // Thicker border
 
-    CP_Color dark_brown = CP_Color_Create(162, 96, 45, 255);
-    CP_Color light_brown = CP_Color_Create(215, 155, 99, 255);
+    CP_Color dark_brown = CP_Color_Create(158, 114, 70, 255);
+    CP_Color light_brown = CP_Color_Create(184, 148, 110, 255);
 
     // Draw outer border with pixelated rounded corners
     CP_Settings_Fill(light_brown);
@@ -85,7 +85,6 @@ static void Draw_Smaller_Pixel_Box(float x, float y, float w, float h)
     CP_Graphics_DrawRect(x, y, w - cornerSize * 2 - borderThickness * 2, h - borderThickness * 2);
 }
 
-// Helper function to check if mouse is over the arrow (similar to main menu)
 static int Is_Mouse_Over_Arrow(ArrowButton arrow, float mouseX, float mouseY)
 {
     return (mouseX > arrow.x - arrow.hover_w / 2 &&
@@ -102,16 +101,16 @@ void Axe_Init(void)
     rightArrow = CP_Image_Load("Assets/Graphics/Arrows/RA.png");
     RAhover = CP_Image_Load("Assets/Graphics/Arrows/RAhover.png");
     leftArrow = CP_Image_Load("Assets/Graphics/Arrows/LA.png");
-    LAhover = CP_Image_Load("Assets/Graphics/Arrows/LAhover.png"); 
+    LAhover = CP_Image_Load("Assets/Graphics/Arrows/LAhover.png");
 
     Select = CP_Sound_Load("Assets/Audio/Select.wav");
 
     // Right arrow button properties
     RarrowBtn.x = 540.0f;
     RarrowBtn.y = 650.0f;
-    RarrowBtn.display_w = 150.0f; 
+    RarrowBtn.display_w = 150.0f;
     RarrowBtn.display_h = 150.0f;
-    RarrowBtn.hover_w = 80.0f;  
+    RarrowBtn.hover_w = 80.0f;
     RarrowBtn.hover_h = 80.0f;
 
     // Left arrow button properties
@@ -199,7 +198,7 @@ void Axe_Update(void)
             {
                 CP_Sound_Play(Select);
                 if (i == 0) {
-                    weapon = 3;  
+                    weapon = 3;
                     CP_Sound_Play(Select);
                     CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
                 }
