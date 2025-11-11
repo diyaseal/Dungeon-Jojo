@@ -71,6 +71,10 @@ int shouldResetGame = 0, weapon = 0;
 Dirt dirts[20];
 int dirtCount = 0;
 
+float topWallY;
+float visualOffset;
+float newTopWallY;
+
 // Images
 static CP_Image gameWallImage;
 static CP_Image gameHeartImage;
@@ -434,9 +438,9 @@ void Game_Init(void)
         // Setup walls - Top left corner walls (brick pattern)
         brickWidth = windowWidth * 0.13f;
         brickHeight = windowHeight * 0.08f;
-        float topWallY = brickHeight;
-        float visualOffset = 15.0f;
-        float newTopWallY = topWallY + visualOffset;
+        topWallY = brickHeight;
+        visualOffset = 15.0f;
+        newTopWallY = topWallY + visualOffset;
 
         walls[wallCount++] = (Wall){ 0,               newTopWallY, brickWidth, brickHeight };
         walls[wallCount++] = (Wall){ brickWidth,      newTopWallY, brickWidth, brickHeight };
@@ -463,25 +467,7 @@ void Game_Init(void)
         walls[wallCount++] = (Wall){ rightWallStart + brickWidth,        bottomY, brickWidth, brickHeight };
         walls[wallCount++] = (Wall){ rightWallStart + brickWidth * 2.0f, bottomY, brickWidth, brickHeight };
 
-        // Create dirt colliders for the corner walls (so dirt is both drawn and collidable)
-        for (int i = 0; i < wallCount; i++) {
-            // top-left and top-right dirt
-            if (fabs(walls[i].y - newTopWallY) < 1.0f && (walls[i].x < openingStart || walls[i].x >= rightWallStart)) {
-                float dirtHeight = walls[i].height * 2.2f;
-                float dirtY = walls[i].y - (dirtHeight - walls[i].height) - 15;
-                if (dirtCount < 20) {
-                    dirts[dirtCount++] = (Dirt){ walls[i].x, dirtY, walls[i].width, dirtHeight };
-                }
-            }
-            // bottom-left and bottom-right dirt
-            if (fabs(walls[i].y - bottomY) < 1.0f && (walls[i].x < openingStart || walls[i].x >= rightWallStart)) {
-                float dirtHeight = walls[i].height * 2.2f;
-                float dirtY = walls[i].y + walls[i].height - 60;
-                if (dirtCount < 20) {
-                    dirts[dirtCount++] = (Dirt){ walls[i].x, dirtY, walls[i].width, dirtHeight };
-                }
-            }
-        }
+        
 
         // Enemies / lives init
         for (int i = 0; i < MAX_ENEMIES; i++) enemies[i].active = 0;
@@ -555,6 +541,25 @@ void Game_Update(void)
     if (!Blocked(player.x, newY, player.width, player.height))
         player.y = newY;
 
+    // Create dirt colliders for the corner walls (so dirt is both drawn and collidable)
+    for (int i = 0; i < wallCount; i++) {
+        // top-left and top-right dirt
+        if (fabs(walls[i].y - newTopWallY) < 1.0f && (walls[i].x < openingStart || walls[i].x >= rightWallStart)) {
+            float dirtHeight = walls[i].height * 2.2f;
+            float dirtY = walls[i].y - (dirtHeight - walls[i].height) - 15;
+            if (dirtCount < 20) {
+                dirts[dirtCount++] = (Dirt){ walls[i].x, dirtY, walls[i].width, dirtHeight };
+            }
+        }
+        // bottom-left and bottom-right dirt
+        if (fabs(walls[i].y - bottomY) < 1.0f && (walls[i].x < openingStart || walls[i].x >= rightWallStart)) {
+            float dirtHeight = walls[i].height * 2.2f;
+            float dirtY = walls[i].y + walls[i].height - 60;
+            if (dirtCount < 20) {
+                dirts[dirtCount++] = (Dirt){ walls[i].x, dirtY, walls[i].width, dirtHeight };
+            }
+        }
+    }
     // Values for rendering
     float visualOffset = 15.0f;
     float newTopWallY = brickHeight + visualOffset;
