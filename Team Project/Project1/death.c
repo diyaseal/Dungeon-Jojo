@@ -2,14 +2,14 @@
 #include "game.h"
 #include "mainmenu.h"
 
-static CP_Image walkFrames[2], letterY, letterO, letterU, letterL, letterS, letterE, letterEx;
-static CP_Sound Select, Lose, Walk;
-static CP_Font Font;
-static int currentFrame = 0, frameDelay = 20, frameCounter = 0, comp = 0;
-static float characterX = 100.0f, characterY = 825.0f, speed = 3.0f;
+CP_Image walkFrames[1], letterY, letterO, letterU, letterL, letterS, letterE, letterEx;
+CP_Sound Select, Lose;
+CP_Font Font;
+int currentFrame = 0, frameDelay = 20, frameCounter = 0, comp = 0;
+float characterX = 100.0f, characterY = 830.0f, speed = 3.8f;
 
-static float scale = 0.1f, targetScale = 2.0f, scaleSpeed = 0.05f;
-static int loseSoundPlayed = 0;
+float scale = 0.1f, targetScale = 2.0f, scaleSpeed = 0.05f;
+int loseSoundPlayed = 0;
 
 typedef struct {
     const char* text;
@@ -63,7 +63,6 @@ void Death_Init(void)
     Font = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
 
     walkFrames[0] = CP_Image_Load("Assets/Graphics/Lose/walk0.png");
-    walkFrames[1] = CP_Image_Load("Assets/Graphics/Lose/walk1.png");
 
     letterY = CP_Image_Load("Assets/Graphics/Lose/y.png");
     letterO = CP_Image_Load("Assets/Graphics/Lose/o.png");
@@ -74,7 +73,6 @@ void Death_Init(void)
     letterEx = CP_Image_Load("Assets/Graphics/Lose/ex.png");
 
     Select = CP_Sound_Load("Assets/Audio/Select.wav");
-    Walk = CP_Sound_Load("Assets/Audio/Walk.wav");
     Lose = CP_Sound_Load("Assets/Audio/lose.wav");
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
@@ -100,21 +98,20 @@ void Death_Update(void)
         frameCounter++;
         if (frameCounter >= frameDelay) {
             currentFrame = (currentFrame + 1) % 2;
-            CP_Sound_Play(Walk);
             frameCounter = 0;
         }
     }
     CP_Image_Draw(walkFrames[currentFrame], characterX, characterY, 256.0f, 256.0f, 255);
 
+    if (!loseSoundPlayed) {
+        CP_Sound_Play(Lose);
+        loseSoundPlayed = 1;
+    }
+
     if (comp) {
         scale += scaleSpeed;
         if (scale >= targetScale) {
             scale = targetScale;
-        }
-
-        if (!loseSoundPlayed) {
-            CP_Sound_Play(Lose);
-            loseSoundPlayed = 1; // Set flag so it doesn't play again
         }
 
         float currentWidth, currentHeight;
@@ -183,18 +180,16 @@ void Death_Update(void)
 
 void Death_Exit(void)
 {
-    for (int i = 0; i < 2; i++) {
-        CP_Image_Free(walkFrames[i]);
+    for (int i = 0; i < 1; i++) {
+        CP_Image_Free(&walkFrames[i]);
     }
-    CP_Image_Free(letterY);
-    CP_Image_Free(letterO);
-    CP_Image_Free(letterU);
-    CP_Image_Free(letterL);
-    CP_Image_Free(letterS);
-    CP_Image_Free(letterE);
-    CP_Image_Free(letterEx);
-    CP_Sound_Free(Select);
-    CP_Sound_Free(Walk);
+    CP_Image_Free(&letterY);
+    CP_Image_Free(&letterO);
+    CP_Image_Free(&letterU);
+    CP_Image_Free(&letterL);
+    CP_Image_Free(&letterS);
+    CP_Image_Free(&letterE);
+    CP_Image_Free(&letterEx);
     CP_Sound_Free(Lose);
     CP_Font_Free(Font);
 }
