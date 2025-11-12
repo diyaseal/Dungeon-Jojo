@@ -97,7 +97,7 @@ void Death_Update(void)
 
         frameCounter++;
         if (frameCounter >= frameDelay) {
-            currentFrame = (currentFrame + 1) % 2;
+            currentFrame = (currentFrame + 1) % 1;
             frameCounter = 0;
         }
     }
