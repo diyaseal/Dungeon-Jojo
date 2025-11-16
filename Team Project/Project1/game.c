@@ -3,9 +3,11 @@
 #include <math.h>
 #include <stdlib.h>
 #include <time.h>
+#include <stdio.h>
 #include "death.h"   // jo page
 #include "won.h"     // jo page
-#include "pause.h"   // jo page   
+#include "pause.h"   // jo page
+#include "load.h"    // next-wave / loading screen
 
 // ----------------------------------------------------------
 //  STRUCTS
@@ -142,15 +144,14 @@ float bluePotionTimer = 0.0f;   // Blue potion: increased speed for 5 seconds
 
 // ---- Melee attack (SPACE) ----// malee means combat fight 
 float attackTimer = 0.0f;     // time left in the active swing
-float attackCDTimer = 0.0f;     // cooldown timer
-int   wasSpaceDown = 0;        // edge detector for SPACE
+float attackCDTimer = 0.0f;   // cooldown timer
+int   wasSpaceDown = 0;       // edge detector for SPACE
 
-// --- Simple wave 1: spawn 5, win when 5 killed ---
-int waveTargetKills = 5;        // total enemies in wave 1
-int enemiesSpawned = 0;         // how many we have spawned so far
-int enemiesKilled = 0;         // how many the player has killed
-int waveDone = 0;         // set to 1 once we trigger the win
-
+// --- Wave system: 3 waves (5, then 10, then 15 kills) ---
+int currentWave = 1;              // 1, 2, 3
+int enemiesKilledThisWave = 0;    // kills in the current wave
+int waveTargetKills = 5;          // target for current wave (5 -> 10 -> 15)
+int waveDone = 0;                 // 1 once that wave is finished
 
 // ----------------------------------------------------------
 //  HELPERS
@@ -163,47 +164,40 @@ static int RectOverlap(float x1, float y1, float w1, float h1,
 
 static void SpawnEnemy(float windowWidth, float windowHeight)
 {
-    // 1) Stop spawning once this wave has reached its quota
-    if (enemiesSpawned >= waveTargetKills)
+    // Stop spawning once the current wave is marked done
+    if (waveDone)
         return;
 
-    // Enemy sprite size (collider)
     const float ew = 72.0f, eh = 72.0f;
 
-    // 2) Find a free enemy slot
+    // Find a free enemy slot (cap by MAX_ENEMIES)
     int idx = -1;
     for (int i = 0; i < MAX_ENEMIES; i++) {
         if (!enemies[i].active) { idx = i; break; }
     }
-    if (idx < 0) return; // pool full (no free slot right now)
+    if (idx < 0) return; // no free slot now
 
-    // 3) Choose a spawn X inside the opening between top/bottom walls
+    // Spawn position within the lane
     float minX = openingStart + 8.0f;
     float maxX = rightWallStart - ew - 8.0f;
-    if (maxX < minX) { // safety if layout changes
+    if (maxX < minX) {
         minX = openingStart;
         maxX = openingStart + openingWidth - ew;
     }
-
     float x = minX + (float)rand() / (float)RAND_MAX * (maxX - minX);
 
-    // Alternate spawns from top/bottom
-    int fromTop = spawnFromTopNext;      // 1 = top, 0 = bottom
+    // Alternate top/bottom
+    int fromTop = spawnFromTopNext;
     spawnFromTopNext = !spawnFromTopNext;
 
-    // 4) Write enemy data
     enemies[idx].x = x;
-    enemies[idx].y = fromTop ? -eh : windowHeight + eh;
+    enemies[idx].y = fromTop ? -ew : windowHeight + eh;
     enemies[idx].w = ew;
     enemies[idx].h = eh;
-    enemies[idx].speed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f; // px/sec
-    enemies[idx].type = rand() % 3; // 0..2: ghost/golem/spider (your art)
+    enemies[idx].speed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f;
+    enemies[idx].type = rand() % 3;
     enemies[idx].active = 1;
-
-    // 5) Count this spawn against the wave cap
-    enemiesSpawned++;
 }
-
 
 static void SpawnPotion(float x, float y)
 {
@@ -268,7 +262,6 @@ void DrawPotionIcons(float redPotionTimer, float bluePotionTimer, float greenPot
     }
 }
 
-
 // Player animation helpers
 static void StartPlayerAttack(void)
 {
@@ -318,7 +311,7 @@ static void DrawPlayer(void)
         if (weapon == 1) { // Sword
             framesToUse = swordHurtFrame;
         }
-        else if (weapon == 2) { // Dagger {
+        else if (weapon == 2) { // Dagger
             framesToUse = daggerHurtFrame;
         }
         else if (weapon == 3) { // Axe
@@ -502,8 +495,6 @@ void Game_Init(void)
         walls[wallCount++] = (Wall){ rightWallStart + brickWidth,        bottomY, brickWidth, brickHeight };
         walls[wallCount++] = (Wall){ rightWallStart + brickWidth * 2.0f, bottomY, brickWidth, brickHeight };
 
-        
-
         // Enemies / lives init
         for (int i = 0; i < MAX_ENEMIES; i++) enemies[i].active = 0;
         enemySpawnTimer = 0.0f;
@@ -521,10 +512,15 @@ void Game_Init(void)
         greenPotionTimer = 0.0f;
         bluePotionTimer = 0.0f;
 
-        // wave 1 reset 
-        enemiesSpawned = 0;
-        enemiesKilled = 0;
+        // Wave system setup (depends on currentWave)
+        enemiesKilledThisWave = 0;
         waveDone = 0;
+        if (currentWave == 1)
+            waveTargetKills = 5;
+        else if (currentWave == 2)
+            waveTargetKills = 10;
+        else
+            waveTargetKills = 15;   // wave 3
 
         srand((unsigned)time(NULL));
 
@@ -532,7 +528,6 @@ void Game_Init(void)
         hurtTimer = 0.0f;
     }
     shouldResetGame = 1;
-
 }
 
 void Game_Update(void)
@@ -545,13 +540,24 @@ void Game_Update(void)
         CP_Engine_SetNextGameState(Pause_Init, Pause_Update, Pause_Exit);
     }
 
-    //test for win game state
+    //test for win game state (debug)
     if (CP_Input_KeyTriggered('M')) {
         CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
     }
 
     // Clear background with sandy color
     CP_Graphics_ClearBackground(CP_Color_Create(0xD7, 0x9B, 0x63, 255));
+
+    // ---- Wave label UI ----
+    {
+        char waveText[32];
+        snprintf(waveText, sizeof(waveText), "Wave: %d", currentWave);
+        CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+        CP_Settings_TextSize(40.0f);
+        CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_TOP);
+        // Draw it near the top-left, slightly below where hearts are
+        CP_Font_DrawText(waveText, 40.0f, 120.0f);
+    }
 
     // Reset movement each frame
     float moveX = 0.0f, moveY = 0.0f;
@@ -740,9 +746,6 @@ void Game_Update(void)
 
             if (!Blocked(enemies[i].x, newEnemyY, enemies[i].w, enemies[i].h))
                 enemies[i].y = newEnemyY;
-
-
-
         }
 
         // despawn when far offscreen
@@ -767,13 +770,24 @@ void Game_Update(void)
             // Use weapon-specific attack radius
             if (distance <= currentWeaponStats.attackRadius) {
                 enemies[i].active = 0;          // kill enemy
-                enemiesKilled++;                // count kill
+                enemiesKilledThisWave++;        // count kill in current wave
 
-                // If we have killed all 5 in the wave, go to Won
-                if (!waveDone && enemiesKilled >= waveTargetKills) {
-                    waveDone = 1;
-                    CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
-                    return; // stop Game_Update this frame
+                // --- Wave progression ---
+                if (!waveDone && enemiesKilledThisWave >= waveTargetKills) {
+                    // Finished the current wave
+                    if (currentWave < 3) {
+                        // Wave 1 -> 2 or Wave 2 -> 3:
+                        currentWave++;
+                        waveDone = 1;
+                        CP_Engine_SetNextGameState(Load_Init, Load_Update, Load_Exit);
+                        return; // stop Game_Update this frame
+                    }
+                    else {
+                        // Finished Wave 3: go to Won
+                        waveDone = 1;
+                        CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
+                        return; // stop Game_Update this frame
+                    }
                 }
 
                 SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
@@ -781,6 +795,7 @@ void Game_Update(void)
                 continue;
             }
         }
+
         // ---- Visualize circular attack range with weapon-specific radius
         if (attackTimer > 0.0f) {
             int alpha = (int)(180.0f * (attackTimer / currentWeaponStats.attackDuration));
@@ -816,6 +831,7 @@ void Game_Update(void)
             }
         }
     }
+
     if (isHurt) {
         hurtTimer -= dt;
         if (hurtTimer <= 0.0f) {
