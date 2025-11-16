@@ -6,7 +6,7 @@ static CP_Image walkFrames[2], letterY, letterO, letterU, letterW, letterI, lett
 static CP_Sound Select, Win, Walk;
 static CP_Font Font;
 static int currentFrame = 0, frameDelay = 20, frameCounter = 0, comp = 0;
-static float characterX = 100.0f, characterY = 825.0f, speed = 3.0f;
+static float characterX = 100.0f, characterY = 825.0f, speed = 6.0f;
 
 static float scale = 0.1f, targetScale = 2.0f, scaleSpeed = 0.05f;
 static int winSoundPlayed = 0;
