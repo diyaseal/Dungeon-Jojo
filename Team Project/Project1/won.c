@@ -5,7 +5,7 @@
 static CP_Image walkFrames[2], letterY, letterO, letterU, letterW, letterI, letterN, letterEx;
 static CP_Sound Select, Win, Walk;
 static CP_Font Font;
-static int currentFrame = 0, frameDelay = 20, frameCounter = 0, comp = 0;
+static int currentFrame = 0, frameDelay = 20, frameCounter = 0, wCompleted = 0;
 static float characterX = 100.0f, characterY = 825.0f, speed = 6.0f;
 
 static float scale = 0.1f, targetScale = 2.0f, scaleSpeed = 0.05f;
@@ -82,16 +82,23 @@ void Won_Init(void)
 
     victoryButtons[0] = (Button){ "Replay", 800.0f, 550.0f, 700.0f, 90.0f };
     victoryButtons[1] = (Button){ "Quit to Main Menu", 800.0f, 700.0f, 700.0f, 90.0f };
+
+    wCompleted = 0;
+    characterX = 100.0f;
+    currentFrame = 0;
+    frameCounter = 0;
+    scale = 0.1f;
+    winSoundPlayed = 0;
 }
 
 void Won_Update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(131, 73, 31, 255));
 
-    if (!comp) {
+    if (!wCompleted) {
         characterX += speed;
         if (characterX > CP_System_GetWindowWidth() + 80.0f) {
-            comp = 1;
+            wCompleted = 1;
         }
 
         frameCounter++;
@@ -103,7 +110,7 @@ void Won_Update(void)
     }
     CP_Image_Draw(walkFrames[currentFrame], characterX, characterY, 256.0f, 256.0f, 255);
 
-    if (comp) {
+    if (wCompleted) {
         scale += scaleSpeed;
         if (scale >= targetScale) {
             scale = targetScale;
@@ -111,7 +118,7 @@ void Won_Update(void)
 
         if (!winSoundPlayed) {
             CP_Sound_Play(Win);
-            winSoundPlayed = 1; // Set flag so it doesn't play again
+            winSoundPlayed = 1;
         }
 
         float currentWidth, currentHeight;
@@ -188,4 +195,5 @@ void Won_Exit(void)
     CP_Image_Free(letterI);
     CP_Image_Free(letterN);
     CP_Image_Free(letterEx);
+    CP_Sound_Free(Win);
 }

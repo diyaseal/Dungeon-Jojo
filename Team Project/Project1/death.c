@@ -2,11 +2,11 @@
 #include "game.h"
 #include "mainmenu.h"
 
-CP_Image walkFrames[1], letterY, letterO, letterU, letterL, letterS, letterE, letterEx;
+CP_Image walkFrames[2], letterY, letterO, letterU, letterL, letterS, letterE, letterEx;
 CP_Sound Select, Lose;
 CP_Font Font;
-int currentFrame = 0, frameDelay = 20, frameCounter = 0, comp = 0;
-float characterX = 100.0f, characterY = 830.0f, speed = 6.0f;
+static int currentFrame = 0, frameDelay = 20, frameCounter = 0, dCompleted = 0;
+float characterX = 100.0f, characterY = 830.0f, speed = 6.5f;
 
 float scale = 0.1f, targetScale = 2.0f, scaleSpeed = 0.05f;
 int loseSoundPlayed = 0;
@@ -63,6 +63,7 @@ void Death_Init(void)
     Font = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
 
     walkFrames[0] = CP_Image_Load("Assets/Graphics/Lose/walk0.png");
+    walkFrames[1] = NULL;
 
     letterY = CP_Image_Load("Assets/Graphics/Lose/y.png");
     letterO = CP_Image_Load("Assets/Graphics/Lose/o.png");
@@ -82,6 +83,11 @@ void Death_Init(void)
     deathButtons[0] = (Button){ "Try Again", 800.0f, 550.0f, 700.0f, 90.0f };
     deathButtons[1] = (Button){ "Quit to Main Menu", 800.0f, 700.0f, 700.0f, 90.0f };
 
+    dCompleted = 0;
+    characterX = 100.0f;
+    currentFrame = 0;
+    frameCounter = 0;
+    scale = 0.1f;
     loseSoundPlayed = 0;
 }
 
@@ -89,15 +95,15 @@ void Death_Update(void)
 {
     CP_Graphics_ClearBackground(CP_Color_Create(131, 73, 31, 255));
 
-    if (!comp) {
+    if (!dCompleted) {
         characterX += speed;
         if (characterX > CP_System_GetWindowWidth() + 80.0f) {
-            comp = 1;
+            dCompleted = 1;
         }
 
         frameCounter++;
         if (frameCounter >= frameDelay) {
-            currentFrame = (currentFrame + 1) % 1;
+            currentFrame = (currentFrame + 1) % 2;
             frameCounter = 0;
         }
     }
@@ -108,7 +114,7 @@ void Death_Update(void)
         loseSoundPlayed = 1;
     }
 
-    if (comp) {
+    if (dCompleted) {
         scale += scaleSpeed;
         if (scale >= targetScale) {
             scale = targetScale;
@@ -181,15 +187,15 @@ void Death_Update(void)
 void Death_Exit(void)
 {
     for (int i = 0; i < 1; i++) {
-        CP_Image_Free(&walkFrames[i]);
+        CP_Image_Free(walkFrames[i]);
     }
-    CP_Image_Free(&letterY);
-    CP_Image_Free(&letterO);
-    CP_Image_Free(&letterU);
-    CP_Image_Free(&letterL);
-    CP_Image_Free(&letterS);
-    CP_Image_Free(&letterE);
-    CP_Image_Free(&letterEx);
+    CP_Image_Free(letterY);
+    CP_Image_Free(letterO);
+    CP_Image_Free(letterU);
+    CP_Image_Free(letterL);
+    CP_Image_Free(letterS);
+    CP_Image_Free(letterE);
+    CP_Image_Free(letterEx);
     CP_Sound_Free(Lose);
     CP_Font_Free(Font);
 }

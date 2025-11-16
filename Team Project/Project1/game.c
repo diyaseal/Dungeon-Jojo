@@ -85,10 +85,17 @@ static CP_Image gameEnemyImage2;
 static CP_Image red_pot, blue_pot, green_pot;
 
 // Player animation frames for different weapons
+static CP_Image swordHurtFrame[2];
+static CP_Image daggerHurtFrame[2];
+static CP_Image axeHurtFrame[2];
 static CP_Image swordFrames[5];
 static CP_Image daggerFrames[5];
 static CP_Image axeFrames[5];
-static CP_Image* currentWeaponFrames; // every weapon animation got 5 frames, 0-4
+static CP_Image* currentWeaponFrames;
+
+static int isHurt = 0;
+static float hurtTimer = 0.0f;
+static float hurtDuration = 0.3f;
 
 // Audio
 CP_Sound Hurt;
@@ -304,7 +311,28 @@ static void DrawPlayer(void)
         drawW = -player.width;
     }
 
-    CP_Image_Draw(currentWeaponFrames[playerAnimation.currentFrame], drawX, drawY, drawW, drawH, 255);
+    CP_Image* framesToUse = currentWeaponFrames;
+
+    // If hurt, use hurt frames instead of normal frames
+    if (isHurt) {
+        if (weapon == 1) { // Sword
+            framesToUse = swordHurtFrame;
+        }
+        else if (weapon == 2) { // Dagger {
+            framesToUse = daggerHurtFrame;
+        }
+        else if (weapon == 3) { // Axe
+            framesToUse = axeHurtFrame;
+        }
+
+        // For hurt animation, alternate between frame 0 and 1 for flashing effect
+        int frameIndex = ((int)(hurtTimer * 10.0f) % 2); // Flips between 0 and 1
+        CP_Image_Draw(framesToUse[frameIndex], drawX, drawY, drawW, drawH, 255);
+    }
+    else {
+        // Normal animation
+        CP_Image_Draw(framesToUse[playerAnimation.currentFrame], drawX, drawY, drawW, drawH, 255);
+    }
 }
 
 static int CollidesWithWalls(float x, float y, float w, float h)
@@ -364,27 +392,34 @@ void Game_Init(void)
     Hurt = CP_Sound_Load("Assets/Audio/Hurt.wav");
     Hit = CP_Sound_Load("Assets/Audio/Hit.wav");
 
-    // Load ALL weapon animation frames
-    // Sword frames
+    // sword frames
     swordFrames[0] = CP_Image_Load("Assets/Graphics/Sword/swing0.png");
     swordFrames[1] = CP_Image_Load("Assets/Graphics/Sword/swing1.png");
     swordFrames[2] = CP_Image_Load("Assets/Graphics/Sword/swing2.png");
     swordFrames[3] = CP_Image_Load("Assets/Graphics/Sword/swing3.png");
     swordFrames[4] = CP_Image_Load("Assets/Graphics/Sword/swing4.png");
 
-    // Dagger frames
+    // dagger frames
     daggerFrames[0] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing0.png");
     daggerFrames[1] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing1.png");
     daggerFrames[2] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing2.png");
     daggerFrames[3] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing3.png");
     daggerFrames[4] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing4.png");
 
-    // Axe frames
+    // axe frames
     axeFrames[0] = CP_Image_Load("Assets/Graphics/Axe/axeSwing0.png");
     axeFrames[1] = CP_Image_Load("Assets/Graphics/Axe/axeSwing1.png");
     axeFrames[2] = CP_Image_Load("Assets/Graphics/Axe/axeSwing2.png");
     axeFrames[3] = CP_Image_Load("Assets/Graphics/Axe/axeSwing3.png");
     axeFrames[4] = CP_Image_Load("Assets/Graphics/Axe/axeSwing4.png");
+
+    // hurt frames
+    axeHurtFrame[0] = CP_Image_Load("Assets/Graphics/Axe/axeSwing0.png");
+    axeHurtFrame[1] = CP_Image_Load("Assets/Graphics/Axe/axeHurt.png");
+    swordHurtFrame[0] = CP_Image_Load("Assets/Graphics/Sword/swing0.png");
+    swordHurtFrame[1] = CP_Image_Load("Assets/Graphics/Sword/swordHurt.png");
+    daggerHurtFrame[0] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing0.png");
+    daggerHurtFrame[1] = CP_Image_Load("Assets/Graphics/Dagger/daggerHurt.png");
 
     // Set powerup icons
     pIconCol = CP_Color_Create(255, 255, 255, 150);
@@ -492,6 +527,9 @@ void Game_Init(void)
         waveDone = 0;
 
         srand((unsigned)time(NULL));
+
+        isHurt = 0;
+        hurtTimer = 0.0f;
     }
     shouldResetGame = 1;
 
@@ -769,11 +807,19 @@ void Game_Update(void)
                 enemies[i].x, enemies[i].y, enemies[i].w, enemies[i].h)) {
             lives -= 1;
             iframes = 0.9f;         // brief invulnerability
+            isHurt = 1;
+            hurtTimer = hurtDuration;
             enemies[i].active = 0;  // remove the one that hit
             CP_Sound_Play(Hurt);
             if (lives <= 0) {
                 CP_Engine_SetNextGameState(Death_Init, Death_Update, Death_Exit);
             }
+        }
+    }
+    if (isHurt) {
+        hurtTimer -= dt;
+        if (hurtTimer <= 0.0f) {
+            isHurt = 0; // End hurt animation
         }
     }
 
