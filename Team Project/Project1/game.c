@@ -728,7 +728,16 @@ void Game_Update(void)
 
             // Use weapon-specific attack radius
             if (distance <= currentWeaponStats.attackRadius) {
-                enemies[i].active = 0;  // kill enemy
+                enemies[i].active = 0;          // kill enemy
+                enemiesKilled++;                // count kill
+
+                // If we have killed all 5 in the wave, go to Won
+                if (!waveDone && enemiesKilled >= waveTargetKills) {
+                    waveDone = 1;
+                    CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
+                    return; // stop Game_Update this frame
+                }
+
                 SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
                     enemies[i].y + enemies[i].h / 2.0f - 25.0f);
                 continue;
