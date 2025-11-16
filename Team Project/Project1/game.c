@@ -28,6 +28,7 @@ typedef struct {
     int dirY;     // +1 = down (from top), -1 = up (from bottom)
     int active;
     int type;       // 0 = ghost, 1 = golem, 2 = spider
+    int health;
 } Enemy;
 
 typedef struct {
@@ -162,6 +163,24 @@ static int RectOverlap(float x1, float y1, float w1, float h1,
     return !(x1 + w1 <= x2 || x2 + w2 <= x1 || y1 + h1 <= y2 || y2 + h2 <= y1);
 }
 
+static void ApplyWaveDifficulty(Enemy* enemy, int wave)
+{
+    // Base speed: 180-300 (from original: 180 + rand 0-120)
+    float baseSpeed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f;
+
+    // Scale speed by wave (Wave 1: 1.0x, Wave 2: 1.3x, Wave 3: 1.6x)
+    float speedMultiplier = 1.0f + (wave - 1) * 0.3f;
+    enemy->speed = baseSpeed * speedMultiplier;
+
+    // Optional: Make enemies slightly larger in later waves (more threatening)
+    float sizeMultiplier = 1.0f + (wave - 1) * 0.1f; // Wave 1: 1.0x, Wave 2: 1.1x, Wave 3: 1.2x
+    enemy->w *= sizeMultiplier;
+    enemy->h *= sizeMultiplier;
+
+    // Set health based on wave (Wave 1: 1 hit, Wave 2: 2 hits, Wave 3: 3 hits)
+    enemy->health = wave;
+}
+
 static void SpawnEnemy(float windowWidth, float windowHeight)
 {
     // Stop spawning once the current wave is marked done
@@ -197,6 +216,9 @@ static void SpawnEnemy(float windowWidth, float windowHeight)
     enemies[idx].speed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f;
     enemies[idx].type = rand() % 3;
     enemies[idx].active = 1;
+
+    // Apply wave-based difficulty scaling
+    ApplyWaveDifficulty(&enemies[idx], currentWave);
 }
 
 static void SpawnPotion(float x, float y)
@@ -515,12 +537,18 @@ void Game_Init(void)
         // Wave system setup (depends on currentWave)
         enemiesKilledThisWave = 0;
         waveDone = 0;
-        if (currentWave == 1)
+        if (currentWave == 1) {
             waveTargetKills = 5;
-        else if (currentWave == 2)
+            enemySpawnEvery = 1.2f;  // Original spawn rate
+        }
+        else if (currentWave == 2) {
             waveTargetKills = 10;
-        else
-            waveTargetKills = 15;   // wave 3
+            enemySpawnEvery = 0.9f;  // 25% faster spawns
+        }
+        else {
+            waveTargetKills = 15;
+            enemySpawnEvery = 0.7f;  // 42% faster spawns
+        }
 
         srand((unsigned)time(NULL));
 
@@ -769,26 +797,35 @@ void Game_Update(void)
 
             // Use weapon-specific attack radius
             if (distance <= currentWeaponStats.attackRadius) {
-                enemies[i].active = 0;          // kill enemy
-                enemiesKilledThisWave++;        // count kill in current wave
+                enemies[i].health--;  //reduce health instd of instant kill
 
-                // --- Wave progression ---
-                if (!waveDone && enemiesKilledThisWave >= waveTargetKills) {
-                    // Finished the current wave
-                    if (currentWave < 3) {
-                        // Wave 1 -> 2 or Wave 2 -> 3:
-                        currentWave++;
-                        waveDone = 1;
-                        CP_Engine_SetNextGameState(Load_Init, Load_Update, Load_Exit);
-                        return; // stop Game_Update this frame
+                if (enemies[i].health <= 0) {
+                    enemies[i].active = 0;          // kill enemy
+                    enemiesKilledThisWave++;        // count kill
+
+                    // --- Wave progression ---
+                    if (!waveDone && enemiesKilledThisWave >= waveTargetKills) {
+                        // Finished the current wave
+                        if (currentWave < 3) {
+                            // Wave 1 -> 2 or Wave 2 -> 3:
+                            currentWave++;
+                            waveDone = 1;
+                            CP_Engine_SetNextGameState(Load_Init, Load_Update, Load_Exit);
+                            return; // stop Game_Update this frame
+                        }
+                        else {
+                            // Finished Wave 3: go to Won
+                            waveDone = 1;
+                            CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
+                            return; // stop Game_Update this frame
+                        }
                     }
-                    else {
-                        // Finished Wave 3: go to Won
-                        waveDone = 1;
-                        CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
-                        return; // stop Game_Update this frame
-                    }
+
+                    SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
+                        enemies[i].y + enemies[i].h / 2.0f - 25.0f);
                 }
+
+
 
                 SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
                     enemies[i].y + enemies[i].h / 2.0f - 25.0f);
