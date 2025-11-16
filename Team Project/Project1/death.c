@@ -6,7 +6,7 @@ CP_Image walkFrames[1], letterY, letterO, letterU, letterL, letterS, letterE, le
 CP_Sound Select, Lose;
 CP_Font Font;
 int currentFrame = 0, frameDelay = 20, frameCounter = 0, comp = 0;
-float characterX = 100.0f, characterY = 830.0f, speed = 3.8f;
+float characterX = 100.0f, characterY = 830.0f, speed = 6.0f;
 
 float scale = 0.1f, targetScale = 2.0f, scaleSpeed = 0.05f;
 int loseSoundPlayed = 0;
@@ -82,7 +82,7 @@ void Death_Init(void)
     deathButtons[0] = (Button){ "Try Again", 800.0f, 550.0f, 700.0f, 90.0f };
     deathButtons[1] = (Button){ "Quit to Main Menu", 800.0f, 700.0f, 700.0f, 90.0f };
 
-    loseSoundPlayed = 0; // Initialize the flag
+    loseSoundPlayed = 0;
 }
 
 void Death_Update(void)
