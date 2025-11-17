@@ -113,6 +113,7 @@ CP_Sound Hit;
 // Weapon stats
 WeaponStats currentWeaponStats;
 static float baseAtkCD;
+static float atkBoost;
 
 // Player animation
 Animation playerAnimation;
@@ -494,7 +495,7 @@ void Game_Init(void)
         currentWeaponStats.attackRadius = 190.0f;
         currentWeaponStats.attackCooldown = 0.4f;
         // for attack speed potion
-        baseAtkCD = 0.25f;
+        baseAtkCD = 0.4f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
     }
@@ -502,13 +503,13 @@ void Game_Init(void)
         currentWeaponStats.attackRadius = 170.0f;  // Shorter range
         currentWeaponStats.attackCooldown = 0.3f; // Faster attacks
         // for attack speed potion
-        baseAtkCD = 0.10f;
+        baseAtkCD = 0.3f;
         currentWeaponStats.attackDuration = 0.08f; // Quicker animation
         currentWeaponFrames = daggerFrames;
     }
     else if (weapon == 3) { // Axe
         currentWeaponStats.attackRadius = 200.0f;  // Longer range
-        currentWeaponStats.attackCooldown = 0.7f; // Slower attacks
+        currentWeaponStats.attackCooldown = 0.70f; // Slower attacks
         currentWeaponStats.attackDuration = 0.15f; // Slower animation
         currentWeaponFrames = axeFrames;
     }
@@ -520,6 +521,9 @@ void Game_Init(void)
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
     }
+
+    // buffer for red rotion
+    atkBoost = baseAtkCD * 0.8f;
 
     // Initialize player animation
     playerAnimation.totalFrames = 5;
@@ -631,17 +635,6 @@ void Game_Update(void)
     // Clear background with sandy color
     CP_Graphics_ClearBackground(CP_Color_Create(0xD7, 0x9B, 0x63, 255));
 
-    // ---- Wave label UI ----
-    {
-        char waveText[32];
-        snprintf(waveText, sizeof(waveText), "Wave: %d", currentWave);
-        CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-        CP_Settings_TextSize(40.0f);
-        CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_TOP);
-        // Draw it near the top-left, slightly below where hearts are
-        CP_Font_DrawText(waveText, 40.0f, 120.0f);
-    }
-
     // Reset movement each frame
     float moveX = 0.0f, moveY = 0.0f;
 
@@ -726,7 +719,8 @@ void Game_Update(void)
     if (redPotionTimer > 0.0f) {
         redPotionTimer -= dt;
         if (redPotionTimer <= 0.0f) {
-            currentWeaponStats.attackCooldown = baseAtkCD; // Reeset to nomal attack cooldown
+            currentWeaponStats.attackDuration = baseAtkCD;
+            /*attackCDTimer = baseAtkCD;*/ // Reeset to nomal attack cooldown
         }
     }
 
@@ -766,9 +760,9 @@ void Game_Update(void)
 
             // Apply potion effect based on type
             if (potions[i].type == 0) { // Red potion - decreased attack cooldown for 5 seconds
-                redPotionTimer = 5.0f;
-                float atkBoost = baseAtkCD * 0.8f;
-                currentWeaponStats.attackCooldown = atkBoost; // 20% faster attacks
+                redPotionTimer = 3.0f;
+                // currentWeaponStats.attackCooldown = baseAtkCD;
+                currentWeaponStats.attackDuration = atkBoost; // 20% faster attacks
             }
             else if (potions[i].type == 1) { // Blue potion - increased speed for 5 seconds
                 bluePotionTimer = 5.0f;
@@ -878,8 +872,8 @@ void Game_Update(void)
                         }
                     }
 
-                    SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
-                        enemies[i].y + enemies[i].h / 2.0f - 25.0f);
+                    //SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
+                    //    enemies[i].y + enemies[i].h / 2.0f - 25.0f);
                 }
 
 
@@ -938,12 +932,12 @@ void Game_Update(void)
     }
 
     // ---- Hearts UI (reflect lives)
-    float heartSize = 80.0f;
+    float heartSize = 70.0f;
     for (int i = 0; i < lives; i++) {
         float heartX = 40.0f + i * 80.0f;
         float heartY = 40.0f;
         CP_Image_Draw(gameHeartImage, heartX - heartSize / 2.0f, heartY - heartSize / 2.0f, heartSize, heartSize, 255);
-    } 
+    }
 
     // ---- Enemy Kill Counter & Wave Info (near hearts)
     char killText[64];
