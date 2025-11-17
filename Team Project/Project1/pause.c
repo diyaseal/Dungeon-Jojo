@@ -1,6 +1,7 @@
 #include "cprocessing.h"
 #include "game.h"
 #include "mainmenu.h"
+#include "axe.h"
 
 CP_Font myFont;
 CP_Sound Select;
@@ -10,7 +11,7 @@ typedef struct {
 	float x, y, w, h;
 } Button;
 
-Button pauseButtons[3];
+Button pauseButtons[4];
 
 static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
 {
@@ -22,8 +23,8 @@ static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
 
 static void Draw_Pixel_Box(float x, float y, float w, float h)
 {
-	float cornerSize = 16.0f; // Larger corner size for big box
-	float borderThickness = 16.0f; // Thicker border
+	float cornerSize = 16.0f;
+	float borderThickness = 16.0f;
 
 	CP_Color dark_brown = CP_Color_Create(158, 114, 70, 255);
 	CP_Color light_brown = CP_Color_Create(184, 148, 110, 255);
@@ -58,9 +59,10 @@ void Pause_Init(void)
 	float rowGap = 110.0f;
 
 	// Title (centered at top)
-	pauseButtons[0] = (Button){ "Back to Game", 800.0f, 350.0f, 700.0f, 90.0f };
-	pauseButtons[1] = (Button){ "Restart Level", 800.0f, 500.0f, 700.0f, 90.0f };
-	pauseButtons[2] = (Button){ "Quit", 800.0f, 650.0f, 700.0f, 90.0f };
+	pauseButtons[0] = (Button){ "Back to Game", 800.0f, 320.0f, 700.0f, 90.0f };
+	pauseButtons[1] = (Button){ "Restart Level", 800.0f, 440.0f, 700.0f, 90.0f };
+	pauseButtons[2] = (Button){ "Change Weapon", 800.0f, 560.0f, 700.0f, 90.0f };
+	pauseButtons[3] = (Button){ "Quit", 800.0f, 680.0f, 700.0f, 90.0f };
 }
 
 static void Draw_Button(Button b, int isHovered)
@@ -118,7 +120,7 @@ void Pause_Update(void)
 
 	// --- Draw all buttons with hover state ---
 	CP_Settings_TextSize(50.0f);
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 4; i++)
 	{
 		int isHovered = Is_Mouse_Over_Button(pauseButtons[i], mouseX, mouseY);
 		Draw_Button(pauseButtons[i], isHovered);
@@ -127,7 +129,7 @@ void Pause_Update(void)
 	// --- Mouse interaction ---
 	if (CP_Input_MouseClicked())
 	{
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < 4; i++)
 		{
 			if (Is_Mouse_Over_Button(pauseButtons[i], mouseX, mouseY))
 			{
@@ -141,6 +143,9 @@ void Pause_Update(void)
 					CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
 				}
 				else if (i == 2) {
+					CP_Engine_SetNextGameState(Axe_Init, Axe_Update, Axe_Exit);
+				}
+				else if (i == 3) {
 					CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
 				}
 			}
