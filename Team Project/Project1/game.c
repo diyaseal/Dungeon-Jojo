@@ -159,6 +159,8 @@ int enemiesKilledThisWave = 0;    // kills in the current wave
 int waveTargetKills = 5;          // target for current wave (5 -> 10 -> 15)
 int waveDone = 0;                 // 1 once that wave is finished
 
+static CP_Image bar[6];
+
 // ----------------------------------------------------------
 //  HELPERS
 // ----------------------------------------------------------
@@ -398,6 +400,27 @@ static int Blocked(float x, float y, float w, float h)
         CollidesWithDirt(x, y, w, h);
 }
 
+static void DrawCooldownBar(void)
+{
+    if (attackCDTimer <= 0.0f) return; // No cooldown active
+
+    // Calculate cooldown progress (0.0 to 1.0)
+    float progress = 1.0f - (attackCDTimer / currentWeaponStats.attackCooldown);
+
+    // Determine which frame to show based on progress
+    int frameIndex = (int)(progress * 5.0f);
+    if (frameIndex > 5) frameIndex = 5;
+    if (frameIndex < 0) frameIndex = 0;
+
+    // Position bar at player's feet (centered)
+    float barWidth = 80.0f;
+    float barHeight = 80.0f;
+    float barX = player.x + (player.width - barWidth) / 2.0f;
+    float barY = player.y + 90.0f;
+
+    CP_Image_Draw(bar[frameIndex], barX, barY, barWidth, barHeight, 255);
+}
+
 // ----------------------------------------------------------
 //  GAME LIFECYCLE
 // ----------------------------------------------------------
@@ -455,6 +478,13 @@ void Game_Init(void)
     daggerHurtFrame[0] = CP_Image_Load("Assets/Graphics/Dagger/daggerSwing0.png");
     daggerHurtFrame[1] = CP_Image_Load("Assets/Graphics/Dagger/daggerHurt.png");
 
+    bar[0] = CP_Image_Load("Assets/Graphics/Game/bar0.png");
+    bar[1] = CP_Image_Load("Assets/Graphics/Game/bar1.png");
+    bar[2] = CP_Image_Load("Assets/Graphics/Game/bar2.png");
+    bar[3] = CP_Image_Load("Assets/Graphics/Game/bar3.png");
+    bar[4] = CP_Image_Load("Assets/Graphics/Game/bar4.png");
+    bar[5] = CP_Image_Load("Assets/Graphics/Game/bar5.png");
+
     // Set powerup icons
     pIconCol = CP_Color_Create(255, 255, 255, 150);
     pIconStrk = CP_Color_Create(0, 0, 0, 150);
@@ -462,7 +492,7 @@ void Game_Init(void)
     // Set weapon stats based on selected weapon
     if (weapon == 1) { // Sword
         currentWeaponStats.attackRadius = 190.0f;
-        currentWeaponStats.attackCooldown = 0.25f;
+        currentWeaponStats.attackCooldown = 0.4f;
         // for attack speed potion
         baseAtkCD = 0.25f;
         currentWeaponStats.attackDuration = 0.12f;
@@ -470,15 +500,15 @@ void Game_Init(void)
     }
     else if (weapon == 2) { // Dagger
         currentWeaponStats.attackRadius = 170.0f;  // Shorter range
-        currentWeaponStats.attackCooldown = 0.10f; // Faster attacks
+        currentWeaponStats.attackCooldown = 0.3f; // Faster attacks
         // for attack speed potion
         baseAtkCD = 0.10f;
         currentWeaponStats.attackDuration = 0.08f; // Quicker animation
         currentWeaponFrames = daggerFrames;
     }
     else if (weapon == 3) { // Axe
-        currentWeaponStats.attackRadius = 220.0f;  // Longer range
-        currentWeaponStats.attackCooldown = 0.40f; // Slower attacks
+        currentWeaponStats.attackRadius = 200.0f;  // Longer range
+        currentWeaponStats.attackCooldown = 0.7f; // Slower attacks
         currentWeaponStats.attackDuration = 0.15f; // Slower animation
         currentWeaponFrames = axeFrames;
     }
@@ -935,6 +965,7 @@ void Game_Update(void)
     DrawPotionIcons(redPotionTimer, bluePotionTimer, greenPotionTimer);
 
     // ---- Draw player
+    DrawCooldownBar();
     DrawPlayer();
 }
 
