@@ -282,15 +282,15 @@ static void DrawPotionIcons(float redPotionTimer, float bluePotionTimer, float g
 
             // Draw potion image
             CP_Image_Draw(potions[i].image, iconX, iconY, iconSize, iconSize, blinkAlpha);
-            if (i = 0) {
-                CP_Image_Draw(sword_icon, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
-            }
-            else if (i = 1) {
-                CP_Image_Draw(sword_icon, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
-            }
-            else if (i = 2) {
-                CP_Image_Draw(gameHeartImage, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
-            }
+            //if (i = 0) {
+            //    CP_Image_Draw(sword_icon, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
+            //}
+            //else if (i = 1) {
+            //    CP_Image_Draw(sword_icon, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
+            //}
+            //else if (i = 2) {
+            //    CP_Image_Draw(gameHeartImage, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
+            //}
 
             // Move Y position for next icon
             iconY += iconSize + iconPadding;

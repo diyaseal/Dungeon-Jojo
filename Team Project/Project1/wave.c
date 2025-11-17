@@ -55,9 +55,9 @@ void Wave_Update(void)
     char loadingText[32];
 #ifdef _MSC_VER
     // Shows WAVE1..., WAVE2..., WAVE3... depending on currentWave
-    sprintf_s(loadingText, sizeof(loadingText), "WAVE%d%.*s", currentWave, dots, "...");
+    sprintf_s(loadingText, sizeof(loadingText), "WAVE %d%.*s ", currentWave, dots, "...");
 #else
-    snprintf(loadingText, sizeof(loadingText), "WAVE%d%.*s", currentWave, dots, "...");
+    snprintf(loadingText, sizeof(loadingText), "WAVE %d%.*s ", currentWave, dots, "...");
 #endif
 
     CP_Settings_TextSize(72);
