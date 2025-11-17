@@ -495,7 +495,7 @@ void Game_Init(void)
         currentWeaponStats.attackRadius = 190.0f;
         currentWeaponStats.attackCooldown = 0.5f;
         // for attack speed potion
-        baseAtkCD = 0.4f;
+        baseAtkCD = 0.5f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
     }
@@ -503,13 +503,15 @@ void Game_Init(void)
         currentWeaponStats.attackRadius = 165.0f;  // Shorter range
         currentWeaponStats.attackCooldown = 0.4f; // Faster attacks
         // for attack speed potion
-        baseAtkCD = 0.3f;
+        baseAtkCD = 0.4f;
         currentWeaponStats.attackDuration = 0.08f; // Quicker animation
         currentWeaponFrames = daggerFrames;
     }
     else if (weapon == 3) { // Axe
         currentWeaponStats.attackRadius = 200.0f;  // Longer range
         currentWeaponStats.attackCooldown = 0.60f; // Slower attacks
+        // for attack speed potion
+        baseAtkCD = 0.60f;
         currentWeaponStats.attackDuration = 0.15f; // Slower animation
         currentWeaponFrames = axeFrames;
     }
@@ -523,7 +525,7 @@ void Game_Init(void)
     }
 
     // buffer for red rotion
-    atkBoost = baseAtkCD * 0.8f;
+    atkBoost = baseAtkCD * 0.3f;
 
     // Initialize player animation
     playerAnimation.totalFrames = 5;
@@ -871,9 +873,6 @@ void Game_Update(void)
                             return; // stop Game_Update this frame
                         }
                     }
-
-                    //SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
-                    //    enemies[i].y + enemies[i].h / 2.0f - 25.0f);
                 }
 
 
