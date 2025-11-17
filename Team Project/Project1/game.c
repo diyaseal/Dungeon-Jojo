@@ -66,6 +66,8 @@ typedef struct {
 static float windowWidth;
 static float windowHeight;
 
+static CP_Font myFont;
+
 Player player;
 Wall walls[20];
 int wallCount = 0;
@@ -391,6 +393,9 @@ static int Blocked(float x, float y, float w, float h)
 // ----------------------------------------------------------
 void Game_Init(void)
 {
+    myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
+    CP_Font_Set(myFont);
+
     windowWidth = CP_System_GetWindowWidth();
     windowHeight = CP_System_GetWindowHeight();
 
@@ -885,6 +890,22 @@ void Game_Update(void)
         float heartY = 40.0f;
         CP_Image_Draw(gameHeartImage, heartX - heartSize / 2.0f, heartY - heartSize / 2.0f, heartSize, heartSize, 255);
     }
+
+    // ---- Enemy Kill Counter & Wave Info (near hearts)
+    char killText[64];
+    snprintf(killText, sizeof(killText), "%d/%d Enemies", enemiesKilledThisWave, waveTargetKills);
+
+    // Set text alignment and size
+    CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_TOP);
+    CP_Settings_TextSize(50.0f);
+
+    // Draw black outline for better visibility
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(killText, 302.0f, 32.0f);
+
+    // Draw white text on top
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+    CP_Font_DrawText(killText, 300.0f, 30.0f);
 
     // ---- Draw Powerup Icons
     DrawPotionIcons(redPotionTimer, bluePotionTimer, greenPotionTimer);
