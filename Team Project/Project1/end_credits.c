@@ -25,11 +25,11 @@ void End_Credits_Init(void)
     contentFont = CP_Font_Load("Assets/Font/Exo2-Regular.ttf");
     logo = CP_Image_Load("Assets/Graphics/team_logo.png");
 
-    scrollY = CP_System_GetWindowHeight(); // Start at bottom of screen (top of credits)
+    scrollY = CP_System_GetWindowHeight() / 1.0f; // Start at bottom of screen (top of credits)
     normalScrollSpeed = 1.5f; // Normal scroll speed
     fastScrollSpeed = 5.0f; // Fast scroll speed when key is held
     scrollSpeed = normalScrollSpeed;
-    contentHeight = 1800.0f; // Total height of credits content
+    contentHeight = 1500.0f; // Total height of credits content
     holdTimer = 0.0f;
     reachedEnd = 0;
     centerX = CP_System_GetWindowWidth() / 2.0f;
@@ -54,6 +54,12 @@ void End_Credits_Update(void)
 
     CP_Color white = CP_Color_Create(255, 255, 255, 255);
     CP_Color gray = CP_Color_Create(200, 200, 200, 255);
+
+
+    // Digipen Copyright
+    Draw_Credits_Text("All content \xC2\xA9 2025 Digipen Institute of Technology Singapore. All Rights Reserved.",
+        centerX, currentY, 20.0f, contentFont, gray);
+    currentY += 100.0f;
 
     // Team Name
     Draw_Credits_Text("JOSQUAD", centerX, currentY - 20.0f, 60.0f, logoFont, white);
@@ -107,7 +113,7 @@ void End_Credits_Update(void)
     currentY += 80.0f;
 
     // Faculty and Advisors
-    Draw_Credits_Text("~ FACULTY AND ADVISORS ~", centerX, currentY, 40.0f, contentFont, white);
+    Draw_Credits_Text("~ GAME INSTRUCTORS ~", centerX, currentY, 40.0f, contentFont, white);
     currentY += 60.0f;
     Draw_Credits_Text("GERALD WONG", centerX, currentY, 25.0f, contentFont, white);
     currentY += lineHeight;
@@ -139,14 +145,11 @@ void End_Credits_Update(void)
     currentY += 80.0f;
 
     // Copyright
-    Draw_Credits_Text("~ COPYRIGHT ~", centerX, currentY, 40.0f, contentFont, white);
-    currentY += 60.0f;
-    Draw_Credits_Text("\"insert assets\"", centerX, currentY, 25.0f, contentFont, white);
-    currentY += 80.0f;
+    //Draw_Credits_Text("~ COPYRIGHT ~", centerX, currentY, 40.0f, contentFont, white);
+    //currentY += 60.0f;
+    //Draw_Credits_Text("\"insert assets\"", centerX, currentY, 25.0f, contentFont, white);
+    //currentY += 80.0f;
 
-    Draw_Credits_Text("All content \xC2\xA9 2025 Digipen Institute of Technology Singapore. All Rights Reserved.",
-        centerX, currentY, 20.0f, contentFont, gray);
-    currentY += 100.0f;
 
     // Check if DOWN or S key is held for fast scrolling
     if (CP_Input_KeyDown(KEY_DOWN) || CP_Input_KeyDown(KEY_S))

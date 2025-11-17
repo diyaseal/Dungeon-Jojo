@@ -245,7 +245,7 @@ static void SpawnPotion(float x, float y)
     potions[idx].duration = 10.0f; // 10 seconds before despawn
 }
 
-void DrawPotionIcons(float redPotionTimer, float bluePotionTimer, float greenPotionTimer)
+static void DrawPotionIcons(float redPotionTimer, float bluePotionTimer, float greenPotionTimer)
 {
     float iconX = 50.0f;
     float iconY = 200.0f;
