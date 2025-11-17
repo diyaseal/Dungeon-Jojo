@@ -91,6 +91,7 @@ static CP_Image gameEnemyImage;
 static CP_Image gameEnemyImage1;
 static CP_Image gameEnemyImage2;
 static CP_Image red_pot, blue_pot, green_pot;
+static CP_Image sword_icon;
 
 // Player animation frames for different weapons
 static CP_Image swordHurtFrame[2];
@@ -161,7 +162,7 @@ int waveDone = 0;                 // 1 once that wave is finished
 // ----------------------------------------------------------
 //  HELPERS
 // ----------------------------------------------------------
-static int RectOverlap(float x1, float y1, float w1, float h1,
+static float RectOverlap(float x1, float y1, float w1, float h1,
     float x2, float y2, float w2, float h2)
 {
     return !(x1 + w1 <= x2 || x2 + w2 <= x1 || y1 + h1 <= y2 || y2 + h2 <= y1);
@@ -281,6 +282,15 @@ static void DrawPotionIcons(float redPotionTimer, float bluePotionTimer, float g
 
             // Draw potion image
             CP_Image_Draw(potions[i].image, iconX, iconY, iconSize, iconSize, blinkAlpha);
+            if (i = 0) {
+                CP_Image_Draw(sword_icon, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
+            }
+            else if (i = 1) {
+                CP_Image_Draw(sword_icon, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
+            }
+            else if (i = 2) {
+                CP_Image_Draw(gameHeartImage, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
+            }
 
             // Move Y position for next icon
             iconY += iconSize + iconPadding;
@@ -396,8 +406,8 @@ void Game_Init(void)
     myFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     CP_Font_Set(myFont);
 
-    windowWidth = CP_System_GetWindowWidth();
-    windowHeight = CP_System_GetWindowHeight();
+    windowWidth = CP_System_GetWindowWidth() / 1.0f;
+    windowHeight = CP_System_GetWindowHeight() / 1.0f;
 
     // Load image assets
     gameWallImage = CP_Image_Load("Assets/Graphics/Game/wall.png");
@@ -409,6 +419,8 @@ void Game_Init(void)
     red_pot = CP_Image_Load("Assets/Graphics/Game/red.png");
     blue_pot = CP_Image_Load("Assets/Graphics/Game/blue.png");
     green_pot = CP_Image_Load("Assets/Graphics/Game/green.png");
+    sword_icon = CP_Image_Load("Assets/Graphics/Game/Sword.png");
+
 
     // Audio
     Hurt = CP_Sound_Load("Assets/Audio/Hurt.wav");
@@ -451,12 +463,16 @@ void Game_Init(void)
     if (weapon == 1) { // Sword
         currentWeaponStats.attackRadius = 190.0f;
         currentWeaponStats.attackCooldown = 0.25f;
+        // for attack speed potion
+        baseAtkCD = 0.25f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
     }
     else if (weapon == 2) { // Dagger
         currentWeaponStats.attackRadius = 170.0f;  // Shorter range
         currentWeaponStats.attackCooldown = 0.10f; // Faster attacks
+        // for attack speed potion
+        baseAtkCD = 0.10f;
         currentWeaponStats.attackDuration = 0.08f; // Quicker animation
         currentWeaponFrames = daggerFrames;
     }
@@ -469,6 +485,8 @@ void Game_Init(void)
     else { // Default to sword if weapon is not set
         currentWeaponStats.attackRadius = 200.0f;
         currentWeaponStats.attackCooldown = 0.40f;
+        // for attack speed potion
+        baseAtkCD = 0.40f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
     }
@@ -719,11 +737,12 @@ void Game_Update(void)
             // Apply potion effect based on type
             if (potions[i].type == 0) { // Red potion - decreased attack cooldown for 5 seconds
                 redPotionTimer = 5.0f;
-                currentWeaponStats.attackCooldown = baseAtkCD * 0.5f; // 50% faster attacks
+                float atkBoost = baseAtkCD * 0.8f;
+                currentWeaponStats.attackCooldown = atkBoost; // 20% faster attacks
             }
             else if (potions[i].type == 1) { // Blue potion - increased speed for 5 seconds
                 bluePotionTimer = 5.0f;
-                player.speed = player.speed * 1.5f; // 50% faster movement
+                player.speed = 6.5f; // 30% faster movement
             }
             else if (potions[i].type == 2) { // Green potion - immunity for 3 seconds
                 greenPotionTimer = 3.0f;
@@ -800,7 +819,7 @@ void Game_Update(void)
             float dx = enemyCenterX - playerCenterX;
             float dy = enemyCenterY - playerCenterY;
             float distance = sqrtf(dx * dx + dy * dy);
-            distance += 20.0f;
+            distance += 70.0f;
 
             // Use weapon-specific attack radius
             if (distance <= currentWeaponStats.attackRadius) {
@@ -824,6 +843,7 @@ void Game_Update(void)
                             // Finished Wave 3: go to Won
                             waveDone = 1;
                             CP_Engine_SetNextGameState(Won_Init, Won_Update, Won_Exit);
+                            currentWave = 1;
                             return; // stop Game_Update this frame
                         }
                     }
@@ -861,9 +881,13 @@ void Game_Update(void)
         CP_Image_Draw(currentEnemyImage, enemies[i].x, enemies[i].y, enemies[i].w, enemies[i].h, 255);
 
         // ---- PLAYER DAMAGE CHECK (AABB)
+
+        float shrink = 40.0f;
         if (iframes <= 0.0f &&
-            RectOverlap(player.x, player.y, player.width, player.height,
-                enemies[i].x, enemies[i].y, enemies[i].w, enemies[i].h)) {
+            RectOverlap(player.x + shrink, player.y + shrink,
+                player.width - shrink * 2, player.height - shrink * 2.5,
+                enemies[i].x, enemies[i].y,
+                enemies[i].w, enemies[i].h)) {
             lives -= 1;
             iframes = 0.9f;         // brief invulnerability
             isHurt = 1;
@@ -922,6 +946,7 @@ void Game_Exit(void)
     CP_Image_Free(gameEnemyImage);
     CP_Image_Free(gameEnemyImage1);
     CP_Image_Free(gameEnemyImage2);
+    CP_Image_Free(sword_icon);
     CP_Image_Free(red_pot);
     CP_Image_Free(blue_pot);
     CP_Image_Free(green_pot);
