@@ -908,12 +908,12 @@ void Game_Update(void)
     }
 
     // ---- Hearts UI (reflect lives)
-    float heartSize = 70.0f;
+    float heartSize = 80.0f;
     for (int i = 0; i < lives; i++) {
         float heartX = 40.0f + i * 80.0f;
         float heartY = 40.0f;
         CP_Image_Draw(gameHeartImage, heartX - heartSize / 2.0f, heartY - heartSize / 2.0f, heartSize, heartSize, 255);
-    }
+    } 
 
     // ---- Enemy Kill Counter & Wave Info (near hearts)
     char killText[64];
