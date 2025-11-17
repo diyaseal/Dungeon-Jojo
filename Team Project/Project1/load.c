@@ -51,9 +51,9 @@ void Load_Update(void)
     int dots = ((int)(gTimer * 2.0f)) % 4;   // 0..3
     char loadingText[32];
 #ifdef _MSC_VER
-    sprintf_s(loadingText, sizeof(loadingText), "LOADING%.*s", dots, "...");
+    sprintf_s(loadingText, sizeof(loadingText), "LOADING WAVE 1%.*s", dots, "...");
 #else
-    snprintf(loadingText, sizeof(loadingText), "LOADING%.*s", dots, "...");
+    snprintf(loadingText, sizeof(loadingText), "LOADING WAVE 1%.*s", dots, "...");
 #endif
     CP_Settings_TextSize(72);
     CP_Font_DrawText(loadingText, winW * 0.5f, winH * 0.55f);

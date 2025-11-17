@@ -1,7 +1,7 @@
 #include "cprocessing.h"
 #include "utils.h"
 #include "mainmenu.h"
-#include "axe.h"
+#include "game.h"
 #include <stdio.h>   // sprintf_s / snprintf
 
 // Get current wave from game.c
@@ -48,20 +48,24 @@ void Wave_Update(void)
 
     CP_Settings_TextSize(200);
     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-    CP_Font_DrawText("START GAME", winW * 0.5f, winH * 0.35f);
+    CP_Font_DrawText("NEXT LEVEL", winW * 0.5f, winH * 0.35f);
 
     // ---------- Loading text with animated dots ----------
     int dots = ((int)(gTimer * 2.0f)) % 4;   // 0..3
     char loadingText[32];
 #ifdef _MSC_VER
     // Shows WAVE1..., WAVE2..., WAVE3... depending on currentWave
-    sprintf_s(loadingText, sizeof(loadingText), "WAVE %d%.*s ", currentWave, dots, "...");
+    sprintf_s(loadingText, sizeof(loadingText), "LOADING WAVE %d%.*s ", currentWave, dots, "...");
 #else
-    snprintf(loadingText, sizeof(loadingText), "WAVE %d%.*s ", currentWave, dots, "...");
+    snprintf(loadingText, sizeof(loadingText), "LOADING WAVE %d%.*s ", currentWave, dots, "...");
 #endif
 
     CP_Settings_TextSize(72);
     CP_Font_DrawText(loadingText, winW * 0.5f, winH * 0.55f);
+
+    CP_Settings_TextSize(72);
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+    CP_Font_DrawText("Pick up potion to get faster", winW * 0.5f, winH * 0.80f);
 
     // ---------- Heart sequence ----------
     // Stage 0: 0 filled (show 3 empty)
@@ -94,9 +98,10 @@ void Wave_Update(void)
 
     // ---------- Transition to game ----------
     // After showing 3 filled hearts for a short moment, proceed to game
-    if ((gTimer >= STEP_SECONDS * 3.0f + POST_DELAY_SEC)) {
-        CP_Engine_SetNextGameState(Axe_Init, Axe_Update, Axe_Exit);
+    if (gTimer >= STEP_SECONDS * 3.0f + POST_DELAY_SEC) {
+        CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
     }
+
 }
 
 void Wave_Exit(void)
