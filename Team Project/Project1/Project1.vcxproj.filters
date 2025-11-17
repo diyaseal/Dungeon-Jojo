@@ -60,6 +60,9 @@
     <ClCompile Include="load.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="wave.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="controls.h">
@@ -102,6 +105,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="load.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="wave.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -7,7 +7,8 @@
 #include "death.h"   // jo page
 #include "won.h"     // jo page
 #include "pause.h"   // jo page
-#include "load.h"    // next-wave / loading screen
+#include "load.h"    //loading screen
+#include "wave.h"    //next-wave 
 
 // ----------------------------------------------------------
 //  STRUCTS
@@ -810,7 +811,7 @@ void Game_Update(void)
                             // Wave 1 -> 2 or Wave 2 -> 3:
                             currentWave++;
                             waveDone = 1;
-                            CP_Engine_SetNextGameState(Load_Init, Load_Update, Load_Exit);
+                            CP_Engine_SetNextGameState(Wave_Init, Wave_Update, Wave_Exit);
                             return; // stop Game_Update this frame
                         }
                         else {

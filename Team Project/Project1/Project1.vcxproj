@@ -110,6 +110,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="sword.c" />
     <ClCompile Include="team_credits.c" />
     <ClCompile Include="utils.c" />
+    <ClCompile Include="wave.c" />
     <ClCompile Include="won.c" />
   </ItemGroup>
   <ItemGroup>
@@ -126,6 +127,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClInclude Include="sword.h" />
     <ClInclude Include="team_credits.h" />
     <ClInclude Include="utils.h" />
+    <ClInclude Include="wave.h" />
     <ClInclude Include="won.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
