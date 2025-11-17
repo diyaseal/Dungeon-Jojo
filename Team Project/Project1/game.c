@@ -493,15 +493,15 @@ void Game_Init(void)
     // Set weapon stats based on selected weapon
     if (weapon == 1) { // Sword
         currentWeaponStats.attackRadius = 190.0f;
-        currentWeaponStats.attackCooldown = 0.4f;
+        currentWeaponStats.attackCooldown = 0.5f;
         // for attack speed potion
         baseAtkCD = 0.4f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
     }
     else if (weapon == 2) { // Dagger
-        currentWeaponStats.attackRadius = 170.0f;  // Shorter range
-        currentWeaponStats.attackCooldown = 0.3f; // Faster attacks
+        currentWeaponStats.attackRadius = 165.0f;  // Shorter range
+        currentWeaponStats.attackCooldown = 0.4f; // Faster attacks
         // for attack speed potion
         baseAtkCD = 0.3f;
         currentWeaponStats.attackDuration = 0.08f; // Quicker animation
@@ -509,7 +509,7 @@ void Game_Init(void)
     }
     else if (weapon == 3) { // Axe
         currentWeaponStats.attackRadius = 200.0f;  // Longer range
-        currentWeaponStats.attackCooldown = 0.70f; // Slower attacks
+        currentWeaponStats.attackCooldown = 0.60f; // Slower attacks
         currentWeaponStats.attackDuration = 0.15f; // Slower animation
         currentWeaponFrames = axeFrames;
     }
