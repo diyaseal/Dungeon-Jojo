@@ -43,7 +43,7 @@ void Main_Menu_Init(void)
     // Audio
     Select = CP_Sound_Load("Assets/Audio/Select.wav");
     Background = CP_Sound_LoadMusic("Assets/Audio/themesong.wav");
-    CP_Sound_PlayAdvanced(Background, 0.02f, 1.0f, TRUE, CP_SOUND_GROUP_1);
+    CP_Sound_PlayAdvanced(Background, 0.05f, 1.0f, TRUE, CP_SOUND_GROUP_1);
 
     // --- Decorative pixel art ---
     ghost = CP_Image_Load("Assets/Graphics/MainMenu/ghost.png");
