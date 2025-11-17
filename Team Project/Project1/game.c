@@ -71,6 +71,8 @@ Wall walls[20];
 int wallCount = 0;
 int shouldResetGame = 0, weapon = 0;
 
+int currentWave = 1;     // <-- START wave 1
+
 // Dirt colliders
 Dirt dirts[20];
 int dirtCount = 0;

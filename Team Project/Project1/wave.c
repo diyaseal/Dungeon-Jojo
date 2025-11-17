@@ -4,6 +4,9 @@
 #include "axe.h"
 #include <stdio.h>   // sprintf_s / snprintf
 
+// Get current wave from game.c
+extern int currentWave;
+
 // --- Assets / state ---
 static CP_Font  gFont;
 static CP_Image gHeartEmpty;
@@ -12,8 +15,8 @@ static CP_Image gHeartFull;
 static float gTimer = 0.0f;
 
 // Timing: how long each step (0,1,2,3 filled) lasts
-static const float STEP_SECONDS = 1.0f;  // duration per stage
-static const float POST_DELAY_SEC = 0.6f;  // small pause after 3 filled before switching
+static const float STEP_SECONDS = 1.0f;     // duration per stage
+static const float POST_DELAY_SEC = 0.6f;   // small pause after 3 filled before switching
 
 void Wave_Init(void)
 {
@@ -22,8 +25,8 @@ void Wave_Init(void)
 
     // Load assets (update paths to match your project if needed)
     gFont = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
-    gHeartEmpty = CP_Image_Load("Assets/Graphics/heartempty.png");   // <-- empty heart image
-    gHeartFull = CP_Image_Load("Assets/Graphics/heart.png");  // <-- filled heart image (same as game)
+    gHeartEmpty = CP_Image_Load("Assets/Graphics/heartempty.png");
+    gHeartFull = CP_Image_Load("Assets/Graphics/heart.png");
 
     gTimer = 0.0f;
 }
@@ -51,10 +54,12 @@ void Wave_Update(void)
     int dots = ((int)(gTimer * 2.0f)) % 4;   // 0..3
     char loadingText[32];
 #ifdef _MSC_VER
-    sprintf_s(loadingText, sizeof(loadingText), "WAVE%.*s", dots, "...");
+    // Shows WAVE1..., WAVE2..., WAVE3... depending on currentWave
+    sprintf_s(loadingText, sizeof(loadingText), "WAVE%d%.*s", currentWave, dots, "...");
 #else
-    snprintf(loadingText, sizeof(loadingText), "WAVE%.*s", dots, "...");
+    snprintf(loadingText, sizeof(loadingText), "WAVE%d%.*s", currentWave, dots, "...");
 #endif
+
     CP_Settings_TextSize(72);
     CP_Font_DrawText(loadingText, winW * 0.5f, winH * 0.55f);
 
@@ -80,6 +85,7 @@ void Wave_Update(void)
         float x = startX + i * spacing;
         CP_Image_Draw(gHeartEmpty, x, y, heartSize, heartSize, 255);
     }
+
     // Overlay 'filled' hearts from left to right
     for (int i = 0; i < filled; ++i) {
         float x = startX + i * spacing;
