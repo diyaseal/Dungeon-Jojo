@@ -173,8 +173,9 @@ void Sword_Update(void)
     CP_Settings_TextSize(70.0f);
     CP_Font_DrawText("Attributes:", 755.0f, 320.0f);
     CP_Settings_TextSize(60.0f);
-    CP_Font_DrawText("Swing Cooldown: 4s", 825.0f, 400.0f);
-    CP_Font_DrawText("Range            : Medium", 875.0f, 460.0f);
+    CP_Font_DrawText("Swing Cooldown: 0.4s", 840.0f, 380.0f);
+    CP_Font_DrawText("Range            : Medium", 877.0f, 440.0f);
+    CP_Font_DrawText("Difficulty        : Easy", 850.0f, 500.0f);
 
     // --- Get mouse position ---
     float mouseX = CP_Input_GetMouseX();

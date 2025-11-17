@@ -173,8 +173,9 @@ void Dagger_Update(void)
     CP_Settings_TextSize(70.0f);
     CP_Font_DrawText("Attributes:", 755.0f, 320.0f);
     CP_Settings_TextSize(60.0f);
-    CP_Font_DrawText("Swing Cooldown: 1s", 825.0f, 400.0f);
-    CP_Font_DrawText("Range            : Small", 855.0f, 460.0f);
+    CP_Font_DrawText("Swing Cooldown: 0.3s", 840.0f, 380.0f);
+    CP_Font_DrawText("Range            : Small", 855.0f, 440.0f);
+    CP_Font_DrawText("Difficulty        : Medium", 875.0f, 500.0f);
 
     // --- Get mouse position ---
     float mouseX = CP_Input_GetMouseX();
