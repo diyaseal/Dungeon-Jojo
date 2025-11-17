@@ -58,6 +58,10 @@ void Load_Update(void)
     CP_Settings_TextSize(72);
     CP_Font_DrawText(loadingText, winW * 0.5f, winH * 0.55f);
 
+    CP_Settings_TextSize(72);
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+    CP_Font_DrawText("Pick up potion to get shield", winW * 0.5f, winH * 0.80f);
+
     // ---------- Heart sequence ----------
     // Stage 0: 0 filled (show 3 empty)
     // Stage 1: 1 filled
