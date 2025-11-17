@@ -151,8 +151,7 @@ float attackTimer = 0.0f;     // time left in the active swing
 float attackCDTimer = 0.0f;   // cooldown timer
 int   wasSpaceDown = 0;       // edge detector for SPACE
 
-// --- Wave system: 3 waves (5, then 10, then 15 kills) ---
-int currentWave = 1;              // 1, 2, 3
+// --- Wave system: 3 waves (5, then 10, then 15 kills) --- 
 int enemiesKilledThisWave = 0;    // kills in the current wave
 int waveTargetKills = 5;          // target for current wave (5 -> 10 -> 15)
 int waveDone = 0;                 // 1 once that wave is finished
@@ -446,19 +445,19 @@ void Game_Init(void)
     // Set weapon stats based on selected weapon
     if (weapon == 1) { // Sword
         currentWeaponStats.attackRadius = 190.0f;
-        currentWeaponStats.attackCooldown = 0.50f;
+        currentWeaponStats.attackCooldown = 0.25f;
         currentWeaponStats.attackDuration = 0.12f;
         currentWeaponFrames = swordFrames;
     }
     else if (weapon == 2) { // Dagger
         currentWeaponStats.attackRadius = 170.0f;  // Shorter range
-        currentWeaponStats.attackCooldown = 0.20f; // Faster attacks
+        currentWeaponStats.attackCooldown = 0.10f; // Faster attacks
         currentWeaponStats.attackDuration = 0.08f; // Quicker animation
         currentWeaponFrames = daggerFrames;
     }
     else if (weapon == 3) { // Axe
         currentWeaponStats.attackRadius = 220.0f;  // Longer range
-        currentWeaponStats.attackCooldown = 0.60f; // Slower attacks
+        currentWeaponStats.attackCooldown = 0.40f; // Slower attacks
         currentWeaponStats.attackDuration = 0.15f; // Slower animation
         currentWeaponFrames = axeFrames;
     }
