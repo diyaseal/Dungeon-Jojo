@@ -149,7 +149,7 @@ void Main_Menu_Update(void)
     CP_Image_Draw(ghost, 370, 220, 62, 62, 255);
     CP_Image_Draw(spider, 1000, 370, 62, 62, 255);
     CP_Image_Draw(golem, 1220, 80, 62, 62, 255);
-    CP_Image_DrawAdvanced(sword, CP_System_GetWindowWidth() / 4.7f, CP_System_GetWindowHeight() / 1.6f, -500, 500, 255, 30.0f);
+    CP_Image_DrawAdvanced(sword, CP_System_GetWindowWidth() / 4.7f, CP_System_GetWindowHeight() / 1.6f, -800, 800, 255, 30.0f);
     CP_Image_DrawAdvanced(axe, CP_System_GetWindowWidth() / 1.2f, CP_System_GetWindowHeight() / 1.6f, 400, 400, 255, 330.0f);
 }
 
