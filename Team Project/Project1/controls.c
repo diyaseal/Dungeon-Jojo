@@ -14,6 +14,8 @@ Button buttons[12];
 
 // Font
 CP_Font Font;
+//Sound
+CP_Sound select;
 
 // Initialization
 void Controls_Init(void)
@@ -21,6 +23,9 @@ void Controls_Init(void)
     Font = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     CP_Font_Set(Font);
     CP_Settings_TextSize(300.0f);
+
+    // Load sound
+    select = CP_Sound_Load("Assets/Audio/Select.wav");  
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float titleY = CP_System_GetWindowHeight() / 10.0f;
@@ -121,6 +126,7 @@ void Controls_Update(void)
         if (mouseX >= nextButton.x - nextButton.w / 2 && mouseX <= nextButton.x + nextButton.w / 2 &&
             mouseY >= nextButton.y - nextButton.h / 2 && mouseY <= nextButton.y + nextButton.h / 2)
         {
+            CP_Sound_Play(select);
             CP_Engine_SetNextGameState(Potion_Init, Potion_Update, Potion_Exit);
         }
     }
