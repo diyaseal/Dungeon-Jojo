@@ -10,6 +10,15 @@ typedef struct {
     float x, y, w, h;
 } Button;
 
+// Helper function to check if mouse is over a button
+static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
+{
+    return (mouseX > b.x - b.w / 2 &&
+        mouseX < b.x + b.w / 2 &&
+        mouseY > b.y - b.h / 2 &&
+        mouseY < b.y + b.h / 2);
+}
+
 Button buttons[12]; 
 
 // Font
@@ -50,7 +59,7 @@ void Controls_Init(void)
     // New button in bottom right corner to go potion page 
     float windowWidth = CP_System_GetWindowWidth();
     float windowHeight = CP_System_GetWindowHeight();
-    buttons[11] = (Button){ "Next", windowWidth - 100.0f, windowHeight - 60.0f, 180.0f, 70.0f };
+    buttons[11] = (Button){ "Potions", windowWidth - 200.0f, windowHeight - 100.0f, 250.0f, 90.0f };
 }
 
 static void Draw_Controls_Button(Button b)
