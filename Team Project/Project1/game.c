@@ -873,12 +873,11 @@ void Game_Update(void)
                             return; // stop Game_Update this frame
                         }
                     }
+                    SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
+                        enemies[i].y + enemies[i].h / 2.0f - 25.0f);
+
                 }
 
-
-
-                SpawnPotion(enemies[i].x + enemies[i].w / 2.0f - 25.0f,
-                    enemies[i].y + enemies[i].h / 2.0f - 25.0f);
                 continue;
             }
         }
