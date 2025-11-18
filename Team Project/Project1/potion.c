@@ -13,6 +13,7 @@ static float windowWidth, windowHeight;
 
 static CP_Image swordFrames[5];
 
+
 // Button structure for consistency
 typedef struct {
     const char* text;
@@ -52,6 +53,8 @@ void Potion_Init(void)
     // Load font
     font = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     CP_Font_Set(font);
+
+ 
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float titleY = CP_System_GetWindowHeight() / 10.0f;
