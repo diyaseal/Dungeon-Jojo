@@ -21,20 +21,21 @@ static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
 
 Button buttons[12]; 
 
+CP_Sound select;
+
 // Font
 CP_Font Font;
-//Sound
-CP_Sound select;
 
 // Initialization
 void Controls_Init(void)
 {
+    // Load sound
+    select = CP_Sound_Load("Assets/Audio/Select.wav");
+
+    // Load font
     Font = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     CP_Font_Set(Font);
     CP_Settings_TextSize(300.0f);
-
-    // Load sound
-    select = CP_Sound_Load("Assets/Audio/Select.wav");  
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float titleY = CP_System_GetWindowHeight() / 10.0f;

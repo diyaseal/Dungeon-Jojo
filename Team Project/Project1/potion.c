@@ -9,10 +9,11 @@ CP_Image bluePotion, redPotion, greenPotion, shoe, heart, player, enemy;
 CP_Font font;
 CP_Color dark_brown, light_brown, white;
 
+CP_Sound select;
+
 static float windowWidth, windowHeight;
 
 static CP_Image swordFrames[5];
-
 
 // Button structure for consistency
 typedef struct {
@@ -50,11 +51,12 @@ void Potion_Init(void)
     swordFrames[3] = CP_Image_Load("Assets/Graphics/Sword/swing3.png");
     swordFrames[4] = CP_Image_Load("Assets/Graphics/Sword/swing4.png");
 
+    // Load sound
+    select = CP_Sound_Load("Assets/Audio/Select.wav");
+
     // Load font
     font = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     CP_Font_Set(font);
-
- 
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
     float titleY = CP_System_GetWindowHeight() / 10.0f;
@@ -183,11 +185,12 @@ void Potion_Update(void)
         if (mouseX >= controlsButton.x - controlsButton.w / 2 && mouseX <= controlsButton.x + controlsButton.w / 2 &&
             mouseY >= controlsButton.y - controlsButton.h / 2 && mouseY <= controlsButton.y + controlsButton.h / 2)
         {
+            CP_Sound_Play(select);
             CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
         }
     }
 
-    CP_Settings_TextSize(50.0f);
+    CP_Settings_TextSize(60.0f);
     CP_Font_DrawText("~ Click on the coloured potions for cool effects ! ~", windowWidth / 2.0f, 200.0f);
 
     // Draw potion images or animations
