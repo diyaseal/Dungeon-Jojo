@@ -137,7 +137,7 @@ void Controls_Update(void)
             mouseY >= nextButton.y - nextButton.h / 2 && mouseY <= nextButton.y + nextButton.h / 2)
         {
             CP_Sound_Play(select);
-            CP_Engine_SetNextGameState(Potion_Init, Potion_Update, Potion_Exit);
+            /*CP_Engine_SetNextGameState(Potion_Init, Potion_Update, Potion_Exit);*/
         }
     }
 
