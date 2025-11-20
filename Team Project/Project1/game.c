@@ -947,11 +947,25 @@ void Game_Update(void)
 
     // Draw black outline for better visibility
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-    CP_Font_DrawText(killText, 302.0f, 32.0f);
+    CP_Font_DrawText(killText, 302.0f, 38.0f);
 
     // Draw white text on top
     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
-    CP_Font_DrawText(killText, 300.0f, 30.0f);
+    CP_Font_DrawText(killText, 300.0f, 40.0f);
+
+    // ---- Wave Indicator (below kill counter)
+    char waveText[32];
+    snprintf(waveText, sizeof(waveText), "Wave %d", currentWave);
+
+    CP_Settings_TextSize(40.0f);  // Slightly smaller text
+
+    // Draw black outline
+    CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
+    CP_Font_DrawText(waveText, 302.0f, -0.5f);
+
+    // Draw white text on top
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+    CP_Font_DrawText(waveText, 300.0f, -1.0f);
 
     // ---- Draw Powerup Icons
     DrawPotionIcons(redPotionTimer, bluePotionTimer, greenPotionTimer);

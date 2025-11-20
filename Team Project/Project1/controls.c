@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "mainmenu.h"
 #include "utils.h"
+#include "potion.h"  
 
 // Button properties
 typedef struct {
@@ -9,7 +10,18 @@ typedef struct {
     float x, y, w, h;
 } Button;
 
-Button buttons[11];
+// Helper function to check if mouse is over a button
+static int Is_Mouse_Over_Button(Button b, float mouseX, float mouseY)
+{
+    return (mouseX > b.x - b.w / 2 &&
+        mouseX < b.x + b.w / 2 &&
+        mouseY > b.y - b.h / 2 &&
+        mouseY < b.y + b.h / 2);
+}
+
+Button buttons[12]; 
+
+CP_Sound select;
 
 // Font
 CP_Font Font;
@@ -17,6 +29,10 @@ CP_Font Font;
 // Initialization
 void Controls_Init(void)
 {
+    // Load sound
+    select = CP_Sound_Load("Assets/Audio/Select.wav");
+
+    // Load font
     Font = CP_Font_Load("Assets/Font/Micro5-Regular.ttf");
     CP_Font_Set(Font);
     CP_Settings_TextSize(300.0f);
@@ -45,6 +61,11 @@ void Controls_Init(void)
     buttons[8] = (Button){ "A", rightX, startY + rowGap * 2, 200.0f, 90.0f };
     buttons[9] = (Button){ "D", rightX, startY + rowGap * 3, 200.0f, 90.0f };
     buttons[10] = (Button){ "Space", rightX + 25.0f, startY + rowGap * 4, 250.0f, 90.0f };
+
+    // New button in bottom right corner to go potion page 
+    float windowWidth = CP_System_GetWindowWidth();
+    float windowHeight = CP_System_GetWindowHeight();
+    buttons[11] = (Button){ "Potions", windowWidth - 200.0f, windowHeight - 100.0f, 250.0f, 90.0f };
 }
 
 static void Draw_Controls_Button(Button b)
@@ -86,7 +107,7 @@ void Controls_Update(void)
 
     // --- Draw all buttons ---
     CP_Settings_TextSize(50.0f);
-    for (int i = 0; i < 11; i++)
+    for (int i = 0; i < 12; i++)
     {
         Draw_Controls_Button(buttons[i]);
     }
@@ -105,9 +126,18 @@ void Controls_Update(void)
 
         // Check if either diagonal of the X is clicked
         if (IsAreaClickedAdvanced(cancelX, cancelY, cancelSize, 8.0f, 45.0f, 0.0f, mouseX, mouseY) ||
-            IsAreaClickedAdvanced(cancelX, cancelY, cancelSize, 8.0f, 315.0f, 0.0f, mouseX, mouseY ))
+            IsAreaClickedAdvanced(cancelX, cancelY, cancelSize, 8.0f, 315.0f, 0.0f, mouseX, mouseY))
         {
             CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
+        }
+
+        // Check if the Next button is clicked
+        Button nextButton = buttons[11];
+        if (mouseX >= nextButton.x - nextButton.w / 2 && mouseX <= nextButton.x + nextButton.w / 2 &&
+            mouseY >= nextButton.y - nextButton.h / 2 && mouseY <= nextButton.y + nextButton.h / 2)
+        {
+            CP_Sound_Play(select);
+            CP_Engine_SetNextGameState(Potion_Init, Potion_Update, Potion_Exit);
         }
     }
 
