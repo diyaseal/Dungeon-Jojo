@@ -29,7 +29,7 @@ void End_Credits_Init(void)
     normalScrollSpeed = 1.5f; // Normal scroll speed
     fastScrollSpeed = 5.0f; // Fast scroll speed when key is held
     scrollSpeed = normalScrollSpeed;
-    contentHeight = 1500.0f; // Total height of credits content
+    contentHeight = 2000.0f; // Total height of credits content
     holdTimer = 0.0f;
     reachedEnd = 0;
     centerX = CP_System_GetWindowWidth() / 2.0f;
@@ -56,9 +56,13 @@ void End_Credits_Update(void)
     CP_Color gray = CP_Color_Create(200, 200, 200, 255);
 
 
+    // Digipen Link
+    Draw_Credits_Text("WWW.DIGIPEN.EDU",
+        centerX, currentY, 20.0f, contentFont, gray);
+    currentY += 30.0f;
     // Digipen Copyright
     Draw_Credits_Text("All content \xC2\xA9 2025 Digipen Institute of Technology Singapore. All Rights Reserved.",
-        centerX, currentY, 20.0f, contentFont, gray);
+        centerX, currentY, 20.0f, contentFont, white);
     currentY += 100.0f;
 
     // Team Name
@@ -102,6 +106,13 @@ void End_Credits_Update(void)
     Draw_Credits_Text("DIYA", centerX + 150.0f, currentY, 25.0f, contentFont, white);
     currentY += 50.0f;
 
+    // Health & Damage Designer
+    Draw_Credits_Text("GRAPHICS PROGRAMMER", centerX - 150.0f, currentY, 25.0f, contentFont, gray);
+    Draw_Credits_Text("YUEJUN", centerX + 150.0f, currentY, 25.0f, contentFont, white);
+    currentY += lineHeight;
+    Draw_Credits_Text("DIYA", centerX + 150.0f, currentY, 25.0f, contentFont, white);
+    currentY += 50.0f;
+
     // Powerup Programmer
     Draw_Credits_Text("POWERUP PROGRAMMER", centerX - 150.0f, currentY, 25.0f, contentFont, gray);
     Draw_Credits_Text("ELIZABETH", centerX + 150.0f, currentY, 25.0f, contentFont, white);
@@ -109,6 +120,11 @@ void End_Credits_Update(void)
 
     // Health & Damage Designer
     Draw_Credits_Text("HEALTH & DAMAGE PROGRAMMER", centerX - 150.0f, currentY, 25.0f, contentFont, gray);
+    Draw_Credits_Text("JORAYE", centerX + 150.0f, currentY, 25.0f, contentFont, white);
+    currentY += 50.0f;
+
+    // Animator
+    Draw_Credits_Text("ANIMATOR", centerX - 150.0f, currentY, 25.0f, contentFont, gray);
     Draw_Credits_Text("JORAYE", centerX + 150.0f, currentY, 25.0f, contentFont, white);
     currentY += 80.0f;
 
@@ -144,11 +160,35 @@ void End_Credits_Update(void)
     Draw_Credits_Text("MELVIN GONSALVEZ", centerX, currentY, 22.0f, contentFont, white);
     currentY += 80.0f;
 
+    // Special Thanks
+    Draw_Credits_Text("~ SPECIAL THANKS ~", centerX, currentY, 40.0f, contentFont, white);
+    currentY += 60.0f;
+    Draw_Credits_Text("ALL PLAY TESTERS", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 80.0f;
+
     // Copyright
-    //Draw_Credits_Text("~ COPYRIGHT ~", centerX, currentY, 40.0f, contentFont, white);
-    //currentY += 60.0f;
-    //Draw_Credits_Text("\"insert assets\"", centerX, currentY, 25.0f, contentFont, white);
-    //currentY += 80.0f;
+    Draw_Credits_Text("~ COPYRIGHT/ASSETS ~", centerX, currentY, 40.0f, contentFont, white);
+    currentY += 60.0f;
+    Draw_Credits_Text("https://fonts.google.com/specimen/Micro+5", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 30.0f;
+    Draw_Credits_Text("https://fonts.google.com/specimen/Bungee+Inline", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 30.0f;
+    Draw_Credits_Text("https://fonts.google.com/specimen/Exo+2", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 30.0f;
+    Draw_Credits_Text("https://kenney.nl/assets/tiny-dungeon", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 80.0f;
+
+    // Software used
+    Draw_Credits_Text("~ SOFTWARE ~", centerX, currentY, 40.0f, contentFont, white);
+    currentY += 60.0f;
+    Draw_Credits_Text("https://www.bfxr.net/", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 30.0f;
+    Draw_Credits_Text("https://www.piskelapp.com/", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 30.0f;
+    Draw_Credits_Text("https://fonts.google.com/specimen/Exo+2", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 30.0f;
+    Draw_Credits_Text("https://kenney.nl/assets/tiny-dungeon", centerX, currentY, 25.0f, contentFont, gray);
+    currentY += 30.0f;
 
 
     // Check if DOWN or S key is held for fast scrolling

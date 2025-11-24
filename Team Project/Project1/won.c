@@ -1,12 +1,15 @@
 #include "cprocessing.h"
 #include "game.h"
 #include "mainmenu.h"
+#include "end_credits.h"
 
 static CP_Image walkFrames[2], letterY, letterO, letterU, letterW, letterI, letterN, letterEx;
 static CP_Sound Select, Win, Walk;
 static CP_Font Font;
 static int currentFrame = 0, frameDelay = 20, frameCounter = 0, wCompleted = 0;
 static float characterX = 100.0f, characterY = 825.0f, speed = 6.0f;
+
+int finishCount = 0;
 
 static float scale = 0.1f, targetScale = 2.0f, scaleSpeed = 0.05f;
 static int winSoundPlayed = 0;
@@ -77,11 +80,17 @@ void Won_Init(void)
     Win = CP_Sound_Load("Assets/Audio/victory.wav");
 
     float centerX = CP_System_GetWindowWidth() / 2.0f;
-    float centerY = CP_System_GetWindowHeight() / 2.0f;
-    float spacing = 80.0f;
 
-    victoryButtons[0] = (Button){ "Replay", 800.0f, 550.0f, 700.0f, 90.0f };
-    victoryButtons[1] = (Button){ "Quit to Main Menu", 800.0f, 700.0f, 700.0f, 90.0f };
+    // Setup buttons based on finishCount
+    if (finishCount == 0) {
+        // Single button: Continue (to credits)
+        victoryButtons[0] = (Button){ "Continue", centerX, 600.0f, 700.0f, 90.0f };
+    }
+    else {
+        // Two buttons: Replay and Quit to Main Menu
+        victoryButtons[0] = (Button){ "Replay", centerX, 550.0f, 700.0f, 90.0f };
+        victoryButtons[1] = (Button){ "Quit to Main Menu", centerX, 680.0f, 700.0f, 90.0f };
+    }
 
     wCompleted = 0;
     characterX = 100.0f;
@@ -155,7 +164,10 @@ void Won_Update(void)
         float mouseY = CP_Input_GetMouseY();
 
         CP_Settings_TextSize(50.0f);
-        for (int i = 0; i < 2; i++)
+
+        // Draw buttons based on finishCount
+        int buttonCount = (finishCount == 0) ? 1 : 2;
+        for (int i = 0; i < buttonCount; i++)
         {
             int isHovered = Is_Mouse_Over_Button(victoryButtons[i], mouseX, mouseY);
             Draw_Button(victoryButtons[i], isHovered);
@@ -164,24 +176,38 @@ void Won_Update(void)
         // --- Mouse interaction ---
         if (CP_Input_MouseClicked())
         {
-            for (int i = 0; i < 2; i++)
-            {
-                if (Is_Mouse_Over_Button(victoryButtons[i], mouseX, mouseY))
+            if (finishCount == 0) {
+                // Single button: Continue to credits
+                if (Is_Mouse_Over_Button(victoryButtons[0], mouseX, mouseY))
                 {
                     CP_Sound_Play(Select);
-                    if (i == 0) {
-                        CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
-                    }
-                    else if (i == 1) {
-                        CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
+                    finishCount++; // Increment so next time shows replay options
+                    CP_Engine_SetNextGameState(End_Credits_Init, End_Credits_Update, End_Credits_Exit);
+                }
+            }
+            else {
+                // Two buttons: Replay and Quit to Main Menu
+                for (int i = 0; i < 2; i++)
+                {
+                    if (Is_Mouse_Over_Button(victoryButtons[i], mouseX, mouseY))
+                    {
+                        CP_Sound_Play(Select);
+                        if (i == 0) {
+                            // Replay button
+                            shouldResetGame = 1;
+                            CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+                        }
+                        else if (i == 1) {
+                            // Quit to Main Menu button
+                            CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
+                        }
                     }
                 }
             }
         }
     }
-
-
 }
+
 
 void Won_Exit(void)
 {
