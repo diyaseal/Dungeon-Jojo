@@ -178,10 +178,10 @@ static void ApplyWaveDifficulty(Enemy* enemy, int wave)
     float baseSpeed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f;
 
     // Scale speed by wave (Wave 1: 1.0x, Wave 2: 1.3x, Wave 3: 1.6x)
-    float speedMultiplier = 1.0f + (wave - 1) * 0.3f;
+    float speedMultiplier = 1.0f + (wave - 1) * 0.25f;
     enemy->speed = baseSpeed * speedMultiplier;
 
-    // Optional: Make enemies slightly larger in later waves (more threatening)
+    //Make enemies slightly larger in later waves
     float sizeMultiplier = 1.0f + (wave - 1) * 0.1f; // Wave 1: 1.0x, Wave 2: 1.1x, Wave 3: 1.2x
     enemy->w *= sizeMultiplier;
     enemy->h *= sizeMultiplier;
@@ -591,7 +591,6 @@ void Game_Init(void)
         waveDone = 0;
         if (currentWave == 1) {
             waveTargetKills = 5;
-            enemySpawnEvery = 1.2f;  // Original spawn rate
         }
         else if (currentWave == 2) {
             waveTargetKills = 10;
@@ -599,7 +598,7 @@ void Game_Init(void)
         }
         else {
             waveTargetKills = 15;
-            enemySpawnEvery = 0.7f;  // 42% faster spawns
+            enemySpawnEvery = 0.8f;  // 42% faster spawns
         }
 
         srand((unsigned)time(NULL));
