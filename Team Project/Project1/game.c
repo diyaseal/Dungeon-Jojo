@@ -114,6 +114,7 @@ CP_Sound Hit;
 WeaponStats currentWeaponStats;
 static float baseAtkCD;
 static float atkBoost;
+static float atkBoostAnim;
 
 // Player animation
 Animation playerAnimation;
@@ -285,15 +286,6 @@ static void DrawPotionIcons(float redPotionTimer, float bluePotionTimer, float g
 
             // Draw potion image
             CP_Image_Draw(potions[i].image, iconX, iconY, iconSize, iconSize, blinkAlpha);
-            //if (i = 0) {
-            //    CP_Image_Draw(sword_icon, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
-            //}
-            //else if (i = 1) {
-            //    CP_Image_Draw(sword_icon, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
-            //}
-            //else if (i = 2) {
-            //    CP_Image_Draw(gameHeartImage, iconX + 30.0f, iconY - 30.0f, iconSize, iconSize, blinkAlpha);
-            //}
 
             // Move Y position for next icon
             iconY += iconSize + iconPadding;
@@ -445,7 +437,6 @@ void Game_Init(void)
     green_pot = CP_Image_Load("Assets/Graphics/Game/green.png");
     sword_icon = CP_Image_Load("Assets/Graphics/Game/Sword.png");
 
-
     // Audio
     Hurt = CP_Sound_Load("Assets/Audio/Hurt.wav");
     Hit = CP_Sound_Load("Assets/Audio/Hit.wav");
@@ -525,12 +516,12 @@ void Game_Init(void)
     }
 
     // buffer for red rotion
-    atkBoost = baseAtkCD * 0.3f;
+    atkBoost = baseAtkCD / 6.0f;
 
     // Initialize player animation
     playerAnimation.totalFrames = 5;
     playerAnimation.currentFrame = 0; // Start with idle frame
-    playerAnimation.frameDuration = currentWeaponStats.attackDuration / 4.0f;
+    playerAnimation.frameDuration = currentWeaponStats.attackDuration / 3.0f;
     playerAnimation.isPlaying = 0;
 
     static int firstTime = 1;
@@ -721,8 +712,8 @@ void Game_Update(void)
     if (redPotionTimer > 0.0f) {
         redPotionTimer -= dt;
         if (redPotionTimer <= 0.0f) {
-            currentWeaponStats.attackDuration = baseAtkCD;
-            /*attackCDTimer = baseAtkCD;*/ // Reeset to nomal attack cooldown
+            currentWeaponStats.attackDuration = baseAtkCD / 3.0f;
+            atkBoostAnim = playerAnimation.frameDuration = currentWeaponStats.attackDuration / 3.0f;
         }
     }
 
@@ -763,7 +754,6 @@ void Game_Update(void)
             // Apply potion effect based on type
             if (potions[i].type == 0) { // Red potion - decreased attack cooldown for 5 seconds
                 redPotionTimer = 3.0f;
-                // currentWeaponStats.attackCooldown = baseAtkCD;
                 currentWeaponStats.attackDuration = atkBoost; // 20% faster attacks
             }
             else if (potions[i].type == 1) { // Blue potion - increased speed for 5 seconds
@@ -779,7 +769,7 @@ void Game_Update(void)
     }
 
     // Update player animation with weapon-specific timing
-    playerAnimation.frameDuration = currentWeaponStats.attackDuration / 4.0f;
+    playerAnimation.frameDuration = currentWeaponStats.attackDuration / 3.0f;
     UpdatePlayerAnimation();
 
     enemySpawnTimer += dt;
@@ -1002,3 +992,9 @@ void Game_Exit(void)
     // clear dirt
     dirtCount = 0;
 }
+
+
+
+
+
+// ends here
