@@ -192,6 +192,7 @@ void Potion_Update(void)
 
     CP_Settings_TextSize(60.0f);
     CP_Font_DrawText("~ Click on the coloured potions for cool effects ! ~", windowWidth / 2.0f, 200.0f);
+    CP_Font_DrawText("~ Activation of the potions will show icons at the left side of the screen ! ~", windowWidth / 2.0f, 650.0f);
 
     // Draw potion images or animations
     // Red potion   
@@ -230,7 +231,7 @@ void Potion_Update(void)
 
 void Potion_Exit(void)
 {
-    // Cleanup images - Fixed: Added & to all frees
+    // Cleanup images
     CP_Image_Free(bluePotion);
     CP_Image_Free(redPotion);
     CP_Image_Free(greenPotion);

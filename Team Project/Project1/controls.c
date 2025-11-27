@@ -26,9 +26,17 @@ CP_Sound select;
 // Font
 CP_Font Font;
 
+CP_Image player;
+
+float windowWidth;
+float windowHeight;
+
 // Initialization
 void Controls_Init(void)
 {
+    windowWidth = CP_System_GetWindowWidth() / 1.0f;
+    windowHeight = CP_System_GetWindowHeight() / 1.0f;
+
     // Load sound
     select = CP_Sound_Load("Assets/Audio/Select.wav");
 
@@ -37,9 +45,9 @@ void Controls_Init(void)
     CP_Font_Set(Font);
     CP_Settings_TextSize(300.0f);
 
-    float centerX = CP_System_GetWindowWidth() / 2.0f;
-    float titleY = CP_System_GetWindowHeight() / 10.0f;
-    float startY = CP_System_GetWindowHeight() / 2.5f;
+    float centerX = windowWidth / 2.0f;
+    float titleY = windowHeight / 10.0f;
+    float startY = windowHeight / 2.5f;
     float columnGap = 160.0f;  // Distance between columns
     float rowGap = 110.0f;
 
@@ -63,8 +71,6 @@ void Controls_Init(void)
     buttons[10] = (Button){ "Space", rightX + 25.0f, startY + rowGap * 4, 250.0f, 90.0f };
 
     // New button in bottom right corner to go potion page 
-    float windowWidth = CP_System_GetWindowWidth();
-    float windowHeight = CP_System_GetWindowHeight();
     buttons[11] = (Button){ "Potions", windowWidth - 200.0f, windowHeight - 100.0f, 250.0f, 90.0f };
 }
 
@@ -141,19 +147,18 @@ void Controls_Update(void)
         }
     }
 
-    CP_Image player = CP_Image_Load("Assets/Graphics/player1.png");
-    CP_Image axe = CP_Image_Load("Assets/Graphics/axe_big.png");
+    player = CP_Image_Load("Assets/Graphics/sword/swing0.png");
 
-    float dimension = 16.0f * 8.0f;
+    float dimension = 250.0f;
 
     // Draw icons
-    CP_Image_Draw(player, 750, 220, dimension, dimension, 255);
-    CP_Image_DrawAdvanced(axe, 900, 220, dimension, dimension, 255, 20.0f);
+    CP_Image_Draw(player, windowWidth/2.0f, 250, dimension, dimension, 255);
 
 
 }
 
 void Controls_Exit(void)
 {
-    // cleanup (optional)
+    // Cleanup images
+    CP_Image_Free(player);
 }

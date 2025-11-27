@@ -747,7 +747,7 @@ void Game_Update(void)
         CP_Image_Draw(potionImage, potions[i].x, potions[i].y, potions[i].w, potions[i].h, 255);
 
         // Check collision with player
-        if (RectOverlap(player.x, player.y, player.width, player.height,
+        if (RectOverlap(player.x, player.y, player.width/1.6f, player.height/1.6f,
             potions[i].x, potions[i].y, potions[i].w, potions[i].h)) {
 
             // Apply potion effect based on type
