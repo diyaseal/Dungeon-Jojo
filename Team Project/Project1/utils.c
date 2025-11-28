@@ -1,3 +1,4 @@
+//Elizabeth Neo
 #include <math.h>
 #include "cprocessing.h"
 #ifndef CP_PI
