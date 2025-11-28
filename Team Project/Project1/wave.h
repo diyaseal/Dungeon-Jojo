@@ -1,5 +1,4 @@
-#pragma once
-
+// Diya Seal
 void Wave_Init(void);
 
 void Wave_Update(void);

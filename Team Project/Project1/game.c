@@ -178,7 +178,7 @@ static void ApplyWaveDifficulty(Enemy* enemy, int wave)
     float baseSpeed = 180.0f + (float)rand() / (float)RAND_MAX * 120.0f;
 
     // Scale speed by wave (Wave 1: 1.0x, Wave 2: 1.3x, Wave 3: 1.6x)
-    float speedMultiplier = 1.0f + (wave - 1) * 0.25f;
+    float speedMultiplier = 1.0f + (wave - 1) * 0.5f;
     enemy->speed = baseSpeed * speedMultiplier;
 
     //Make enemies slightly larger in later waves

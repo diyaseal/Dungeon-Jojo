@@ -1,3 +1,4 @@
+// ALL
 extern int shouldResetGame;
 extern int weapon;
 

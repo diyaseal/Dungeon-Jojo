@@ -1,5 +1,4 @@
-#pragma once
-
+// Chan Joraye
 void Won_Init(void);
 
 void Won_Update(void);

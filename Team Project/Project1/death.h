@@ -1,4 +1,4 @@
-#pragma once
+// Chan Joraye
 
 void Death_Init(void);
 

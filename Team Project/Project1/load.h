@@ -1,5 +1,4 @@
-#pragma once
-
+// Diya Seal
 void Load_Init(void);
 
 void Load_Update(void);
