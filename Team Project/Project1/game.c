@@ -897,7 +897,7 @@ void Game_Update(void)
         float shrink = 40.0f;
         if (iframes <= 0.0f &&
             RectOverlap(player.x + shrink, player.y + shrink,
-                player.width - shrink * 2, player.height - shrink * 2.5,
+                player.width - shrink * 2.0f, player.height - shrink * 2.5f,
                 enemies[i].x, enemies[i].y,
                 enemies[i].w, enemies[i].h)) {
             lives -= 1;

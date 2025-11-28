@@ -34,8 +34,8 @@ void Load_Update(void)
     float dt = CP_System_GetDt();
     gTimer += dt;
 
-    float winW = CP_System_GetWindowWidth();
-    float winH = CP_System_GetWindowHeight();
+    int winW = CP_System_GetWindowWidth();
+    int winH = CP_System_GetWindowHeight();
 
     // Clear background each frame
     CP_Graphics_ClearBackground(CP_Color_Create(215, 155, 99, 255));
